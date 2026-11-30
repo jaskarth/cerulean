@@ -63,6 +63,7 @@ public class CeruleanItems {
 			.food(new FoodComponent.Builder().nutrition(4).saturationModifier(0.2f).snack().build())
 	));
 	public static final Item PATINA = register("patina", new Item(new Item.Settings()));
+	public static final Item ABERRANT_WAX = register("aberrant_wax", new AberrantWaxItem(new Item.Settings()));
 	// Food
 	public static final Item BERRIES = register("berries", new BerryItem(CeruleanBlocks.REEDS, new Item.Settings()
 			.food(new FoodComponent.Builder().nutrition(4).saturationModifier(0.1f).alwaysEdible().build())

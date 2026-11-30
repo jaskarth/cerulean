@@ -207,7 +207,25 @@ public class CeruleanEmiPlugin implements EmiPlugin {
                         List.of(real.block.getDefaultState()),
                         Text.translatable("info.cerulean.dissolution." + (real.advanced ? "advanced" : "simple"))
                 ));
-            } else {
+			} else if (recipe instanceof GossipBrushRecipe real) {
+				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
+						inputStars(real.canvas),
+						List.of(),
+						EmiStack.EMPTY,
+						List.of(),
+						List.of(Blocks.OAK_SIGN.getDefaultState()),
+						Text.translatable("info.cerulean.gossip")
+				));
+			} else if (recipe instanceof SteadfastResolveBrushRecipe real) {
+				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
+						inputStars(real.canvas),
+						List.of(EmiStack.of(Items.HONEYCOMB)),
+						EmiStack.EMPTY,
+						List.of(),
+						List.of(),
+						Text.translatable("info.cerulean.steadfast_resolve")
+				));
+			} else {
 				throw new IllegalStateException("Unhandled recipe kind: " + recipe.getClass().getSimpleName());
 			}
 		}

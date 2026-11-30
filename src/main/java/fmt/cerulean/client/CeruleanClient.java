@@ -8,6 +8,7 @@ import fmt.cerulean.client.effects.SkiesEffects;
 import fmt.cerulean.client.model.OrigamiModel;
 import fmt.cerulean.client.render.*;
 import fmt.cerulean.client.render.entity.EmergencyRenderer;
+import fmt.cerulean.client.render.entity.EmptyRenderer;
 import fmt.cerulean.client.render.entity.MemoryFrameRenderer;
 import fmt.cerulean.client.render.entity.OrigamiRenderer;
 import fmt.cerulean.client.render.item.EyeOfVenderer;
@@ -96,6 +97,7 @@ public class CeruleanClient implements ClientModInitializer {
 
 		EntityRendererRegistry.register(CeruleanEntities.MEMORY_FRAME, MemoryFrameRenderer::new);
 		EntityRendererRegistry.register(CeruleanEntities.OXIDATION_POTION, FlyingItemEntityRenderer::new);
+		EntityRendererRegistry.register(CeruleanEntities.IMPULSE_CONTROL, EmptyRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(OrigamiModel.LAYER, OrigamiModel::getTexturedModelData);
 		EntityRendererRegistry.register(CeruleanEntities.ORIGAMI, OrigamiRenderer::new);

@@ -8,6 +8,7 @@ import com.google.common.collect.Lists;
 
 import fmt.cerulean.Cerulean;
 import fmt.cerulean.client.ClientState;
+import fmt.cerulean.entity.ImpulseControlEntity;
 import fmt.cerulean.registry.CeruleanItems;
 import fmt.cerulean.util.Vec2d;
 import fmt.cerulean.util.Vec2i;
@@ -66,6 +67,9 @@ public class EmergencyOverlay {
 				if (shouldCensor(entity)) {
 					censorships.add(Censorship.of(entity, 1));
 				}
+			}
+			if (entity instanceof ImpulseControlEntity impulse) {
+				censorships.add(Censorship.of(entity, impulse.getHeat()));
 			}
 		}
 

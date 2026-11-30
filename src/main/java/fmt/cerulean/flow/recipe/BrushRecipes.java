@@ -1316,6 +1316,18 @@ public class BrushRecipes {
 		), new ItemStack(CeruleanBlocks.ITEM_EXPELLER, 1)
 		));
 
+		addRecipe("gossip", new GossipBrushRecipe(
+				CanvasRequirements.of(
+						Set.of(Color.LILAC), ALL_BRIGHTNESSES_EXCEPT_DIM
+				)
+		));
+
+		addRecipe("steadfast_resolve", new SteadfastResolveBrushRecipe(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), ALL_BRIGHTNESSES_EXCEPT_DIM
+				)
+		));
+
 		// start simple color changing
 		addRecipe("lily_of_the_valley_filtering", new AgoraphobicGardeningBrushRecipe(
 			CanvasRequirements.of(Blocks.LILY_OF_THE_VALLEY, Set.of(Color.ROSE), ALL_BRIGHTNESSES_EXCEPT_DIM),

@@ -1,6 +1,7 @@
 package fmt.cerulean.registry;
 
 import fmt.cerulean.Cerulean;
+import fmt.cerulean.entity.ImpulseControlEntity;
 import fmt.cerulean.entity.MemoryFrameEntity;
 import fmt.cerulean.entity.OrigamiEntity;
 import fmt.cerulean.entity.OxidationPotionEntity;
@@ -36,6 +37,13 @@ public class CeruleanEntities {
                     .maxTrackingRange(4)
                     .build("origami")
     );
+
+	public static final EntityType<ImpulseControlEntity> IMPULSE_CONTROL = register("impulse_control",
+			EntityType.Builder.create((EntityType.EntityFactory<ImpulseControlEntity>) ImpulseControlEntity::new, SpawnGroup.MISC)
+					.dimensions(1F, 1F)
+					.maxTrackingRange(10)
+					.build("impulse_control")
+	);
 
 	public static void init() {
         FabricDefaultAttributeRegistry.register(ORIGAMI, OrigamiEntity.createOrigamiAttributes());

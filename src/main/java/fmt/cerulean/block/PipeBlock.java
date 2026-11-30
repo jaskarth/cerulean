@@ -44,6 +44,7 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 	public static final BooleanProperty SOUTH = Properties.SOUTH;
 	public static final BooleanProperty WEST = Properties.WEST;
 	public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+	public static final BooleanProperty ABERRANT_WAXED = BooleanProperty.of("aberrant_waxed");
 	private final VoxelShape[] SHAPE_CACHE = bakeShapes();
 
 	public PipeBlock(Settings settings) {
@@ -57,6 +58,7 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 			.with(WEST, false)
 			.with(WATERLOGGED, false)
 			.with(PLASTICLOGGED, false)
+			.with(ABERRANT_WAXED, false)
 		);
 	}
 
@@ -65,6 +67,9 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 			WorldAccess world, BlockPos pos, BlockPos neighborPos) {
 		if (state.get(WATERLOGGED)) {
 			world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+		}
+		if (state.get(ABERRANT_WAXED)) {
+			return state;
 		}
 		return getState(world, pos);
 	}
@@ -110,6 +115,9 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 
 		// Always connect to that of same type
 		if (ownState.isOf(state.getBlock())) {
+			if (state.get(ABERRANT_WAXED) && !state.get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
+				return false;
+			}
 			return true;
 		}
 
@@ -155,7 +163,7 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 
 	@Override
 	protected void appendProperties(Builder<Block, BlockState> builder) {
-		builder.add(UP, DOWN, NORTH, EAST, SOUTH, WEST, WATERLOGGED, PLASTICLOGGED);
+		builder.add(UP, DOWN, NORTH, EAST, SOUTH, WEST, WATERLOGGED, PLASTICLOGGED, ABERRANT_WAXED);
 	}
 
 	@Override

@@ -241,6 +241,7 @@
   "item.cerulean.swimming_goggles": "Swimming Goggles",
   "item.cerulean.citron": "Citron",
   "item.cerulean.berry_pie": "Berry Pie",
+  "item.cerulean.aberrant_wax": "Aberrant Wax",
 
   "item.cerulean.brilliant_ash_star": "Brilliant Ash Star",
   "item.cerulean.brilliant_cerulean_star": "Brilliant Cerulean Star",
@@ -360,6 +361,8 @@
   "info.cerulean.enlightened": "Requires a block light level of %s or higher",
   "info.cerulean.umbral": "Plucks petals to craft",
   "info.cerulean.fading": "Desaturates to craft",
+  "info.cerulean.gossip": "Spreads gossip",
+  "info.cerulean.steadfast_resolve": "Anchor to reality with wax",
 
   "info.cerulean.strongbox.recipe.unknowable.0": "I can't dream of what's inside.",
   "info.cerulean.strongbox.recipe.unknowable.1": "There's no way I can open it here.",

@@ -195,7 +195,6 @@ public class Soul implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        System.out.println(targetClassName);
         if (UNYIELDING && mixinClassName.endsWith("Invariant")) {
             return false;
         } else if (!UNYIELDING && mixinClassName.endsWith("Transmuted")) {

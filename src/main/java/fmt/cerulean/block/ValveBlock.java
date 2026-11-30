@@ -27,6 +27,7 @@ public class ValveBlock extends PipeBlock {
 				.with(WEST, false)
 				.with(WATERLOGGED, false)
 				.with(PLASTICLOGGED, false)
+				.with(ABERRANT_WAXED, false)
 				.with(POWERED, false)
 		);
 	}

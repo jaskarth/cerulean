@@ -1,5 +1,9 @@
 package fmt.cerulean.block.entity;
 
+import java.util.Map;
+
+import com.google.common.collect.Maps;
+
 import fmt.cerulean.block.PipeBlock;
 import fmt.cerulean.block.entity.base.SyncedBlockEntity;
 import fmt.cerulean.client.particle.StarParticleType;
@@ -9,16 +13,13 @@ import fmt.cerulean.flow.recipe.BrushRecipe;
 import fmt.cerulean.flow.recipe.BrushRecipes;
 import fmt.cerulean.flow.recipe.PigmentInventory;
 import fmt.cerulean.registry.CeruleanBlockEntities;
-import fmt.cerulean.registry.CeruleanBlocks;
 import fmt.cerulean.util.Util;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ConnectingBlock;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Direction.AxisDirection;
@@ -26,14 +27,11 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
 public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
-	private FlowState current = FlowState.NONE, next = null, spewed = FlowState.NONE;
+	private FlowState current = FlowState.NONE, next = null;
 	private long lastUpdate = Long.MIN_VALUE;
 	private int threshold = 0;
 	private Direction inputDir;
-	private BrushRecipe activeRecipe;
-	private int recipeProgress;
-	// Client
-	private boolean processing;
+	private Map<Direction, SpewStatus> spews = Maps.newHashMap();
 
 	public PipeBlockEntity(BlockPos pos, BlockState state) {
 		super(CeruleanBlockEntities.PIPE, pos, state);
@@ -57,33 +55,36 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 					}
 				}
 			}
-			Direction spew = getSpewDirection();
-			if (spew != null) {
-				BlockPos actPos = pos.offset(spew);
-				if (processing) {
-					if (world.getRandom().nextInt(2) == 0) {
-						float x = actPos.getX() + 0.5f + WellBlockEntity.skew(random, 1.1f);
-						float y = actPos.getY() + 0.5f + WellBlockEntity.skew(random, 1.1f);
-						float z = actPos.getZ() + 0.5f + WellBlockEntity.skew(random, 1.1f);
-						float vx = WellBlockEntity.skew(random, 0.5f);
-						float vy = WellBlockEntity.skew(random, 0.5f);
-						float vz = WellBlockEntity.skew(random, 0.5f);
-						world.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, vx, vy, vz);
+			for (Direction dir : Direction.values()) {
+				if (isSpewing(dir) && spews.containsKey(dir)) {
+					SpewStatus status = spews.get(dir);
+					FlowState spewed = status.flow;
+					BlockPos actPos = pos.offset(dir);
+					if (status.processing) {
+						if (world.getRandom().nextInt(2) == 0) {
+							float x = actPos.getX() + 0.5f + WellBlockEntity.skew(random, 1.1f);
+							float y = actPos.getY() + 0.5f + WellBlockEntity.skew(random, 1.1f);
+							float z = actPos.getZ() + 0.5f + WellBlockEntity.skew(random, 1.1f);
+							float vx = WellBlockEntity.skew(random, 0.5f);
+							float vy = WellBlockEntity.skew(random, 0.5f);
+							float vz = WellBlockEntity.skew(random, 0.5f);
+							world.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, vx, vy, vz);
+						}
 					}
-				}
-				if (processing && !spewed.empty()) {
-					for (int i = 0; i < Math.max(1, spewed.pressure() / 1000); i++) {
-						float x = pos.getX() + 0.5f + spew.getOffsetX() * 0.5f + WellBlockEntity.skew(random, 0.3f);
-						float y = pos.getY() + 0.5f + spew.getOffsetY() * 0.5f + WellBlockEntity.skew(random, 0.3f);
-						float z = pos.getZ() + 0.5f + spew.getOffsetZ() * 0.5f + WellBlockEntity.skew(random, 0.3f);
-						float vx = spew.getOffsetX() * 0.2f + WellBlockEntity.skew(random, 0.05f);
-						float vy = spew.getOffsetY() * 0.2f + WellBlockEntity.skew(random, 0.05f);
-						float vz = spew.getOffsetZ() * 0.2f + WellBlockEntity.skew(random, 0.05f);
-						StarParticleType star = WellBlockEntity.createParticle(random.nextBoolean() ? spewed : current, true, random);
-						world.addParticle(star, x, y, z, vx, vy, vz);
+					if (status.processing && !spewed.empty()) {
+						for (int i = 0; i < Math.max(1, spewed.pressure() / 1000); i++) {
+							float x = pos.getX() + 0.5f + dir.getOffsetX() * 0.5f + WellBlockEntity.skew(random, 0.3f);
+							float y = pos.getY() + 0.5f + dir.getOffsetY() * 0.5f + WellBlockEntity.skew(random, 0.3f);
+							float z = pos.getZ() + 0.5f + dir.getOffsetZ() * 0.5f + WellBlockEntity.skew(random, 0.3f);
+							float vx = dir.getOffsetX() * 0.2f + WellBlockEntity.skew(random, 0.05f);
+							float vy = dir.getOffsetY() * 0.2f + WellBlockEntity.skew(random, 0.05f);
+							float vz = dir.getOffsetZ() * 0.2f + WellBlockEntity.skew(random, 0.05f);
+							StarParticleType star = WellBlockEntity.createParticle(random.nextBoolean() ? spewed : current, true, random);
+							world.addParticle(star, x, y, z, vx, vy, vz);
+						}
+					} else {
+						WellBlockEntity.spew(world, pos, dir, current);
 					}
-				} else {
-					WellBlockEntity.spew(world, pos, spew, current);
 				}
 			}
 		}
@@ -91,7 +92,17 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 
 	public void tick(World world, BlockPos pos, BlockState state) {
 		updateFlow();
-		updateRecipe();
+		for (Direction dir : Direction.values()) {
+			if (isSpewing(dir)) {
+				if (!spews.containsKey(dir)) {
+					markDirty();
+				}
+				SpewStatus status = spews.computeIfAbsent(dir, k -> new SpewStatus());
+				updateRecipe(dir, status);
+			} else {
+				spews.remove(dir);
+			}
+		}
 	}
 
 	@SuppressWarnings("deprecation")
@@ -160,20 +171,22 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		return true;
 	}
 
-	private void updateRecipe() {
-		FlowState lastSpew = spewed;
+	private void updateRecipe(Direction dir, SpewStatus status) {
+		FlowState lastSpew = status.flow;
+		FlowState spewed = lastSpew;
+		BrushRecipe activeRecipe = status.recipe;
+		int recipeProgress = status.progress;
 		boolean lastProcessing = activeRecipe != null;
-		Direction spew = getSpewDirection();
-		if (spew != null && !current.empty()) {
-			FlowState opposing = world.getBlockEntity(pos.offset(spew, 2), CeruleanBlockEntities.PIPE)
-				.filter(p -> p.getSpewDirection() == spew.getOpposite())
-				.map(p -> p.getExportedState(spew.getOpposite()))
+		if (!current.empty()) {
+			FlowState opposing = world.getBlockEntity(pos.offset(dir, 2), CeruleanBlockEntities.PIPE)
+				.filter(p -> p.isSpewing(dir.getOpposite()))
+				.map(p -> p.getExportedState(dir.getOpposite()))
 				.orElse(FlowState.NONE);
 			// Only process recipes with combining inputs from one side
-			if (!opposing.empty() && spew.getDirection() == AxisDirection.POSITIVE) {
+			if (!opposing.empty() && dir.getDirection() == AxisDirection.POSITIVE) {
 				return;
 			}
-			PigmentInventory inventory = new PigmentInventory(current, opposing, world, pos.offset(spew), spew);
+			PigmentInventory inventory = new PigmentInventory(current, opposing, world, pos.offset(dir), dir);
 			inventory.recipeProgress = recipeProgress;
 			if (activeRecipe != null) {
 				if (!activeRecipe.matches(inventory.asInput(), world)) {
@@ -202,28 +215,26 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 			spewed = FlowState.NONE;
 		}
 
+		status.flow = spewed;
+		status.recipe = activeRecipe;
+		status.progress = recipeProgress;
 		if (!lastSpew.equals(spewed) || (lastProcessing != (activeRecipe != null))) {
 			markDirty();
 		}
 	}
 
-	private Direction getSpewDirection() {
+	private boolean isSpewing(Direction dir) {
+		if (inputDir == dir) {
+			return false;
+		}
 		BlockState state = getCachedState();
-		int connections = 0;
-		Direction unconnected = null;
-		for (Direction dir : Util.DIRECTIONS) {
-			if (state.get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
-				boolean connect = PipeBlock.canConnect(state, world.getBlockState(pos.offset(dir)), dir.getOpposite());
-				connections++;
-				if (!connect && dir != inputDir) {
-					unconnected = dir;
-				}
+		if (state.get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
+			boolean connect = PipeBlock.canConnect(state, world.getBlockState(pos.offset(dir)), dir.getOpposite());
+			if (!connect) {
+				return true;
 			}
 		}
-		if (connections == 2 && unconnected != null) {
-			return unconnected;
-		}
-		return null;
+		return false;
 	}
 
 	public static int getConnectionCount(BlockState state) {
@@ -247,10 +258,17 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 			current = FlowState.fromNbt(nbt.getCompound("Flow"));
 		}
 		if (nbt.contains("Spewed")) {
-			spewed = FlowState.fromNbt(nbt.getCompound("Spewed"));
-		}
-		if (nbt.contains("Processing")) {
-			processing = nbt.getBoolean("Processing");
+			spews.clear();
+			NbtCompound spewed = nbt.getCompound("Spewed");
+			for (Direction dir : Direction.values()) {
+				if (spewed.contains(dir.asString())) {
+					NbtCompound comp = spewed.getCompound(dir.asString());
+					SpewStatus status = new SpewStatus();
+					status.flow = FlowState.fromNbt(comp.getCompound("Flow"));
+					status.processing = comp.getBoolean("Processing");
+					spews.put(dir, status);
+				}
+			}
 		}
 	}
 
@@ -265,8 +283,19 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 	@Override
 	public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registryLookup) {
 		NbtCompound nbt = new NbtCompound();
-		nbt.put("Spewed", spewed.toNbt());
-		nbt.putBoolean("Processing", activeRecipe != null);
+		NbtCompound spewed = new NbtCompound();
+		for (Direction dir : Direction.values()) {
+			if (isSpewing(dir)) {
+				SpewStatus status = spews.get(dir);
+				if (status != null) {
+					NbtCompound comp = new NbtCompound();
+					comp.put("Flow", status.flow.toNbt());
+					comp.putBoolean("Processing", status.recipe != null);
+					spewed.put(dir.asString(), comp);
+				}
+			}
+		}
+		nbt.put("Spewed", spewed);
 		writeNbt(nbt, registryLookup);
 		return nbt;
 	}
@@ -311,8 +340,11 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 
 	@Override
 	public FlowState getDistantExportedState(Direction dir) {
-		if (dir == getSpewDirection() && activeRecipe != null) {
-			return activeRecipe.getProcessedFlow(current, recipeProgress);
+		if (isSpewing(dir)) {
+			SpewStatus spew = spews.get(dir);
+			if (spew != null && spew.recipe != null) {
+				return spew.recipe.getProcessedFlow(current, spew.progress);
+			}
 		}
 		return FlowState.NONE;
 	}
@@ -324,5 +356,13 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 
 	public FlowState getFlow() {
 		return current;
+	}
+
+	public static class SpewStatus {
+		public FlowState flow = FlowState.NONE;
+		private BrushRecipe recipe;
+		private int progress;
+		// Client
+		private boolean processing;
 	}
 }

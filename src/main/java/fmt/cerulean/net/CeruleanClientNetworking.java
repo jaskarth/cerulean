@@ -1,12 +1,18 @@
 package fmt.cerulean.net;
 
+import java.util.Map;
+
 import fmt.cerulean.client.ClientState;
+import fmt.cerulean.net.packet.AberrantInsightPacket;
 import fmt.cerulean.net.packet.CeruleanStateSyncPacket;
 import fmt.cerulean.net.packet.SupplyMemoryPacket;
 import fmt.cerulean.net.packet.WinsPacket;
 import fmt.cerulean.util.Counterful;
+import fmt.cerulean.util.SlotDuck;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 
 public class CeruleanClientNetworking {
 	public static void init() {
@@ -36,6 +42,22 @@ public class CeruleanClientNetworking {
 			if (client.player != null) {
 				ClientState.wins = payload.wins();
 				ClientState.seed = payload.seed();
+			}
+		});
+
+		ClientPlayNetworking.registerGlobalReceiver(AberrantInsightPacket.ID, (payload, ctx) -> {
+			MinecraftClient client = ctx.client();
+			PlayerEntity player = client.player;
+			if (player != null) {
+				client.execute(() -> {
+					if (player.currentScreenHandler != null && player.currentScreenHandler.syncId == payload.syncId()) {
+						for (Map.Entry<Integer, ItemStack> entry : payload.templates().entrySet()) {
+							if (player.currentScreenHandler.getSlot(entry.getKey()) instanceof SlotDuck duck) {
+								duck.cerulean$setTemplate(entry.getValue());
+							}
+						}
+					}
+				});
 			}
 		});
 	}

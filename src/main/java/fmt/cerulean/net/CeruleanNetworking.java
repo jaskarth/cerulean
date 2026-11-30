@@ -18,12 +18,14 @@ public class CeruleanNetworking {
 	public static final Identifier WIN = Cerulean.id("win");
 	public static final Identifier UPDATE_PROP = Cerulean.id("update_prop");
 	public static final Identifier RETURN_AGAIN = Cerulean.id("return_again");
+	public static final Identifier ABERRANT_INSIGHT = Cerulean.id("aberrant_insight");
 
 	public static void init() {
 		// s2c
 		PayloadTypeRegistry.playS2C().register(CeruleanStateSyncPacket.ID, CeruleanStateSyncPacket.CODEC);
 		PayloadTypeRegistry.playS2C().register(SupplyMemoryPacket.ID, SupplyMemoryPacket.CODEC);
 		PayloadTypeRegistry.playS2C().register(WinsPacket.ID, WinsPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(AberrantInsightPacket.ID, AberrantInsightPacket.CODEC);
 
 		// c2s
 		PayloadTypeRegistry.playC2S().register(CloseBehindPacket.ID, CloseBehindPacket.CODEC);
