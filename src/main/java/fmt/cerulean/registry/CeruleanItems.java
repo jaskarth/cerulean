@@ -67,6 +67,9 @@ public class CeruleanItems {
 	public static final Item BERRIES = register("berries", new BerryItem(CeruleanBlocks.REEDS, new Item.Settings()
 			.food(new FoodComponent.Builder().nutrition(4).saturationModifier(0.1f).alwaysEdible().build())
 	));
+    public static final Item BERRY_PIE = register("berry_pie", new BerryPieItem(new Item.Settings()
+            .food(new FoodComponent.Builder().nutrition(8).saturationModifier(0.75f).alwaysEdible().build())
+    ));
 	public static final Item OXIDIZED_CARROT = register("oxidized_carrot", new Item(new Item.Settings()
 			.food(new FoodComponent.Builder()
 					.nutrition(3)
@@ -111,6 +114,10 @@ public class CeruleanItems {
                     .build()
             )));
 
+    public static final Item CITRON = register("citron", new BerryItem(CeruleanBlocks.REEDS, new Item.Settings()
+            .food(new FoodComponent.Builder().nutrition(5).saturationModifier(0.2f).build())
+    ));
+
 	public static final Item BROWNIE = register("brownie", new Item(new Item.Settings()
 			.food(new FoodComponent.Builder().nutrition(4).saturationModifier(0.4f).snack()
 					.statusEffect(new StatusEffectInstance(StatusEffects.SATURATION, 40, 0), 0.5F)
@@ -131,10 +138,9 @@ public class CeruleanItems {
 			.attributeModifiers(AxeItem.createAttributeModifiers(FuchsiaToolMaterial.INSTANCE, 6.0F, -3.0F))));
 	public static final Item FUCHSIA_HOE = register("fuchsia_hoe", new HoeItem(FuchsiaToolMaterial.INSTANCE, new Item.Settings()
 			.attributeModifiers(HoeItem.createAttributeModifiers(FuchsiaToolMaterial.INSTANCE, 0, -3.0F))));
-	public static final Item VACUUM_PUMP = register("vacuum_pump", new VacuumPumpItem(new Item.Settings().maxCount(1)));
-	public static final Item DEPRESSURIZER = register("depressurizer", new DepressurizerItem(new Item.Settings().maxCount(1)));
-	public static final Item EMPTY_DRUM = register("empty_drum", new Item(new Item.Settings()));
-	public static final Item POLYETHYLENE_DRUM = register("polyethylene_drum", new Item(new Item.Settings()));
+	public static final Item CANISTER = register("canister", new CanisterItem(new Item.Settings().maxCount(1)));
+    public static final Item ANAGLYPH_GLASSES = register("anaglyph_glasses", new ArmorItem(CeruleanArmorMaterials.ANAGLYPH_GLASSES, ArmorItem.Type.HELMET, new Item.Settings().maxCount(1)));
+    public static final Item SWIMMING_GOGGLES = register("swimming_goggles", new ArmorItem(CeruleanArmorMaterials.SWIMMING_GOGGLES, ArmorItem.Type.HELMET, new Item.Settings().maxCount(1)));
 	// Weirdo tools
 	public static final Item STAMP = register("stamp", new Item(new Item.Settings()));
 	public static final Item ORB = register("orb", new Item(new Item.Settings()));
@@ -149,8 +155,8 @@ public class CeruleanItems {
 	public static final Item REFLECTIVE_LENS = register("reflective_lens", new ReflectiveLensItem(new Item.Settings()));
 	public static final Item CAMERA = register("camera", new CameraItem(new Item.Settings().maxCount(1)));
 	public static final Item FILM = register("film", new Item(new Item.Settings()));
-	public static final Item PHOTONEGATIVE = register("photonegative", new PhotonegativeItem(new Item.Settings().maxCount(1)));
-	public static final Item PHOTOGRAPH = register("photograph", new PhotoItem(new Item.Settings()));
+	public static final Item PHOTONEGATIVE = register("photonegative", new PhotographicItem(new Item.Settings().maxCount(1)));
+	public static final Item PHOTOGRAPH = register("photograph", new PhotographicItem(new Item.Settings()));
 	public static final Item ANCIENT_PHOTOGRAPH = register("ancient_photograph", new FauxtoItem(new Item.Settings()));
 	public static final Item SPARKLING_WATER = register("sparkling_water", new SparklingWaterItem(new Item.Settings()));
 	public static final Item OXIDATION_POTION = register("oxidation_potion", new OxidationPotionItem(new Item.Settings()));

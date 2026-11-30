@@ -11,7 +11,8 @@
     "MixinAdvancementPositioner",
     "MixinBedBlock",
     "MixinEnchantmentScreenHandler",
-    "MixinEntity",
+    "MixinEntityInvariant",
+    "MixinEntityTransmuted",
     "MixinInventoryChangedCriterion",
     "MixinItemEntity",
     "MixinItemFrameEntity",
@@ -21,16 +22,13 @@
     "MixinRedstoneView",
     "MixinServerPlayerEntity",
     "MixinServerWorld",
-    "MixinWorld"
+    "MixinWorldInvariant",
+    "MixinWorldTransmuted"
   ],
   "client": [
     "client.DrawContextAccessor",
     "client.GameRendererAccessor",
     "client.LightmapTextureManagerAccessor",
-    "client.MixinWailaClientAccessor",
-    "client.RenderSystemAccessor",
-
-    "client.MixinPlayerSkinTexture",
     "client.MixinAbstractClientPlayerEntity",
     "client.MixinAdvancementTab",
     "client.MixinAdvancementToast",
@@ -47,10 +45,18 @@
     "client.MixinLightmapTextureManager",
     "client.MixinMinecraftClient",
     "client.MixinPlayerEntityRenderer",
+    "client.MixinPlayerSkinTexture",
+    "client.MixinPostEffectPass",
+    "client.MixinPostEffectProcessor",
     "client.MixinSprite",
     "client.MixinTextRenderer",
     "client.MixinTextureManager",
-    "client.MixinWorldRenderer"
+    "client.MixinWorldRenderer",
+    "client.RenderSystemAccessor",
+    "client.audio.MixinSoundEngine",
+    "client.audio.MixinSoundSystem",
+    "transfixture.MixinRegisterDimensionSpecialEffectsEvent",
+    "transfixture.MixinWailaClientAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

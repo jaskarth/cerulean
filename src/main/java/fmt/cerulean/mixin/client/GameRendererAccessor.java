@@ -1,5 +1,6 @@
 package fmt.cerulean.mixin.client;
 
+import net.minecraft.util.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -15,4 +16,7 @@ public interface GameRendererAccessor {
 
 	@Invoker("getFov")
 	double invoke$getFov(Camera camera, float tickDelta, boolean changingFov);
+
+    @Invoker("loadPostProcessor")
+    void invoke$loadPostProcessor(Identifier id);
 }

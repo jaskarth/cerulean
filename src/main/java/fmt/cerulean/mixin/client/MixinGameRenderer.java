@@ -41,6 +41,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -87,6 +88,38 @@ public abstract class MixinGameRenderer {
 			fb.end();
 		}
 	}
+
+    @Inject(method = "renderWorld", at = @At("HEAD"))
+    private void cerulean$wipeGlasses(RenderTickCounter tickCounter, CallbackInfo ci) {
+        if (ClientState.frontage <= 0) {
+            return;
+        }
+
+        WindowLikeFramebuffer fb = CeruleanFramebuffers.getMainCopy2();
+        fb.setClearColor(0f, 0f, 0f, 1f);
+        fb.clear();
+        this.client.getFramebuffer().beginWrite(false);
+    }
+
+    @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;clear(IZ)V"))
+    private void cerulean$handshake(RenderTickCounter tickCounter, CallbackInfo ci) {
+        WindowLikeFramebuffer fb = CeruleanFramebuffers.getMainCopy_DepthIncipient();
+        fb.clear();
+        fb.copyDepthFrom(this.client.getFramebuffer());
+        this.client.getFramebuffer().beginWrite(false);
+
+        if (ClientState.frontage <= 0) {
+            return;
+        }
+        float alpha = ClientState.frontage;
+        float delta = tickCounter.getTickDelta(true);
+        alpha += (ClientState.frontaged ? delta : -delta);
+        alpha = MathHelper.clamp(alpha / 15f, 0, 1);
+
+        RenderSystem.setShaderColor(1, 1, 1, alpha);
+        CeruleanFramebuffers.getMainCopy2().drawWithColorModulator(this.client.getWindow().getFramebufferWidth(), this.client.getWindow().getFramebufferHeight(), false);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+    }
 
 	@Inject(method = "renderHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;Lnet/minecraft/client/network/ClientPlayerEntity;I)V", shift = At.Shift.AFTER), locals = LocalCapture.CAPTURE_FAILHARD)
 	private void cerulean$captureHand(Camera camera, float tickDelta, Matrix4f matrix4f, CallbackInfo ci, MatrixStack matrices, Matrix4fStack matrix4fStack, boolean bl) {

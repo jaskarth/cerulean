@@ -71,7 +71,21 @@ public class ItemInductorBlockEntity extends ItemActuatorBlockEntity {
 				break;
 			}
 
-			// TODO: try to transfer 1 if fails (needed for self collapsing cube)
+            // Try to transfer just one item
+            ItemStack small = stack.copyWithCount(1);
+            sinv = new SimpleInventory(small);
+
+            ItemStack tfer = HopperBlockEntity.transfer(sinv, inv, small, dir.getOpposite());
+
+            if (tfer.isEmpty()) {
+                stack.decrement(1);
+                entity.setStack(stack);
+
+                iibe.cooldown = 4;
+                iibe.markDirty();
+                inv.markDirty();
+                break;
+            }
 		}
 	}
 }

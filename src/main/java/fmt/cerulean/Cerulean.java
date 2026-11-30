@@ -54,6 +54,7 @@ public class Cerulean implements ModInitializer {
 		CeruleanParticleTypes.init();
 
 		CeruleanItemComponents.init();
+        CeruleanArmorMaterials.init();
 		CeruleanItems.init();
 
 		CeruleanItemGroups.init();

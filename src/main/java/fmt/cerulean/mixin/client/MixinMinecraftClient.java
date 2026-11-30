@@ -1,11 +1,11 @@
 package fmt.cerulean.mixin.client;
 
 import fmt.cerulean.block.entity.WellBlockEntity;
+import fmt.cerulean.client.sound.CeruleanSfx;
 import fmt.cerulean.client.ClientState;
 import fmt.cerulean.client.particle.StarParticleType;
 import fmt.cerulean.client.render.frame.CeruleanFramebuffers;
 import fmt.cerulean.client.screen.ColorProgressScreen;
-import fmt.cerulean.client.screen.ImgProgressScreen;
 import fmt.cerulean.flow.FlowState;
 import fmt.cerulean.flow.FlowUser;
 import fmt.cerulean.registry.CeruleanItems;
@@ -13,6 +13,7 @@ import fmt.cerulean.registry.CeruleanSounds;
 import fmt.cerulean.world.CeruleanDimensions;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gui.screen.DownloadingTerrainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -21,11 +22,9 @@ import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
@@ -43,7 +42,10 @@ public abstract class MixinMinecraftClient {
 
 	@Shadow @Nullable public ClientPlayerEntity player;
 	@Shadow @Final public GameOptions options;
-	@Unique
+    @Shadow
+    @Final
+    private Framebuffer framebuffer;
+    @Unique
 	private ClientWorld cerulean$changingWorld;
 
 	@Inject(method = "joinWorld", at = @At("HEAD"))
@@ -98,7 +100,7 @@ public abstract class MixinMinecraftClient {
 	@Inject(method = "handleBlockBreaking", at = @At(value = "INVOKE", target =
 		"Lnet/minecraft/client/particle/ParticleManager;addBlockBreakingParticles(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;)V", shift = At.Shift.AFTER),
 		locals = LocalCapture.CAPTURE_FAILHARD)
-	private void cerulean$starwellBreaking(boolean breaking, CallbackInfo ci, BlockHitResult blockHitResult, BlockPos pos, Direction direction) {
+	private void cerulean$starwellBreaking(boolean breaking, CallbackInfo ci, BlockHitResult blockHitResult, BlockPos pos) {
 		BlockEntity be = this.world.getBlockEntity(pos);
 		if (be instanceof FlowUser flow) {
 			Random random = this.world.random;
@@ -148,7 +150,7 @@ public abstract class MixinMinecraftClient {
 			locals = LocalCapture.CAPTURE_FAILHARD, cancellable = true)
 	private void cerulean$holdDownPhoto(CallbackInfo ci, Hand[] var1, int var2, int var3, Hand hand) {
 		ItemStack itemStack = this.player.getStackInHand(hand);
-		if (itemStack.isOf(CeruleanItems.PHOTOGRAPH) || itemStack.isOf(CeruleanItems.ANCIENT_PHOTOGRAPH)) {
+		if (itemStack.isOf(CeruleanItems.PHOTOGRAPH)|| itemStack.isOf(CeruleanItems.PHOTONEGATIVE) || itemStack.isOf(CeruleanItems.ANCIENT_PHOTOGRAPH)) {
 			ci.cancel();
 		}
 	}
@@ -157,4 +159,12 @@ public abstract class MixinMinecraftClient {
 	private void cerulean$captureResolutionChange(CallbackInfo ci) {
 		CeruleanFramebuffers.onMainWindowResized();
 	}
+
+    @Inject(method = "setWorld", at = @At("HEAD"))
+    private void cerulean$clearWorld(ClientWorld world, CallbackInfo ci) {
+        if (world == null) {
+            CeruleanSfx.updateIsInPlastic(false);
+            CeruleanSfx.updateIsInDreamscape(false);
+        }
+    }
 }

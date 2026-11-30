@@ -51,7 +51,9 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		Vec3d vec3d = Vec3d.ofCenter(pos);
 		Vec3d vec3d2 = vec3d.offset(dir, 0);
 
-		spawnItem(world, copy, 2, dir.getOpposite(), vec3d2, state.get(ItemActuatorBlock.PLASTICLOGGED));
+        Boolean plastic = state.get(ItemActuatorBlock.PLASTICLOGGED);
+        ItemEntity itemEntity = expelItem(world, copy, 2, dir.getOpposite(), vec3d2, 0.4, plastic);
+        world.spawnEntity(itemEntity);
 
 		iebe.cooldown = 4;
 	}
@@ -71,7 +73,7 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		return i;
 	}
 
-	public static void spawnItem(World world, ItemStack stack, int speed, Direction side, Position pos, boolean plastic) {
+	public static ItemEntity expelItem(World world, ItemStack stack, double speed, Direction side, Position pos, double extraY, boolean plastic) {
 		double x = pos.getX();
 		double y = pos.getY();
 		double z = pos.getZ();
@@ -87,7 +89,7 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 
 		double deviationY = deviation;
 		if (side == Direction.UP && !plastic) {
-			deviationY += 0.4;
+			deviationY += extraY;
 		}
 
 		double vx = 0.0172275;
@@ -107,6 +109,6 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 				world.random.nextTriangular((double)side.getOffsetZ() * deviation, vz * (double)speed)
 		);
 
-		world.spawnEntity(itemEntity);
+		return itemEntity;
 	}
 }

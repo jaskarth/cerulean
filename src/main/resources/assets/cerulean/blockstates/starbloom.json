@@ -1,28 +1,163 @@
 {
   "variants": {
-    "facing=down": {
+    "facing=down,petals=5": {
       "model": "cerulean:block/starbloom",
       "x": 180
     },
-    "facing=east": {
+    "facing=east,petals=5": {
       "model": "cerulean:block/starbloom",
       "x": 90,
       "y": 90
     },
-    "facing=north": {
+    "facing=north,petals=5": {
       "model": "cerulean:block/starbloom",
       "x": 90
     },
-    "facing=south": {
+    "facing=south,petals=5": {
       "model": "cerulean:block/starbloom",
       "x": 90,
       "y": 180
     },
-    "facing=up": {
+    "facing=up,petals=5": {
       "model": "cerulean:block/starbloom"
     },
-    "facing=west": {
+    "facing=west,petals=5": {
       "model": "cerulean:block/starbloom",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,petals=4": {
+      "model": "cerulean:block/starbloom_4",
+      "x": 180
+    },
+    "facing=east,petals=4": {
+      "model": "cerulean:block/starbloom_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,petals=4": {
+      "model": "cerulean:block/starbloom_4",
+      "x": 90
+    },
+    "facing=south,petals=4": {
+      "model": "cerulean:block/starbloom_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,petals=4": {
+      "model": "cerulean:block/starbloom_4"
+    },
+    "facing=west,petals=4": {
+      "model": "cerulean:block/starbloom_4",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,petals=3": {
+      "model": "cerulean:block/starbloom_3",
+      "x": 180
+    },
+    "facing=east,petals=3": {
+      "model": "cerulean:block/starbloom_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,petals=3": {
+      "model": "cerulean:block/starbloom_3",
+      "x": 90
+    },
+    "facing=south,petals=3": {
+      "model": "cerulean:block/starbloom_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,petals=3": {
+      "model": "cerulean:block/starbloom_3"
+    },
+    "facing=west,petals=3": {
+      "model": "cerulean:block/starbloom_3",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,petals=2": {
+      "model": "cerulean:block/starbloom_2",
+      "x": 180
+    },
+    "facing=east,petals=2": {
+      "model": "cerulean:block/starbloom_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,petals=2": {
+      "model": "cerulean:block/starbloom_2",
+      "x": 90
+    },
+    "facing=south,petals=2": {
+      "model": "cerulean:block/starbloom_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,petals=2": {
+      "model": "cerulean:block/starbloom_2"
+    },
+    "facing=west,petals=2": {
+      "model": "cerulean:block/starbloom_2",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,petals=1": {
+      "model": "cerulean:block/starbloom_1",
+      "x": 180
+    },
+    "facing=east,petals=1": {
+      "model": "cerulean:block/starbloom_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,petals=1": {
+      "model": "cerulean:block/starbloom_1",
+      "x": 90
+    },
+    "facing=south,petals=1": {
+      "model": "cerulean:block/starbloom_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,petals=1": {
+      "model": "cerulean:block/starbloom_1"
+    },
+    "facing=west,petals=1": {
+      "model": "cerulean:block/starbloom_1",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom",
+      "x": 180
+    },
+    "facing=east,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom",
+      "x": 90
+    },
+    "facing=south,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom"
+    },
+    "facing=west,petals=0": {
+      "model": "cerulean:block/eclipsed_starbloom",
       "x": 90,
       "y": 270
     }

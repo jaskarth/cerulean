@@ -31,7 +31,12 @@ public class BiomeDecorator {
 				new WellDecoration()
 		);
 
-		register(CeruleanBiomes.SKIES,
+//		register(CeruleanBiomes.SKIES,
+//				new TempleDecorator(),
+//				new TempleDecoration()
+//		);
+
+        register(CeruleanBiomes.SKIES,
 				new IslandDecorator(),
 				new IslandDecoration()
 		);
@@ -63,7 +68,7 @@ public class BiomeDecorator {
 
 		registerLive(CeruleanBiomes.SKIES,
 				new CountRangeDecorator(30, new IntRange(40, 150)),
-				new CeruleanPlantDecoration(4, 4, 32, CeruleanBlocks.CORAL)
+				new CoralDecoration(4, 4, 32, CeruleanBlocks.CORAL)
 		);
 
 		registerLive(CeruleanBiomes.SKIES,

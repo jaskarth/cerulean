@@ -1,6 +1,8 @@
 package fmt.cerulean.mixin.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import fmt.cerulean.client.ClientState;
+import fmt.cerulean.client.render.CeruleanRenderTypes;
 import fmt.cerulean.client.tex.gen.StaticTexture;
 import fmt.cerulean.item.component.ColorTriplex;
 import fmt.cerulean.item.component.PhotoComponent;
@@ -34,7 +36,8 @@ public abstract class MixinItemFrameEntityRenderer {
 	public void cerulean$renderPhoto(ItemFrameEntity itemFrameEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i, CallbackInfo ci) {
 		ItemStack itemStack = itemFrameEntity.getHeldItemStack();
 
-		if (itemStack.isOf(CeruleanItems.PHOTOGRAPH)) {
+		if (itemStack.isOf(CeruleanItems.PHOTOGRAPH) || itemStack.isOf(CeruleanItems.PHOTONEGATIVE)) {
+            boolean isNegative = itemStack.isOf(CeruleanItems.PHOTONEGATIVE);
 			PhotoComponent photo = itemStack.get(CeruleanItemComponents.PHOTO);
 			ColorTriplex color = itemStack.get(CeruleanItemComponents.COLOR_TRIPLEX);
 			if (photo != null) {
@@ -71,8 +74,12 @@ public abstract class MixinItemFrameEntityRenderer {
 					}
 				}
 
+                if (vertexConsumerProvider instanceof VertexConsumerProvider.Immediate imm) {
+                    imm.draw();
+                }
+
 				Matrix4f matrix4f = matrixStack.peek().getPositionMatrix();
-				VertexConsumer vertexConsumer = vertexConsumerProvider.getBuffer(RenderLayer.getText(id));
+                VertexConsumer vertexConsumer = vertexConsumerProvider.getBuffer(isNegative ? CeruleanRenderTypes.getCeruleanPhotonegative(id) : CeruleanRenderTypes.getCeruleanPhoto(id));
 
 				int light = this.getLight(itemFrameEntity, LightmapTextureManager.MAX_SKY_LIGHT_COORDINATE | 210, i);
 
@@ -81,6 +88,17 @@ public abstract class MixinItemFrameEntityRenderer {
 				vertexConsumer.vertex(matrix4f, 128.0F, 128.0F, -0.01F).color(c).texture(1.0F, 1.0F).light(light);
 				vertexConsumer.vertex(matrix4f, 128.0F, 0.0F, -0.01F).color(c).texture(1.0F, 0.0F).light(light);
 				vertexConsumer.vertex(matrix4f, 0.0F, 0.0F, -0.01F).color(c).texture(0.0F, 0.0F).light(light);
+
+                if (isNegative) {
+                    RenderSystem.setShaderColor(119 / 255f, 95 / 255f, 119 / 255f, 1f);
+                } else {
+                    RenderSystem.setShaderColor(1, 1, 1, 1);
+                }
+                if (vertexConsumerProvider instanceof VertexConsumerProvider.Immediate imm) {
+                    imm.draw();
+                }
+
+                RenderSystem.setShaderColor(1, 1, 1, 1);
 
 				matrixStack.pop();
 

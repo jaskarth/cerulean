@@ -11,6 +11,8 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.BlockView;
 
 public class SixSideOffsetter implements AbstractBlock.Offsetter {
+    public static final SixSideOffsetter INSTANCE = new SixSideOffsetter();
+
 	@Override
 	public Vec3d evaluate(BlockState state, BlockView world, BlockPos pos) {
 		Block block = state.getBlock();

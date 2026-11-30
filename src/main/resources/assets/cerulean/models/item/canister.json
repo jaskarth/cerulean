@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "cerulean:item/canister/empty"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fluid_type": 0.01
+      },
+      "model": "cerulean:item/canister/empty"
+    },
+    {
+      "predicate": {
+        "fluid_type": 0.02
+      },
+      "model": "cerulean:item/canister/polyethylene"
+    },
+    {
+      "predicate": {
+        "fluid_type": 0.03
+      },
+      "model": "cerulean:item/canister/water"
+    },
+    {
+      "predicate": {
+        "fluid_type": 0.04
+      },
+      "model": "cerulean:item/canister/lava"
+    },
+
+
+    {
+      "predicate": {
+        "fluid_type": 1.0
+      },
+      "model": "cerulean:item/canister"
+    }
+  ]
+}

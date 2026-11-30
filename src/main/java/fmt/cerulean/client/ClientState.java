@@ -23,6 +23,9 @@ public class ClientState {
 
 	public static final List<PlayerEntity> EMERGENCIES = new ArrayList<>();
 
+    public static int frontage = 0;
+    public static boolean frontaged;
+
 	public static int emergencyRender = -2;
 
 	public static Rect2i memoryLimits = null;

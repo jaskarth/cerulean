@@ -90,6 +90,8 @@
   "block.cerulean.cobbled_rock_candy": "Cobbled Rock Candy",
   "block.cerulean.glimmerlight": "Glimmerlight",
   "block.cerulean.glitterlight": "Glitterlight",
+  "block.cerulean.ductile_mesh": "Ductile Mesh",
+  "block.cerulean.skyvine": "Skyvine",
 
 
   "item.cerulean.pipe": "Pipe",
@@ -175,6 +177,8 @@
   "item.cerulean.cobbled_rock_candy": "Cobbled Rock Candy",
   "item.cerulean.glimmerlight": "Glimmerlight",
   "item.cerulean.glitterlight": "Glitterlight",
+  "item.cerulean.ductile_mesh": "Ductile Mesh",
+  "item.cerulean.skyvine": "Skyvine",
 
   "item.cerulean.berries": "Berries",
   "item.cerulean.glimmercrumb": "Glimmercrumb",
@@ -195,10 +199,7 @@
   "item.cerulean.candy_apple": "Candy Apple",
   "item.cerulean.glittering_coal": "Glittering Coal",
   "item.cerulean.oxidized_carrot": "Oxidized Carrot",
-  "item.cerulean.empty_drum": "Empty Drum",
-  "item.cerulean.polyethylene_drum": "Polyethylene Drum",
-  "item.cerulean.vacuum_pump": "Vacuum Pump",
-  "item.cerulean.depressurizer": "Depressurizer",
+  "item.cerulean.canister": "Canister",
   "item.cerulean.eye_of_vendor": "Eye of Vendor",
   "item.cerulean.eye_of_mender": "Eye of Mender",
   "item.cerulean.eye_of_return_to_sender": "Eye of Return to Sender",
@@ -236,6 +237,10 @@
   "item.cerulean.ancient_photograph": "Ancient Photograph",
   "item.cerulean.clementine": "Clementine",
   "item.cerulean.ball_bearing": "Ball Bearing",
+  "item.cerulean.anaglyph_glasses": "Anaglyph Glasses",
+  "item.cerulean.swimming_goggles": "Swimming Goggles",
+  "item.cerulean.citron": "Citron",
+  "item.cerulean.berry_pie": "Berry Pie",
 
   "item.cerulean.brilliant_ash_star": "Brilliant Ash Star",
   "item.cerulean.brilliant_cerulean_star": "Brilliant Cerulean Star",
@@ -272,6 +277,9 @@
   "item.cerulean.waning_rose_star": "Waning Rose Star",
   "item.cerulean.waning_turquoise_star": "Waning Turquoise Star",
   "item.cerulean.waning_viridian_star": "Waning Viridian Star",
+
+  "cerulean.modifier.anaglyph_glasses": "+ 3D Vision",
+  "cerulean.modifier.swimming_goggles": "+ Plasticlogged clarity",
 
   "fluid.cerulean.polyethylene": "Polyethylene",
   "fluid.cerulean.realized_polyethylene": "Polyethylene",
@@ -323,9 +331,13 @@
   "tag.item.cerulean.candescent_stars": "Candescent Stars",
   "tag.item.cerulean.brilliant_stars": "Brilliant Stars",
 
+  "tag.fluid.cerulean.polyethylene": "Polyethylene",
+
   "message.cerulean.flow_flavor": "Inspires dreams of %s %s...",
+  "message.cerulean.flow_amount": "Measuring enough flow for %s more...",
 
   "info.cerulean.berry_flavor": "Flavored with stars",
+  "info.cerulean.berry_pie_flavor": "Measures star flow",
   "info.cerulean.unblight": "Grows nearby crops to change",
   "info.cerulean.manifestation": "Places blocks ahead",
   "info.cerulean.anxiety_manifestation": "Destroys blocks ahead with a tool",
@@ -345,6 +357,9 @@
   "info.cerulean.recipe.revelation.power": "Perhaps a bit of power is needed?",
   "info.cerulean.dissolution.simple": "Spreads common plants",
   "info.cerulean.dissolution.advanced": "Spreads common and rare plants",
+  "info.cerulean.enlightened": "Requires a block light level of %s or higher",
+  "info.cerulean.umbral": "Plucks petals to craft",
+  "info.cerulean.fading": "Desaturates to craft",
 
   "info.cerulean.strongbox.recipe.unknowable.0": "I can't dream of what's inside.",
   "info.cerulean.strongbox.recipe.unknowable.1": "There's no way I can open it here.",

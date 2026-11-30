@@ -115,15 +115,7 @@ public class RealityAnchorBlockEntity extends BlockEntity implements NamedScreen
 	}
 
 	private static int getRadius(int fullness) {
-		int r;
-		if (fullness <= 2) {
-			r = 1;
-		} else if (fullness <= 4) {
-			r = 2;
-		} else {
-			r = 3;
-		}
-		return r;
+		return 1 + fullness + (fullness == 5 ? 1 : 0);
 	}
 
 	@Override

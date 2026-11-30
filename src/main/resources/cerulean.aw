@@ -34,3 +34,6 @@ accessible method net/minecraft/block/PointedDripstoneBlock getFluid (Lnet/minec
 
 accessible class net/minecraft/client/texture/ResourceTexture$TextureData
 accessible class net/minecraft/block/PointedDripstoneBlock$DrippingFluid
+
+accessible field net/minecraft/client/sound/Channel$SourceManager source Lnet/minecraft/client/sound/Source;
+accessible field net/minecraft/client/sound/Source pointer I

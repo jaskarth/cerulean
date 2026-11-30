@@ -18,7 +18,7 @@ public class BerryFlavoringBrushRecipe implements BrushRecipe {
 
 	@Override
 	public boolean canCraft(PigmentInventory inventory) {
-		if (inventory.containsAny(s -> s.isOf(CeruleanItems.BERRIES) && s.get(CeruleanItemComponents.FLOW_STATE) == null)) {
+		if (inventory.containsAny(s -> s.isOf(CeruleanItems.BERRIES) && s.get(CeruleanItemComponents.FLOW_STATE) == null) && inventory.opposing.empty()) {
 			return true;
 		}
 		return false;

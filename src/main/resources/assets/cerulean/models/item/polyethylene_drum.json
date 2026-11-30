@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "cerulean:item/drum/polyethylene_drum"
-  }
-}

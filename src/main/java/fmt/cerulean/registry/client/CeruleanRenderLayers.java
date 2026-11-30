@@ -55,7 +55,9 @@ public class CeruleanRenderLayers {
 				CeruleanBlocks.BLUESHADE,
 				CeruleanBlocks.PLANTED_STICK,
 				CeruleanBlocks.ROCK_CANDY,
-				CeruleanBlocks.ROCK_CANDY_SPIRE
+				CeruleanBlocks.ROCK_CANDY_SPIRE,
+				CeruleanBlocks.DUCTILE_MESH,
+				CeruleanBlocks.SKYVINE
 		);
 
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(),

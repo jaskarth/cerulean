@@ -117,7 +117,7 @@ public class UnblightBrushRecipe implements BrushRecipe {
 			} else if (block instanceof NetherWartBlock nb && world.random.nextInt(3) == 0) {
 				world.setBlockState(growUp, state.with(NetherWartBlock.AGE, state.get(NetherWartBlock.AGE) + 1));
 			}
-			world.syncWorldEvent(WorldEvents.BONE_MEAL_USED, growUp, 0);
+			world.syncWorldEvent(WorldEvents.BONE_MEAL_USED, growUp, 15);
 		}
 	}
 }

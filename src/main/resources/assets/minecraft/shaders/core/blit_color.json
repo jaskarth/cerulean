@@ -1,0 +1,15 @@
+{
+    "blend": {
+      "func": "add",
+      "srcrgb": "srcalpha",
+      "dstrgb": "1-srcalpha"
+    },
+    "vertex": "blit_color",
+    "fragment": "blit_color",
+    "samplers": [
+        { "name": "DiffuseSampler" }
+    ],
+    "uniforms": [
+      { "name": "ColorModulate", "type": "float",     "count": 4,  "values": [ 1.0, 1.0, 1.0, 1.0 ] }
+    ]
+}

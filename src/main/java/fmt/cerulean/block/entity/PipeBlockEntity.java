@@ -121,8 +121,8 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 				}
 			}
 		}
-		int connections = getConnectionCount();
-		bestFlow = depressure(bestFlow, connections);
+		int connections = getConnectionCount(getCachedState());
+		bestFlow = depressure(bestFlow, connections, PipeBlock.isEfficient(getCachedState()));
 		if (inputDir != null) {
 			if (bestDir == inputDir && bestFlow.equals(current)) {
 				return;
@@ -226,10 +226,10 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		return null;
 	}
 
-	private int getConnectionCount() {
+	public static int getConnectionCount(BlockState state) {
 		int c = 0;
 		for (Direction dir : Util.DIRECTIONS) {
-			if (getCachedState().get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
+			if (state.get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
 				// Real
 				c++;
 			}
@@ -271,10 +271,10 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		return nbt;
 	}
 
-	private FlowState depressure(FlowState state, int connections) {
+	public static FlowState depressure(FlowState state, int connections, boolean efficient) {
 		int div = Math.max(1, connections - 1);
 		int p = state.pressure() / div - 10;
-		if (PipeBlock.isEfficient(getCachedState())) {
+		if (efficient) {
 			p = p * 29 / 30;
 		} else {
 			p = p * 19 / 20;

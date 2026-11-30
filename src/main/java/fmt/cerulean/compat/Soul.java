@@ -85,10 +85,26 @@ public class Soul implements IMixinConfigPlugin {
 		)
 	);
 	private static final boolean AMBIENT = true;
+    private static final boolean UNYIELDING;
+
+    static {
+        boolean ephermal;
+        try {
+            Class.forName("net.fabricmc.loader.impl.transformer.EnvironmentStrippingData");
+            ephermal = false;
+        } catch (ClassNotFoundException e) {
+            ephermal = true;
+        }
+        UNYIELDING = ephermal;
+    }
+
 	private static Random random = new Random();
 
 	@Override
 	public void onLoad(String mixinPackage) {
+        if (UNYIELDING) {
+            return;
+        }
 		if (AMBIENT) {
 			try {
 				Deceive.them().all(new Will());
@@ -124,12 +140,10 @@ public class Soul implements IMixinConfigPlugin {
 										try {
 											byte[] b = Files.readAllBytes(p);
 											ClassReader reader = new ClassReader(b);
-											EnvironmentStrippingData data = new EnvironmentStrippingData(FabricLoaderImpl.ASM_VERSION, env.toString());
-											reader.accept(data, ClassReader.SKIP_CODE | ClassReader.SKIP_FRAMES);
-											if (data.stripEntireClass()) {
-												return;
-											}
-										} catch (Exception e) {
+                                            if (DMZ.shouldSkip(env, reader)) {
+                                                return;
+                                            }
+                                        } catch (Exception e) {
 											e.printStackTrace();
 										}
 									}
@@ -163,6 +177,17 @@ public class Soul implements IMixinConfigPlugin {
 		}
 	}
 
+    private static final class DMZ {
+        private static boolean shouldSkip(EnvType env, ClassReader reader) {
+            EnvironmentStrippingData data = new EnvironmentStrippingData(FabricLoaderImpl.ASM_VERSION, env.toString());
+            reader.accept(data, org.objectweb.asm.ClassReader.SKIP_CODE | ClassReader.SKIP_FRAMES);
+            if (data.stripEntireClass()) {
+                return true;
+            }
+            return false;
+        }
+    }
+
 	@Override
 	public String getRefMapperConfig() {
 		return null;
@@ -170,6 +195,12 @@ public class Soul implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        System.out.println(targetClassName);
+        if (UNYIELDING && mixinClassName.endsWith("Invariant")) {
+            return false;
+        } else if (!UNYIELDING && mixinClassName.endsWith("Transmuted")) {
+            return false;
+        }
 		return true;
 	}
 
@@ -365,7 +396,12 @@ public class Soul implements IMixinConfigPlugin {
 			return this.mimic.transformClass(environment, name, classNode);
 		}
 
-		@Override
+        @Override
+        public boolean couldTransformClass(MixinEnvironment environment, String name) {
+            return this.mimic.couldTransformClass(environment, name);
+        }
+
+        @Override
 		public byte[] generateClass(MixinEnvironment environment, String name) {
 			return this.mimic.generateClass(environment, name);
 		}

@@ -50,6 +50,12 @@ public abstract class MixinHeldItemRenderer {
 			ci.cancel();
 		}
 
+        if (item.isOf(CeruleanItems.PHOTONEGATIVE)) {
+            PhotographicRenderer.renderPhotoInHand((HeldItemRenderer) (Object) this, player, tickDelta, swingProgress, equipProgress, hand, item, matrices, vertexConsumers, light);
+
+            ci.cancel();
+        }
+
 		if (item.isOf(CeruleanItems.ANCIENT_PHOTOGRAPH)) {
 			PhotographicRenderer.renderPartialAncientPhoto((HeldItemRenderer) (Object) this, player, tickDelta, swingProgress, equipProgress, hand, item, matrices, vertexConsumers, light);
 

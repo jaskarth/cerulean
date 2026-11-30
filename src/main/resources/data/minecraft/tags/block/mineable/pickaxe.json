@@ -52,7 +52,14 @@
     "cerulean:smooth_inky_bricks",
     "cerulean:item_inductor",
     "cerulean:item_expeller",
-    "cerulean:reality_anchor"
+    "cerulean:reality_anchor",
+    "cerulean:projector",
+    "cerulean:redstone_parallax",
+    "cerulean:halite_bricks",
+    "cerulean:cobbled_rock_candy",
+    "cerulean:petrichorated_bricks",
+    "cerulean:rock_candy_spire",
+    "cerulean:ductile_mesh"
   ],
   "replace": false
 }

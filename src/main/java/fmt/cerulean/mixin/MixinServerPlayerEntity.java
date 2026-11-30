@@ -173,7 +173,7 @@ public abstract class MixinServerPlayerEntity extends PlayerEntity implements Co
 	}
 
 	@Inject(method = "dropSelectedItem", at = @At("HEAD"), cancellable = true)
-	private void cerulean$noDrops(boolean entireStack, CallbackInfoReturnable<Boolean> cir) {
+	private void cerulean$noDrops(CallbackInfoReturnable<Boolean> cir) {
 		if (this.getWorld().getDimensionEntry().getKey().get().getValue().equals(CeruleanDimensions.DREAMSCAPE)) {
 			cir.setReturnValue(false);
 		}

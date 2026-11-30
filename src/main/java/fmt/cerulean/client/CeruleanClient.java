@@ -5,11 +5,11 @@ import fmt.cerulean.Cerulean;
 import fmt.cerulean.block.entity.WellBlockEntity;
 import fmt.cerulean.client.effects.DreamscapeEffects;
 import fmt.cerulean.client.effects.SkiesEffects;
-import fmt.cerulean.client.render.DreamscapeRenderer;
-import fmt.cerulean.client.render.RenderVFX;
-import fmt.cerulean.client.render.SkiesRenderer;
+import fmt.cerulean.client.model.OrigamiModel;
+import fmt.cerulean.client.render.*;
 import fmt.cerulean.client.render.entity.EmergencyRenderer;
 import fmt.cerulean.client.render.entity.MemoryFrameRenderer;
+import fmt.cerulean.client.render.entity.OrigamiRenderer;
 import fmt.cerulean.client.render.item.EyeOfVenderer;
 import fmt.cerulean.client.screen.handled.ProjectorScreen;
 import fmt.cerulean.client.screen.handled.RealityAnchorScreen;
@@ -17,9 +17,7 @@ import fmt.cerulean.client.tex.CeruleanAtlasSource;
 import fmt.cerulean.client.tex.CeruleanModelLoadingPlugin;
 import fmt.cerulean.flow.recipe.BrushRecipes;
 import fmt.cerulean.fluid.CanisterFluidType;
-import fmt.cerulean.item.BlueprintItem;
 import fmt.cerulean.item.StarItem;
-import fmt.cerulean.item.component.PosPair;
 import fmt.cerulean.net.CeruleanClientNetworking;
 import fmt.cerulean.net.packet.UploadMemoryPacket;
 import fmt.cerulean.registry.*;
@@ -29,6 +27,7 @@ import fmt.cerulean.registry.client.CeruleanRenderLayers;
 import fmt.cerulean.world.CeruleanDimensions;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -40,29 +39,16 @@ import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.item.ClampedModelPredicateProvider;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.Camera;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.*;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockBox;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.shape.VoxelShapes;
 
 import java.io.IOException;
 
@@ -91,10 +77,9 @@ public class CeruleanClient implements ClientModInitializer {
 						Cerulean.id("block/polyethylene"), Cerulean.id("block/transparent")));
 
 		ClampedModelPredicateProvider fluidType = (stack, world, entity, seed) -> {
-			return stack.getOrDefault(CeruleanItemComponents.FLUID_TYPE, CanisterFluidType.NONE).ordinal() / 100.f;
+			return (stack.getOrDefault(CeruleanItemComponents.FLUID_TYPE, CanisterFluidType.EMPTY).ordinal() + 1) / 100.f;
 		};
-		ModelPredicateProviderRegistry.register(CeruleanItems.VACUUM_PUMP, Identifier.of("fluid_type"), fluidType);
-		ModelPredicateProviderRegistry.register(CeruleanItems.DEPRESSURIZER, Identifier.of("fluid_type"), fluidType);
+		ModelPredicateProviderRegistry.register(CeruleanItems.CANISTER, Identifier.of("fluid_type"), fluidType);
 		ModelPredicateProviderRegistry.register(CeruleanItems.EYE_OF_RETURN_TO_SENDER, Identifier.of("awakened"), (stack, world, entity, seed) -> {
 			if (stack.contains(CeruleanItemComponents.RETURN_TO_SENDER) && stack.get(CeruleanItemComponents.RETURN_TO_SENDER).target().isPresent()) {
 				return 1;
@@ -112,6 +97,9 @@ public class CeruleanClient implements ClientModInitializer {
 		EntityRendererRegistry.register(CeruleanEntities.MEMORY_FRAME, MemoryFrameRenderer::new);
 		EntityRendererRegistry.register(CeruleanEntities.OXIDATION_POTION, FlyingItemEntityRenderer::new);
 
+        EntityModelLayerRegistry.registerModelLayer(OrigamiModel.LAYER, OrigamiModel::getTexturedModelData);
+		EntityRendererRegistry.register(CeruleanEntities.ORIGAMI, OrigamiRenderer::new);
+
 		HandledScreens.register(CeruleanScreenHandlers.REALITY_ANCHOR, RealityAnchorScreen::new);
 		HandledScreens.register(CeruleanScreenHandlers.PROJECTOR, ProjectorScreen::new);
 
@@ -119,7 +107,7 @@ public class CeruleanClient implements ClientModInitializer {
 			ItemStack stack = MinecraftClient.getInstance().player.getMainHandStack();
 
 			if (stack.isOf(CeruleanItems.BLUEPRINT)) {
-				RenderVFX.renderHeldBlueprint(ctx, stack);
+				RenderVfx.renderHeldBlueprint(ctx, stack);
 			}
 		});
 
@@ -192,5 +180,24 @@ public class CeruleanClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STARTED.register(c -> {
 			BrushRecipes.registerModded();
 		});
+
+        CoreShaderRegistrationCallback.EVENT.register(callback -> {
+            callback.register(Identifier.ofVanilla("blit_screen_depth"), VertexFormats.BLIT_SCREEN, s -> CeruleanShaders.BLIT_SCREEN_DEPTH = s);
+            callback.register(Identifier.ofVanilla("blit_color"), VertexFormats.BLIT_SCREEN, s -> CeruleanShaders.BLIT_COLOR = s);
+            callback.register(Identifier.ofVanilla("rendertype_cerulean_photo"), VertexFormats.POSITION_COLOR_TEXTURE_LIGHT, s -> CeruleanShaders.RENDERTYPE_CERULEAN_PHOTO = s);
+            callback.register(Identifier.ofVanilla("rendertype_cerulean_photonegative"), VertexFormats.POSITION_COLOR_TEXTURE_LIGHT, s -> CeruleanShaders.RENDERTYPE_CERULEAN_PHOTONEGATIVE = s);
+        });
+
+        ItemTooltipCallback.EVENT.register((stack, ctx, type, tooltip) -> {
+            // Skip past the existing modifier text with index 3
+
+            if (stack.isOf(CeruleanItems.ANAGLYPH_GLASSES)) {
+                tooltip.add(3, Text.translatable("cerulean.modifier.anaglyph_glasses").formatted(Formatting.BLUE));
+            }
+
+            if (stack.isOf(CeruleanItems.SWIMMING_GOGGLES)) {
+                tooltip.add(3, Text.translatable("cerulean.modifier.swimming_goggles").formatted(Formatting.BLUE));
+            }
+        });
 	}
 }

@@ -18,6 +18,11 @@ public class CeruleanItemComponents {
 			.packetCodec(FlowState.PACKET_CODEC)
 			.build());
 
+    public static final ComponentType<Integer> FLOW_AMOUNT = register("flow_amount", ComponentType.<Integer>builder()
+            .codec(Codec.INT)
+            .packetCodec(PacketCodecs.INTEGER)
+            .build());
+
 	public static final ComponentType<Integer> FLUID_AMOUNT = register("fluid_amount", ComponentType.<Integer>builder()
 			.codec(Codec.INT)
 			.packetCodec(PacketCodecs.INTEGER)

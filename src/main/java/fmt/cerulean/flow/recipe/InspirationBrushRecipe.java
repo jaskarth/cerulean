@@ -5,6 +5,7 @@ import java.util.List;
 import fmt.cerulean.flow.FlowState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.world.LightType;
 
 public class InspirationBrushRecipe implements BrushRecipe {
 	public final CanvasRequirements canvas;
@@ -25,7 +26,11 @@ public class InspirationBrushRecipe implements BrushRecipe {
 			if (canvas.validOpposingBrightnesses.isEmpty() || canvas.validOpposingColors.isEmpty()) {
 				throw new IllegalStateException("Seems a something lacking inspiration");
 			}
-		}
+		} else {
+            if (!canvas.validOpposingBrightnesses.isEmpty() || !canvas.validOpposingColors.isEmpty()) {
+                throw new IllegalStateException("Inspiration is everywhere if you see it");
+            }
+        }
 		this.canvas = canvas;
 		this.time = time;
 		this.input = input;
@@ -59,16 +64,10 @@ public class InspirationBrushRecipe implements BrushRecipe {
 
 		public Uninspired(CanvasRequirements canvas, int time, Ingredient input, ItemStack output) {
 			super(canvas, time, List.of(input), output, false);
-			if (!canvas.validOpposingBrightnesses.isEmpty() || !canvas.validOpposingColors.isEmpty()) {
-				throw new IllegalStateException("Inspiration is everywhere if you see it");
-			}
 		}
 
 		public Uninspired(CanvasRequirements canvas, int time, List<Ingredient> input, ItemStack output) {
 			super(canvas, time, input, output, false);
-			if (!canvas.validOpposingBrightnesses.isEmpty() || !canvas.validOpposingColors.isEmpty()) {
-				throw new IllegalStateException("Inspiration is everywhere if you see it");
-			}
 		}
 
 
@@ -82,6 +81,41 @@ public class InspirationBrushRecipe implements BrushRecipe {
 			return canvas.canCraft(inventory.world, inventory.pos, inventory.flow) && inventory.containsAll(input);
 		}
 	}
+
+    public static class Enlightened extends InspirationBrushRecipe {
+        private final boolean inspired;
+        public final int enlightenment;
+
+        public Enlightened(CanvasRequirements canvas, int time, Ingredient input, ItemStack output, boolean inspired, int enlightenment) {
+            super(canvas, time, List.of(input), output, inspired);
+            this.inspired = inspired;
+            this.enlightenment = enlightenment;
+        }
+
+        public Enlightened(CanvasRequirements canvas, int time, List<Ingredient> input, ItemStack output, boolean inspired, int enlightenment) {
+            super(canvas, time, input, output, inspired);
+            this.inspired = inspired;
+            this.enlightenment = enlightenment;
+        }
+
+        @Override
+        public int getRequiredFlowInputs() {
+            return inspired ? 2 : 1;
+        }
+
+        @Override
+        public boolean canCraft(PigmentInventory inventory) {
+            if (inventory.world.getLightLevel(LightType.BLOCK, inventory.pos) >= this.enlightenment) {
+                if (inspired) {
+                    return canvas.canCraft(inventory.world, inventory.pos, inventory.flow, inventory.opposing) && inventory.containsAll(input);
+                } else {
+                    return canvas.canCraft(inventory.world, inventory.pos, inventory.flow) && inventory.containsAll(input);
+                }
+            }
+
+            return false;
+        }
+    }
 
 	public static interface Output {
 

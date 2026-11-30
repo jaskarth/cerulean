@@ -2,7 +2,6 @@ package fmt.cerulean.compat.emi;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -23,8 +22,8 @@ import fmt.cerulean.flow.FlowResources;
 import fmt.cerulean.flow.recipe.*;
 import fmt.cerulean.registry.CeruleanBlocks;
 import fmt.cerulean.registry.CeruleanItems;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.RegistryKeys;
@@ -61,13 +60,26 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 		for (BrushRecipe recipe : Stream.concat(BrushRecipes.SOLO_RECIPES.stream(), BrushRecipes.DUAL_RECIPES.stream()).toList()) {
 			Identifier id = BrushRecipes.GET_ID.get(recipe);
 			if (recipe instanceof InspirationBrushRecipe real) {
+                Text info = null;
+                List<BlockState> blocks = real.canvas.validBlocks.isEmpty() ? List.of() : List.of(real.canvas.validBlocks.iterator().next().getDefaultState());
+                if (real instanceof InspirationBrushRecipe.Enlightened enlight) {
+                    info = Text.translatable("info.cerulean.enlightened", enlight.enlightenment);
+                }
+                if (real instanceof DecayBrushRecipe.UmbralBrushRecipe umbral) {
+                    info = Text.translatable("info.cerulean.umbral");
+                    blocks = List.of(CeruleanBlocks.STARBLOOM.getDefaultState());
+                }
+                if (real instanceof DecayBrushRecipe.FadingBrushRecipe fading) {
+                    info = Text.translatable("info.cerulean.fading");
+                    blocks = List.of(CeruleanBlocks.BLUESHADE.getDefaultState());
+                }
 				registry.addRecipe(new EmiBrushRecipe(BRUSHING, id,
 					inputStars(real.canvas),
 					compressy(real.input.stream().map(EmiIngredient::of).toList()),
 					EmiStack.EMPTY,
 					List.of(EmiStack.of(real.output)),
-					real.canvas.validBlocks.isEmpty() ? List.of() : List.of(real.canvas.validBlocks.iterator().next().getDefaultState()),
-					null
+                        blocks,
+					info
 				));
 			} else if (recipe instanceof BerryFlavoringBrushRecipe real) {
 				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
@@ -77,6 +89,15 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 					List.of(),
 					List.of(),
 					Text.translatable("info.cerulean.berry_flavor")
+				));
+			} else if (recipe instanceof BerryPieFlavoringBrushRecipe real) {
+				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
+					List.of(ALL_STARS),
+					List.of(EmiStack.of(CeruleanItems.BERRY_PIE)),
+					EmiStack.EMPTY,
+					List.of(),
+					List.of(),
+					Text.translatable("info.cerulean.berry_pie_flavor")
 				));
 			} else if (recipe instanceof UnblightBrushRecipe real) {
 				registry.addRecipe(new EmiBrushRecipe(ROTATING, id,

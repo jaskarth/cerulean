@@ -3,6 +3,8 @@ package fmt.cerulean.world.gen.synth;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.StructureWorldAccess;
@@ -51,4 +53,14 @@ public class LiveAugmentedWorld implements DecoratingWorld {
 	public boolean isGen() {
 		return false;
 	}
+
+    @Override
+    public ServerWorld getServerWorld() {
+        return world.toServerWorld();
+    }
+
+    @Override
+    public MinecraftServer getServer() {
+        return world.getServer();
+    }
 }

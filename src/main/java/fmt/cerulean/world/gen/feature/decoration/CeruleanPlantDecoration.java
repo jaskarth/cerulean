@@ -59,6 +59,11 @@ public class CeruleanPlantDecoration extends Decoration {
 			world.setBlockState(local, this.block.getDefaultState()
 					.with(CeruleanPlantBlock.FACING, place.getOpposite())
 					.with(CeruleanPlantBlock.PLASTICLOGGED, state.isOf(CeruleanBlocks.POLYETHYLENE)));
+            onSetBlock(world, random, local, state);
 		}
 	}
+
+    protected void onSetBlock(DecoratingWorld world, Random random, BlockPos pos, BlockState oldState) {
+
+    }
 }

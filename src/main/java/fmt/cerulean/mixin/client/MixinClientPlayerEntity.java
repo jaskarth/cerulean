@@ -2,24 +2,29 @@ package fmt.cerulean.mixin.client;
 
 import com.mojang.authlib.GameProfile;
 import fmt.cerulean.block.entity.MimicBlockEntity;
+import fmt.cerulean.client.render.CeruleanVfx;
+import fmt.cerulean.client.sound.CeruleanSfx;
 import fmt.cerulean.client.ClientState;
 import fmt.cerulean.client.render.item.Holdable;
 import fmt.cerulean.client.render.item.Pressable;
+import fmt.cerulean.entity.PlasticSwimming;
 import fmt.cerulean.item.component.PhotoComponent;
-import fmt.cerulean.net.CeruleanNetworking;
 import fmt.cerulean.net.packet.CloseBehindPacket;
 import fmt.cerulean.net.packet.ReturnAgainPacket;
 import fmt.cerulean.net.packet.StaringPacket;
+import fmt.cerulean.registry.CeruleanBlocks;
+import fmt.cerulean.registry.CeruleanFluids;
 import fmt.cerulean.registry.CeruleanItemComponents;
 import fmt.cerulean.registry.CeruleanItems;
 import fmt.cerulean.world.CeruleanDimensions;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import org.spongepowered.asm.mixin.Mixin;
@@ -52,6 +57,16 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
 	public MixinClientPlayerEntity(ClientWorld world, GameProfile profile) {
 		super(world, profile);
 	}
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void cerulean$tickEarly(CallbackInfo ci) {
+        boolean plastic = this.isSubmergedIn(CeruleanFluids.POLYETHYLENE_TAG);
+        CeruleanVfx.updateIsInPlastic(plastic && !this.getInventory().getArmorStack(3).isOf(CeruleanItems.SWIMMING_GOGGLES));
+        CeruleanSfx.updateIsInPlastic(plastic);
+        CeruleanSfx.updateIsInDreamscape(this.getWorld().getDimensionEntry().getKey().get().getValue().equals(CeruleanDimensions.DREAMSCAPE));
+
+        CeruleanVfx.updateWearingAnaglyphGlasses(this.getInventory().getArmorStack(3).isOf(CeruleanItems.ANAGLYPH_GLASSES));
+    }
 
 	@Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/AbstractClientPlayerEntity;tick()V", shift = At.Shift.AFTER))
 	private void cerulean$clientPlayerTick(CallbackInfo ci) {
@@ -89,7 +104,7 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
 			}
 		}
 
-		if (this.getOffHandStack().isEmpty() && (getActiveItem().isOf(CeruleanItems.PHOTOGRAPH) || getActiveItem().isOf(CeruleanItems.ANCIENT_PHOTOGRAPH))) {
+		if (this.getOffHandStack().isEmpty() && (getActiveItem().isOf(CeruleanItems.PHOTOGRAPH) || getActiveItem().isOf(CeruleanItems.PHOTONEGATIVE) || getActiveItem().isOf(CeruleanItems.ANCIENT_PHOTOGRAPH))) {
 			if (isUsingItem()) {
 				cerulean$photoUsingTicks++;
 				cerulean$photoLetGo = false;
@@ -126,6 +141,14 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
 				ClientState.emergencyRender = -2;
 			}
 		}
+
+        if (MinecraftClient.getInstance().crosshairTarget instanceof BlockHitResult res && this.getWorld().getBlockState(res.getBlockPos()).isOf(CeruleanBlocks.FACADE)) {
+            ClientState.frontage = Math.min(ClientState.frontage + 1, 15);
+            ClientState.frontaged = true;
+        } else {
+            ClientState.frontage = Math.max(ClientState.frontage - 1, 0);
+            ClientState.frontaged = false;
+        }
 	}
 
 	@Inject(method = "dropSelectedItem", at = @At("HEAD"), cancellable = true)

@@ -75,6 +75,8 @@ public record ColorTriplex(Optional<FlowResource.Color> a, Optional<FlowResource
 		Vector3f colC = c.map(FlowResource.Color::toRGBVec).orElse(new Vector3f(0, 0, 0));
 
 		Vector3f res = colA.add(colB).add(colC);
+        res = res.mul(res);
+        res = res.div(1.5f);
 
 		int r = (int) MathHelper.clampedMap(res.x, 0, 1, 0, 255);
 		int g = (int) MathHelper.clampedMap(res.y, 0, 1, 0, 255);

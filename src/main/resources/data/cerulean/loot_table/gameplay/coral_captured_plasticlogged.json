@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:air",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:raw_iron",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:raw_copper",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_pane",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:glass_lens",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:petrichor",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:halite",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:crushed_halite",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:patina",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

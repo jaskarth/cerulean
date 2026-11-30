@@ -2,10 +2,13 @@ package fmt.cerulean.registry;
 
 import fmt.cerulean.Cerulean;
 import fmt.cerulean.entity.MemoryFrameEntity;
+import fmt.cerulean.entity.OrigamiEntity;
 import fmt.cerulean.entity.OxidationPotionEntity;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.passive.TropicalFishEntity;
 import net.minecraft.entity.projectile.thrown.PotionEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -26,8 +29,16 @@ public class CeruleanEntities {
 					.build("oxiation_potion")
 	);
 
-	public static void init() {
+    public static final EntityType<OrigamiEntity> ORIGAMI = register("origami",
+            EntityType.Builder.create(OrigamiEntity::new, SpawnGroup.WATER_AMBIENT)
+                    .dimensions(0.5F, 0.4F)
+                    .eyeHeight(0.26F)
+                    .maxTrackingRange(4)
+                    .build("origami")
+    );
 
+	public static void init() {
+        FabricDefaultAttributeRegistry.register(ORIGAMI, OrigamiEntity.createOrigamiAttributes());
 	}
 
 	private static <T extends Entity> EntityType<T> register(String id, EntityType<T> type) {

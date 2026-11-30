@@ -1,28 +1,163 @@
 {
   "variants": {
-    "facing=down": {
+    "facing=down,saturation=5": {
       "model": "cerulean:block/blueshade",
       "x": 180
     },
-    "facing=east": {
+    "facing=east,saturation=5": {
       "model": "cerulean:block/blueshade",
       "x": 90,
       "y": 90
     },
-    "facing=north": {
+    "facing=north,saturation=5": {
       "model": "cerulean:block/blueshade",
       "x": 90
     },
-    "facing=south": {
+    "facing=south,saturation=5": {
       "model": "cerulean:block/blueshade",
       "x": 90,
       "y": 180
     },
-    "facing=up": {
+    "facing=up,saturation=5": {
       "model": "cerulean:block/blueshade"
     },
-    "facing=west": {
+    "facing=west,saturation=5": {
       "model": "cerulean:block/blueshade",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,saturation=4": {
+      "model": "cerulean:block/blueshade_4",
+      "x": 180
+    },
+    "facing=east,saturation=4": {
+      "model": "cerulean:block/blueshade_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,saturation=4": {
+      "model": "cerulean:block/blueshade_4",
+      "x": 90
+    },
+    "facing=south,saturation=4": {
+      "model": "cerulean:block/blueshade_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,saturation=4": {
+      "model": "cerulean:block/blueshade_4"
+    },
+    "facing=west,saturation=4": {
+      "model": "cerulean:block/blueshade_4",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,saturation=3": {
+      "model": "cerulean:block/blueshade_3",
+      "x": 180
+    },
+    "facing=east,saturation=3": {
+      "model": "cerulean:block/blueshade_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,saturation=3": {
+      "model": "cerulean:block/blueshade_3",
+      "x": 90
+    },
+    "facing=south,saturation=3": {
+      "model": "cerulean:block/blueshade_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,saturation=3": {
+      "model": "cerulean:block/blueshade_3"
+    },
+    "facing=west,saturation=3": {
+      "model": "cerulean:block/blueshade_3",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,saturation=2": {
+      "model": "cerulean:block/blueshade_2",
+      "x": 180
+    },
+    "facing=east,saturation=2": {
+      "model": "cerulean:block/blueshade_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,saturation=2": {
+      "model": "cerulean:block/blueshade_2",
+      "x": 90
+    },
+    "facing=south,saturation=2": {
+      "model": "cerulean:block/blueshade_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,saturation=2": {
+      "model": "cerulean:block/blueshade_2"
+    },
+    "facing=west,saturation=2": {
+      "model": "cerulean:block/blueshade_2",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,saturation=1": {
+      "model": "cerulean:block/blueshade_1",
+      "x": 180
+    },
+    "facing=east,saturation=1": {
+      "model": "cerulean:block/blueshade_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,saturation=1": {
+      "model": "cerulean:block/blueshade_1",
+      "x": 90
+    },
+    "facing=south,saturation=1": {
+      "model": "cerulean:block/blueshade_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,saturation=1": {
+      "model": "cerulean:block/blueshade_1"
+    },
+    "facing=west,saturation=1": {
+      "model": "cerulean:block/blueshade_1",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,saturation=0": {
+      "model": "cerulean:block/grayshade",
+      "x": 180
+    },
+    "facing=east,saturation=0": {
+      "model": "cerulean:block/grayshade",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,saturation=0": {
+      "model": "cerulean:block/grayshade",
+      "x": 90
+    },
+    "facing=south,saturation=0": {
+      "model": "cerulean:block/grayshade",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,saturation=0": {
+      "model": "cerulean:block/grayshade"
+    },
+    "facing=west,saturation=0": {
+      "model": "cerulean:block/grayshade",
       "x": 90,
       "y": 270
     }

@@ -8,6 +8,7 @@ import fmt.cerulean.client.tex.gen.StaticTexture;
 import fmt.cerulean.item.component.ColorTriplex;
 import fmt.cerulean.item.component.PhotoComponent;
 import fmt.cerulean.registry.CeruleanItemComponents;
+import fmt.cerulean.registry.CeruleanItems;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.RenderLayer;
@@ -28,9 +29,10 @@ import org.joml.Vector3f;
 
 public class PhotographicRenderer {
 	public static void renderPhotoInHand(HeldItemRenderer renderer, AbstractClientPlayerEntity player, float tickDelta, float swingProgress, float equipProgress, Hand hand, ItemStack item, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
+        boolean isNegative = item.isOf(CeruleanItems.PHOTONEGATIVE);
 		matrices.push();
 		setupPhotographicTransforms(renderer, player, tickDelta, swingProgress, equipProgress, hand, matrices, vertexConsumers, light);
-		renderPhotoBackground(matrices, vertexConsumers, light);
+		renderPhotoBackground(matrices, vertexConsumers, light, isNegative);
 		VertexConsumer vertexConsumer;
 		Matrix4f matrix4f;
 
@@ -53,10 +55,15 @@ public class PhotographicRenderer {
 			}
 		}
 
+        RenderSystem.setShaderColor(1, 1, 1, isNegative ? 0.75f : 1);
+        if (vertexConsumers instanceof VertexConsumerProvider.Immediate imm) {
+            imm.draw();
+        }
+
 		int c = color == null ? 0xFFFFFFFF : color.toABGR();
 		matrix4f = matrices.peek().getPositionMatrix();
 
-		vertexConsumer = vertexConsumers.getBuffer(RenderLayer.getText(id));
+		vertexConsumer = vertexConsumers.getBuffer(isNegative ? CeruleanRenderTypes.getCeruleanPhotonegative(id) : CeruleanRenderTypes.getCeruleanPhoto(id));
 
 		vertexConsumer.vertex(matrix4f, 0.0F, 128.0F, -0.01F).color(c).texture(0.0F, 1.0F).light(light);
 		vertexConsumer.vertex(matrix4f, 128.0F, 128.0F, -0.01F).color(c).texture(1.0F, 1.0F).light(light);
@@ -65,10 +72,21 @@ public class PhotographicRenderer {
 
 		matrices.pop();
 
+        if (isNegative) {
+            RenderSystem.setShaderColor(119 / 255f, 95 / 255f, 119 / 255f, 0.75f);
+        } else {
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+        }
+        if (vertexConsumers instanceof VertexConsumerProvider.Immediate imm) {
+            imm.draw();
+        }
+
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+
 	}
 
-	private static void renderPhotoBackground(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
-		VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderLayer.getText(Cerulean.id("textures/gui/paper.png")));
+	private static void renderPhotoBackground(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, boolean isNegative) {
+		VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderLayer.getText(Cerulean.id(isNegative ? "textures/gui/film.png" : "textures/gui/paper.png")));
 		Matrix4f matrix4f = matrices.peek().getPositionMatrix();
 		vertexConsumer.vertex(matrix4f, -7.0F, 135.0F, 0.0F).color(Colors.WHITE).texture(0.0F, 1.0F).light(light);
 		vertexConsumer.vertex(matrix4f, 135.0F, 135.0F, 0.0F).color(Colors.WHITE).texture(1.0F, 1.0F).light(light);
@@ -80,7 +98,7 @@ public class PhotographicRenderer {
 		matrices.push();
 
 		setupPhotographicTransforms(renderer, player, tickDelta, swingProgress, equipProgress, hand, matrices, vertexConsumers, light);
-		renderPhotoBackground(matrices, vertexConsumers, light);
+		renderPhotoBackground(matrices, vertexConsumers, light, false);
 		MinecraftClient client = MinecraftClient.getInstance();
 
 		Matrix4f mv = RenderSystem.getModelViewMatrix();

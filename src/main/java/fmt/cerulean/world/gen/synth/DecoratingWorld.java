@@ -2,6 +2,8 @@ package fmt.cerulean.world.gen.synth;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import org.jetbrains.annotations.Nullable;
@@ -19,4 +21,8 @@ public interface DecoratingWorld {
 	long getSeed();
 
 	boolean isGen();
+
+    ServerWorld getServerWorld();
+
+    MinecraftServer getServer();
 }

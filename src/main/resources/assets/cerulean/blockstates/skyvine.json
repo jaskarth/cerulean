@@ -1,0 +1,257 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine"
+      },
+      "when": {
+        "north": "true",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "true",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "true",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "up": "true",
+        "fruit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "false"
+      }
+    },
+
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit"
+      },
+      "when": {
+        "north": "true",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "true",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "true",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "up": "true",
+        "fruit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cerulean:block/skyvine_fruit",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "fruit": "true"
+      }
+    }
+  ]
+}

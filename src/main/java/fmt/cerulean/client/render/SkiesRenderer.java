@@ -23,8 +23,8 @@ public class SkiesRenderer implements DimensionRenderingRegistry.SkyRenderer {
 	@Override
 	public void render(WorldRenderContext context) {
 		if (stars == null) {
-			stars = RenderVFX.renderStars(Tessellator.getInstance(), RenderVFX.StarsMode.REGULAR);
-			star = RenderVFX.renderStars(Tessellator.getInstance(), RenderVFX.StarsMode.SPECIAL);
+			stars = RenderVfx.renderStars(Tessellator.getInstance(), RenderVfx.StarsMode.REGULAR);
+			star = RenderVfx.renderStars(Tessellator.getInstance(), RenderVfx.StarsMode.SPECIAL);
 		}
 
 		MatrixStack matrices = new MatrixStack();

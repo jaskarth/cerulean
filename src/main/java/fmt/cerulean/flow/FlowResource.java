@@ -84,7 +84,7 @@ public interface FlowResource {
 
 		public Vector3f toRGBVec() {
 			int rgb = toRGB();
-			return new Vector3f(((rgb >> 0) & 0xFF) / 255.f, ((rgb >> 8) & 0xFF) / 255.f, ((rgb >> 16) & 0xFF) / 255.f);
+			return new Vector3f(((rgb >> 16) & 0xFF) / 255.f, ((rgb >> 8) & 0xFF) / 255.f, ((rgb >> 0) & 0xFF) / 255.f);
 		}
 
 		public int toRGB() {

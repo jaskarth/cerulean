@@ -31,6 +31,8 @@ public class CeruleanBlockEntities {
 	public static final BlockEntityType<ItemExpellerBlockEntity> ITEM_EXPELLER = register("item_expeller", ItemExpellerBlockEntity::new, CeruleanBlocks.ITEM_EXPELLER);
 	public static final BlockEntityType<RedstoneParallaxBlockEntity> REDSTONE_PARALLAX = register("redstone_parallax", RedstoneParallaxBlockEntity::new, CeruleanBlocks.REDSTONE_PARALLAX);
 	public static final BlockEntityType<IslandSeedBlockEntity> ISLAND_SEED = register("island_seed", IslandSeedBlockEntity::new, CeruleanBlocks.ISLAND_SEED);
+	public static final BlockEntityType<FacadeBlockEntity> FACADE = register("facade", FacadeBlockEntity::new, CeruleanBlocks.FACADE);
+	public static final BlockEntityType<CoralBlockEntity> CORAL = register("coral", CoralBlockEntity::new, CeruleanBlocks.CORAL);
 
 	public static void init() {
 	}

@@ -2,6 +2,7 @@ package fmt.cerulean.registry;
 
 import fmt.cerulean.Cerulean;
 import fmt.cerulean.block.*;
+import fmt.cerulean.block.CoralBlock;
 import fmt.cerulean.block.PillarBlock;
 import fmt.cerulean.mixin.BlockSettingsAccessor;
 import fmt.cerulean.util.SixSideOffsetter;
@@ -130,6 +131,8 @@ public final class CeruleanBlocks {
 			)
 	);
 
+    public static final Block DUCTILE_MESH = register("ductile_mesh", new PaneBlock(AbstractBlock.Settings.copy(Blocks.IRON_BARS)));
+
 	// Foliage
 
 	public static final Block SKYGRASS = register("skygrass",
@@ -143,7 +146,7 @@ public final class CeruleanBlocks {
 					.pistonBehavior(PistonBehavior.DESTROY))));
 
 	public static final Block CORAL = register("coral",
-			new CeruleanPlantBlock(offsetter(
+			new CoralBlock(offsetter(
 					AbstractBlock.Settings.create()
 					.mapColor(MapColor.ORANGE)
 					.noCollision()
@@ -162,7 +165,7 @@ public final class CeruleanBlocks {
 					.pistonBehavior(PistonBehavior.DESTROY))));
 
 	public static final Block STARBLOOM = register("starbloom",
-			new CeruleanPlantBlock(offsetter(
+			new StarbloomBlock(offsetter(
 					AbstractBlock.Settings.create()
 							.mapColor(MapColor.RED)
 							.noCollision()
@@ -171,7 +174,7 @@ public final class CeruleanBlocks {
 							.pistonBehavior(PistonBehavior.DESTROY))));
 
 	public static final Block BLUESHADE = register("blueshade",
-			new CeruleanPlantBlock(offsetter(
+			new BlueshadeBlock(offsetter(
 					AbstractBlock.Settings.create()
 							.mapColor(MapColor.BLUE)
 							.noCollision()
@@ -214,6 +217,15 @@ public final class CeruleanBlocks {
 					.breakInstantly()
 					.sounds(BlockSoundGroup.GRASS)
 					.pistonBehavior(PistonBehavior.DESTROY)));
+
+    public static final Block SKYVINE = register("skyvine",
+            new SkyvineBlock(AbstractBlock.Settings.create()
+                    .mapColor(MapColor.DARK_GREEN)
+                    .ticksRandomly()
+                    .noCollision()
+                    .breakInstantly()
+                    .sounds(BlockSoundGroup.GRASS)
+                    .pistonBehavior(PistonBehavior.DESTROY)));
 
 	public static final Block SPARKBLOSSOM = register("sparkblossom",
 			new CeruleanPlantBlock(offsetter(
@@ -444,6 +456,9 @@ public final class CeruleanBlocks {
 
 	public static final Block INKY_VOID = register("inky_void",
 			new InkyVoidBlock(AbstractBlock.Settings.copy(Blocks.BEDROCK)));
+
+    public static final Block FACADE = register("facade",
+            new FacadeBlock(AbstractBlock.Settings.copy(Blocks.BEDROCK)));
 	
 	// Fluid
 	public static final Block POLYETHYLENE = registerBlockOnly("polyethylene", new PolyethylyneBlock(
@@ -499,7 +514,7 @@ public final class CeruleanBlocks {
 
 	private static AbstractBlock.Settings offsetter(AbstractBlock.Settings settings) {
 
-		((BlockSettingsAccessor)settings).setOffsetter(new SixSideOffsetter());
+		((BlockSettingsAccessor)settings).setOffsetter(SixSideOffsetter.INSTANCE);
 
 		return settings;
 	}

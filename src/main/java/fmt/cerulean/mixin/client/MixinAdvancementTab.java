@@ -1,5 +1,7 @@
 package fmt.cerulean.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import fmt.cerulean.advancement.CeruleanAdvancementTab;
 import fmt.cerulean.advancement.CeruleanAdvancementWidget;
 import net.minecraft.advancement.AdvancementDisplay;
@@ -9,29 +11,27 @@ import net.minecraft.client.gui.screen.advancement.AdvancementTab;
 import net.minecraft.client.gui.screen.advancement.AdvancementTabType;
 import net.minecraft.client.gui.screen.advancement.AdvancementWidget;
 import net.minecraft.client.gui.screen.advancement.AdvancementsScreen;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
 @Mixin(AdvancementTab.class)
 public class MixinAdvancementTab {
-	@Mutable
-	@Shadow @Final public AdvancementWidget rootWidget;
-
-	@Inject(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screen/advancement/AdvancementTab;rootWidget:Lnet/minecraft/client/gui/screen/advancement/AdvancementWidget;", opcode = Opcodes.GETFIELD))
-	private void cerulean$widget(MinecraftClient client, AdvancementsScreen screen, AdvancementTabType type, int index, PlacedAdvancement root, AdvancementDisplay display, CallbackInfo ci) {
-		if ((Object)this instanceof CeruleanAdvancementTab) {
-			this.rootWidget = new CeruleanAdvancementWidget((AdvancementTab) (Object)this, client, root, display);
-		}
-	}
+    @WrapOperation(method = "<init>(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/gui/screen/advancement/AdvancementsScreen;Lnet/minecraft/client/gui/screen/advancement/AdvancementTabType;ILnet/minecraft/advancement/PlacedAdvancement;Lnet/minecraft/advancement/AdvancementDisplay;)V",
+            at = @At(value = "NEW", target = "net/minecraft/client/gui/screen/advancement/AdvancementWidget"))
+    private AdvancementWidget cerulean$widget(AdvancementTab tab, MinecraftClient client, PlacedAdvancement root, AdvancementDisplay display, Operation<AdvancementWidget> original) {
+        if ((Object)this instanceof CeruleanAdvancementTab) {
+            return new CeruleanAdvancementWidget((AdvancementTab) (Object)this, client, root, display);
+        }
+        return original.call(this, client, root, display);
+    }
 
 	@Inject(method = "create", at = @At("HEAD"), cancellable = true)
 	private static void cerulean$createTab(MinecraftClient client, AdvancementsScreen screen, int index, PlacedAdvancement root, CallbackInfoReturnable<AdvancementTab> cir) {
