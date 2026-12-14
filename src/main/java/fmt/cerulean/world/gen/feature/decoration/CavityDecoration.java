@@ -90,10 +90,9 @@ public class CavityDecoration extends Decoration {
 
 						if (world.getBlockEntity(local) instanceof WellBlockEntity well) {
 							FlowResource.Brightness brightness = switch (random.nextInt(10)) {
-								case 0 -> FlowResource.Brightness.BRILLIANT;
-								case 1, 2, 3 -> FlowResource.Brightness.INNOCUOUS;
-								case 4, 5, 6 -> FlowResource.Brightness.CANDESCENT;
-								default -> FlowResource.Brightness.WANING;
+								case 0, 1, 2 -> FlowResource.Brightness.BRILLIANT;
+								case 3, 4, 5 -> FlowResource.Brightness.CANDESCENT;
+								default -> FlowResource.Brightness.INNOCUOUS;
 							};
 
 							FlowState flow = new FlowState(FlowResources.star(FlowResource.Color.values()[random.nextInt(FlowResource.Color.amount)], brightness),

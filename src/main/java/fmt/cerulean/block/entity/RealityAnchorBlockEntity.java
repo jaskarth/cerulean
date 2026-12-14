@@ -78,7 +78,7 @@ public class RealityAnchorBlockEntity extends BlockEntity implements NamedScreen
 			FlowState exported = flow.getExportedState(direction);
 
 			int newFullness;
-			if (exported.pressure() < 1000) {
+			if (exported.pressure() < 500) {
 				newFullness = 0;
 			} else if (exported.pressure() < 2500) {
 				newFullness = 1;

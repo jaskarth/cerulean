@@ -59,7 +59,21 @@
     "cerulean:cobbled_rock_candy",
     "cerulean:petrichorated_bricks",
     "cerulean:rock_candy_spire",
-    "cerulean:ductile_mesh"
+    "cerulean:ductile_mesh",
+    "cerulean:address_plaque",
+    "cerulean:decorative_plaque",
+    "cerulean:lost_and_found_plaque",
+    "cerulean:flag",
+
+    "cerulean:halite_brick_stairs",
+    "cerulean:halite_brick_slab",
+    "cerulean:halite_brick_wall",
+    "cerulean:petrichorated_brick_stairs",
+    "cerulean:petrichorated_brick_slab",
+    "cerulean:petrichorated_brick_wall",
+    "cerulean:cobbled_rock_candy_stairs",
+    "cerulean:cobbled_rock_candy_slab",
+    "cerulean:cobbled_rock_candy_wall"
   ],
   "replace": false
 }

@@ -11,17 +11,28 @@ import net.minecraft.util.Formatting;
 import java.util.List;
 
 public class CoralStrainerItem extends Item {
-	public CoralStrainerItem(Settings settings) {
+    private final boolean invert;
+
+    public CoralStrainerItem(Settings settings, boolean invert) {
 		super(settings);
-	}
+        this.invert = invert;
+    }
 
 	@Override
 	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
 		if (stack.contains(CeruleanItemComponents.ITEM_STACK)) {
 			ItemStack st = stack.get(CeruleanItemComponents.ITEM_STACK);
-			tooltip.add(Text.literal(Formatting.GRAY + "Dreaming of " + Formatting.RESET).append(st.getName()).append(Formatting.GRAY + "..."));
+            String s = "Straining ";
+            if (invert) {
+                s += "against ";
+            }
+            tooltip.add(Text.literal(Formatting.GRAY + s + Formatting.RESET).append(st.getName()).append(Formatting.GRAY + "..."));
 		} else {
-			tooltip.add(Text.of(Formatting.GRAY + "Empty...?"));
+            if (invert) {
+                tooltip.add(Text.of(Formatting.GRAY + "Everything...?"));
+            } else {
+                tooltip.add(Text.of(Formatting.GRAY + "Empty...?"));
+            }
 		}
 	}
 }

@@ -2,7 +2,10 @@
   "values": [
     "cerulean:spacerock_wall",
     "cerulean:spacebrick_wall",
-    "cerulean:inky_brick_wall"
+    "cerulean:inky_brick_wall",
+    "cerulean:halite_brick_wall",
+    "cerulean:petrichorated_brick_wall",
+    "cerulean:cobbled_rock_candy_wall"
   ],
   "replace": false
 }

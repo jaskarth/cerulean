@@ -39,27 +39,14 @@ public abstract class MixinServerWorld extends World implements StructureWorldAc
 
 	@Shadow public abstract ServerWorld toServerWorld();
 
-	@Shadow @Final private List<ServerPlayerEntity> players;
-
 	protected MixinServerWorld(MutableWorldProperties properties, RegistryKey<World> registryRef, DynamicRegistryManager registryManager, RegistryEntry<DimensionType> dimensionEntry, Supplier<Profiler> profiler, boolean isClient, boolean debugWorld, long biomeAccess, int maxChainedNeighborUpdates) {
 		super(properties, registryRef, registryManager, dimensionEntry, profiler, isClient, debugWorld, biomeAccess, maxChainedNeighborUpdates);
 	}
 
-	@Inject(method = "tick", at = @At("HEAD"))
-	private void cerulean$handleSleep(BooleanSupplier shouldKeepTicking, CallbackInfo ci) {
-
-		for (ServerPlayerEntity player : new ArrayList<>(this.players)) {
-			if (player.canResetTimeBySleeping() && DreamscapeTeleporter.isSpecialSleep(player)) {
-				DreamscapeTeleporter.handleTeleport(toServerWorld());
-				player.wakeUp(false, false);
-			}
-		}
+	@Inject(method = "wakeSleepingPlayers", at = @At("HEAD"))
+	public void handleSleep(CallbackInfo ci) {
+		DreamscapeTeleporter.handleTeleport(toServerWorld());
 	}
-
-//	@Inject(method = "wakeSleepingPlayers", at = @At("HEAD"))
-//	public void handleSleep(CallbackInfo ci) {
-//		DreamscapeTeleporter.handleTeleport(toServerWorld());
-//	}
 
 	@Inject(method = "spawnEntity", at = @At("HEAD"), cancellable = true)
 	private void cerulean$noEntitySpawn(Entity entity, CallbackInfoReturnable<Boolean> cir) {

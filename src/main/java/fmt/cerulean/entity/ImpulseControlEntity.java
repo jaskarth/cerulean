@@ -1,6 +1,6 @@
 package fmt.cerulean.entity;
 
-import java.util.Map;
+import java.util.*;
 
 import com.google.common.base.Predicates;
 import com.google.common.collect.Maps;
@@ -126,6 +126,28 @@ public class ImpulseControlEntity extends Entity {
 			}
 		}
 	}
+
+    public static String uncorrected(Random random) {
+        Set<String> uncorrected = CORRECTIVE_BEHAVIORS.keySet();
+        int skip = random.nextInt(uncorrected.size());
+        Iterator<String> itr = uncorrected.iterator();
+        for (int i = 0; i < skip; i++) {
+            itr.next();
+        }
+
+        return itr.next();
+    }
+
+    public static String corrected(Random random) {
+        Collection<String> uncorrected = CORRECTIVE_BEHAVIORS.values();
+        int skip = random.nextInt(uncorrected.size());
+        Iterator<String> itr = uncorrected.iterator();
+        for (int i = 0; i < skip; i++) {
+            itr.next();
+        }
+
+        return itr.next();
+    }
 
 	public float getHeat() {
 		if (time < 40) {

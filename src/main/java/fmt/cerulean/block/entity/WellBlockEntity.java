@@ -42,9 +42,8 @@ public class WellBlockEntity extends BlockEntity implements FlowOutreach, Obedie
 
 	public void giveRandomStars() {
 		java.util.Random random = new java.util.Random();
-		Brightness brightness = switch (random.nextInt(20)) {
-			case 0 -> Brightness.BRILLIANT;
-			case 1 -> Brightness.INNOCUOUS;
+		Brightness brightness = switch (random.nextInt(3)) {
+			case 0, 1 -> Brightness.BRILLIANT;
 			default -> Brightness.CANDESCENT;
 		};
 		flow = new FlowState(FlowResources.star(Color.values()[random.nextInt(Color.amount)], brightness), world.random.nextBetween(9_000, 11_000));

@@ -29,6 +29,7 @@ public class CeruleanRenderLayers {
 				CeruleanBlocks.IRON_VALVE,
 				CeruleanBlocks.CHIMERIC_VALVE,
 				CeruleanBlocks.CORAL,
+				CeruleanBlocks.INVERT_CORAL,
 				CeruleanBlocks.SKYGRASS,
 				CeruleanBlocks.SPARKBLOSSOM,
 				CeruleanBlocks.GLITTERING_SPARKBLOSSOM,

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "cerulean:block/cobbled_rock_candy",
+    "side": "cerulean:block/cobbled_rock_candy",
+    "top": "cerulean:block/cobbled_rock_candy"
+  }
+}

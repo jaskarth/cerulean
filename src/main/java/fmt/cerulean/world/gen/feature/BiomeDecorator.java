@@ -46,6 +46,11 @@ public class BiomeDecorator {
 				new IslandAugmentDecoration()
 		);
 
+        register(CeruleanBiomes.SKIES,
+				new NoOpDecorator(),
+				new VinesDecoration()
+		);
+
 		registerLive(CeruleanBiomes.SKIES,
 				new NoOpDecorator(),
 				new CavityDecoration()
@@ -68,7 +73,7 @@ public class BiomeDecorator {
 
 		registerLive(CeruleanBiomes.SKIES,
 				new CountRangeDecorator(30, new IntRange(40, 150)),
-				new CoralDecoration(4, 4, 32, CeruleanBlocks.CORAL)
+				new CoralDecoration(4, 4, 32, CeruleanBlocks.CORAL, false)
 		);
 
 		registerLive(CeruleanBiomes.SKIES,
@@ -77,7 +82,7 @@ public class BiomeDecorator {
 		);
 
 		registerLive(CeruleanBiomes.SKIES,
-				new CountRangeDecorator(18, new IntRange(40, 150)),
+				new CountRangeDecorator(22, new IntRange(40, 150)),
 				new CeruleanPlantDecoration(4, 4, 28, CeruleanBlocks.SPARKBLOSSOM)
 		);
 

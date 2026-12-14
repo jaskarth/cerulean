@@ -32,13 +32,14 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		}
 
 		Direction dir = state.get(ItemActuatorBlock.FACING).getOpposite();
+        boolean invert = state.get(ItemActuatorBlock.FILTERED) == ItemActuatorBlock.FilterType.INVERT;
 
 		Inventory inv = HopperBlockEntity.getInventoryAt(world, pos.offset(dir));
 		if (inv == null || inv.isEmpty()) {
 			return;
 		}
 
-		int slot = findSlot(inv, new Random(), iebe.filter);
+		int slot = findSlot(inv, new Random(), iebe.filter, invert);
 		if (slot == -1) {
 			return;
 		}
@@ -58,14 +59,14 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		iebe.cooldown = 4;
 	}
 
-	private static int findSlot(Inventory inventory, Random random, ItemStack filter) {
+	private static int findSlot(Inventory inventory, Random random, ItemStack filter, boolean invert) {
 		int i = -1;
 		int j = 1;
 
 		for (int k = 0; k < inventory.size(); k++) {
 			if (!inventory.getStack(k).isEmpty()
 				&& random.nextInt(j++) == 0
-				&& (filter.isEmpty() || inventory.getStack(k).isOf(filter.getItem()))) {
+				&& (matchesFilter(inventory.getStack(k), filter, invert))) {
 				i = k;
 			}
 		}
@@ -73,11 +74,19 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		return i;
 	}
 
+    public static boolean matchesFilter(ItemStack stack, ItemStack filter, boolean invert) {
+        if (filter.isEmpty()) {
+            return true;
+        }
+
+        return (stack.isOf(filter.getItem())) == !invert;
+    }
+
 	public static ItemEntity expelItem(World world, ItemStack stack, double speed, Direction side, Position pos, double extraY, boolean plastic) {
 		double x = pos.getX();
 		double y = pos.getY();
 		double z = pos.getZ();
-		boolean isY = side.getAxis() == Direction.Axis.Y;
+		boolean isY = side.getAxis() == net.minecraft.util.math.Direction.Axis.Y;
 		if (isY) {
 			y -= 0.125;
 		} else {
@@ -85,30 +94,35 @@ public class ItemExpellerBlockEntity extends ItemActuatorBlockEntity {
 		}
 
 		ItemEntity itemEntity = new ItemEntity(world, x, y, z, stack);
-		double deviation = world.random.nextDouble() * 0.1 + 0.2;
+        setItemEntityVelocity(world, speed, 0.0172275, side, extraY, plastic, itemEntity);
 
-		double deviationY = deviation;
-		if (side == Direction.UP && !plastic) {
-			deviationY += extraY;
-		}
-
-		double vx = 0.0172275;
-		double vy = 0.0172275;
-		double vz = 0.0172275;
-
-		if (plastic) {
-			isY = true;
-			vx *= Math.abs(side.getOffsetX());
-			vy *= Math.abs(side.getOffsetY());
-			vz *= Math.abs(side.getOffsetZ());
-		}
-
-		itemEntity.setVelocity(
-				world.random.nextTriangular((double)side.getOffsetX() * deviation, vx * (double)speed),
-				world.random.nextTriangular(isY ? (double)side.getOffsetY() * deviationY : 0.2, vy * (double)speed),
-				world.random.nextTriangular((double)side.getOffsetZ() * deviation, vz * (double)speed)
-		);
-
-		return itemEntity;
+        return itemEntity;
 	}
+
+    public static void setItemEntityVelocity(World world, double speed, double sideDeviation, Direction side, double extraY, boolean plastic, ItemEntity itemEntity) {
+        boolean isY = side.getAxis() == Direction.Axis.Y;
+        double deviation = world.random.nextDouble() * 0.1 + 0.2;
+
+        double deviationY = deviation;
+        if (side == Direction.UP && !plastic) {
+            deviationY += extraY;
+        }
+
+        double vx = sideDeviation;
+        double vy = sideDeviation;
+        double vz = sideDeviation;
+
+        if (plastic) {
+            isY = true;
+            vx *= Math.abs(side.getOffsetX());
+            vy *= Math.abs(side.getOffsetY());
+            vz *= Math.abs(side.getOffsetZ());
+        }
+
+        itemEntity.setVelocity(
+                world.random.nextTriangular((double) side.getOffsetX() * deviation, vx * speed),
+                world.random.nextTriangular(isY ? (double) side.getOffsetY() * deviationY : 0.2, vy * speed),
+                world.random.nextTriangular((double) side.getOffsetZ() * deviation, vz * speed)
+        );
+    }
 }

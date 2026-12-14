@@ -1,55 +1,82 @@
 {
   "variants": {
-    "facing=down,filtered=false": {
+    "facing=down,filtered=none": {
       "model": "cerulean:block/item_inductor",
       "x": 180
     },
-    "facing=east,filtered=false": {
+    "facing=east,filtered=none": {
       "model": "cerulean:block/item_inductor",
       "x": 90,
       "y": 90
     },
-    "facing=north,filtered=false": {
+    "facing=north,filtered=none": {
       "model": "cerulean:block/item_inductor",
       "x": 90
     },
-    "facing=south,filtered=false": {
+    "facing=south,filtered=none": {
       "model": "cerulean:block/item_inductor",
       "x": 90,
       "y": 180
     },
-    "facing=up,filtered=false": {
+    "facing=up,filtered=none": {
       "model": "cerulean:block/item_inductor"
     },
-    "facing=west,filtered=false": {
+    "facing=west,filtered=none": {
       "model": "cerulean:block/item_inductor",
       "x": 90,
       "y": 270
     },
 
-    "facing=down,filtered=true": {
+    "facing=down,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter",
       "x": 180
     },
-    "facing=east,filtered=true": {
+    "facing=east,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter",
       "x": 90,
       "y": 90
     },
-    "facing=north,filtered=true": {
+    "facing=north,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter",
       "x": 90
     },
-    "facing=south,filtered=true": {
+    "facing=south,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter",
       "x": 90,
       "y": 180
     },
-    "facing=up,filtered=true": {
+    "facing=up,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter"
     },
-    "facing=west,filtered=true": {
+    "facing=west,filtered=regular": {
       "model": "cerulean:block/item_inductor_filter",
+      "x": 90,
+      "y": 270
+    },
+
+    "facing=down,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert",
+      "x": 180
+    },
+    "facing=east,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert",
+      "x": 90
+    },
+    "facing=south,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert"
+    },
+    "facing=west,filtered=invert": {
+      "model": "cerulean:block/item_inductor_invert",
       "x": 90,
       "y": 270
     }

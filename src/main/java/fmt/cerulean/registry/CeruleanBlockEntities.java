@@ -21,6 +21,8 @@ public class CeruleanBlockEntities {
 	public static final BlockEntityType<StrongboxBlockEntity> STRONGBOX = register("strongbox", StrongboxBlockEntity::new, CeruleanBlocks.STRONGBOX);
 	public static final BlockEntityType<SelfCollapsingCubeEntity> SELF_COLLAPSING_CUBE = register("self_collapsing_cube", SelfCollapsingCubeEntity::new, CeruleanBlocks.SELF_COLLAPSING_CUBE);
 	public static final BlockEntityType<AddressPlaqueBlockEntity> ADDRESS_PLAQUE = register("address_plaque", AddressPlaqueBlockEntity::new, CeruleanBlocks.ADDRESS_PLAQUE);
+	public static final BlockEntityType<DecorativePlaqueBlockEntity> DECORATIVE_PLAQUE = register("decorative_plaque", DecorativePlaqueBlockEntity::new, CeruleanBlocks.DECORATIVE_PLAQUE);
+	public static final BlockEntityType<LostAndFoundPlaqueBlockEntity> LOST_AND_FOUND_PLAQUE = register("lost_and_found_plaque", LostAndFoundPlaqueBlockEntity::new, CeruleanBlocks.LOST_AND_FOUND_PLAQUE);
 	public static final BlockEntityType<FlagBlockEntity> FLAG = register("flag", FlagBlockEntity::new, CeruleanBlocks.FLAG);
 	public static final BlockEntityType<ItemDetectorBlockEntity> ITEM_DETECTOR = register("item_detector", ItemDetectorBlockEntity::new, CeruleanBlocks.ITEM_DETECTOR);
 	public static final BlockEntityType<PipeDetectorBlockEntity> PIPE_DETECTOR = register("pipe_detector", PipeDetectorBlockEntity::new, CeruleanBlocks.PIPE_DETECTOR);

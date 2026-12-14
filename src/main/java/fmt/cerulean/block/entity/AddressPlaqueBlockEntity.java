@@ -9,10 +9,12 @@ import fmt.cerulean.block.base.Addressable;
 import fmt.cerulean.block.base.Obedient;
 import fmt.cerulean.block.entity.base.SyncedBlockEntity;
 import fmt.cerulean.registry.CeruleanBlockEntities;
+import fmt.cerulean.world.CeruleanDimensions;
 import fmt.cerulean.world.data.MailWorldState;
 import fmt.cerulean.world.data.MailWorldState.Mailbox;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.entity.HopperBlockEntity;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.inventory.Inventory;
@@ -52,6 +54,10 @@ public class AddressPlaqueBlockEntity extends SyncedBlockEntity implements Addre
 		super(CeruleanBlockEntities.ADDRESS_PLAQUE, pos, state);
 	}
 
+    protected AddressPlaqueBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
 	public static String randomAddress(Random random) {
 		String address = "" + random.nextInt(10_000);
 		address += " " + FIRST_WORDS.get(random.nextInt(FIRST_WORDS.size()));
@@ -72,7 +78,7 @@ public class AddressPlaqueBlockEntity extends SyncedBlockEntity implements Addre
 	}
 	
 	public static void tick(World world, BlockPos pos, BlockState state, AddressPlaqueBlockEntity apbe) {
-		if (world instanceof ServerWorld serverWorld) {
+		if (world instanceof ServerWorld serverWorld && serverWorld.getDimensionEntry().getKey().get().getValue().equals(CeruleanDimensions.SKIES)) {
 			MailWorldState mail = MailWorldState.get(serverWorld);
 			if (mail.mailboxes.containsKey(apbe.address)) {
 				Mailbox mailbox = mail.mailboxes.get(apbe.address);
@@ -123,10 +129,14 @@ public class AddressPlaqueBlockEntity extends SyncedBlockEntity implements Addre
 			if (this.world.isClient) {
 				this.address = "";
 			} else {
-				this.address = AddressPlaqueBlockEntity.randomAddress(this.world.random);
+				this.address = initialAddress();
 			}
 		}
 	}
+
+    protected String initialAddress() {
+        return AddressPlaqueBlockEntity.randomAddress(this.world.random);
+    }
 
 	@Override
 	public NbtCompound toInitialChunkDataNbt(WrapperLookup registryLookup) {

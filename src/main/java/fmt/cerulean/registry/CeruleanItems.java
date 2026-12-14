@@ -115,7 +115,7 @@ public class CeruleanItems {
                     .build()
             )));
 
-    public static final Item CITRON = register("citron", new BerryItem(CeruleanBlocks.REEDS, new Item.Settings()
+    public static final Item CITRON = register("citron", new AliasedBlockItem(CeruleanBlocks.SKYVINE, new Item.Settings()
             .food(new FoodComponent.Builder().nutrition(5).saturationModifier(0.2f).build())
     ));
 
@@ -163,7 +163,8 @@ public class CeruleanItems {
 	public static final Item OXIDATION_POTION = register("oxidation_potion", new OxidationPotionItem(new Item.Settings()));
 	public static final Item SPLASH_OXIDATION_POTION = register("splash_oxidation_potion", new SplashOxidationPotionItem(new Item.Settings()));
 	public static final Item BLUEPRINT = register("blueprint", new BlueprintItem(new Item.Settings().maxDamage(256)));
-	public static final Item CORAL_STRAINER = register("coral_strainer", new CoralStrainerItem(new Item.Settings().maxCount(1)));
+	public static final Item CORAL_STRAINER = register("coral_strainer", new CoralStrainerItem(new Item.Settings().maxCount(1), false));
+	public static final Item INVERT_CORAL_STRAINER = register("invert_coral_strainer", new CoralStrainerItem(new Item.Settings().maxCount(1), true));
 
 	// Just for EMI
 	public static final Map<FlowResource, Item> STARS = Maps.newHashMap();

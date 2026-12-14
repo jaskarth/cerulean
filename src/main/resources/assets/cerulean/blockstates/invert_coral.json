@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "cerulean:block/invert_coral",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "cerulean:block/invert_coral",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "cerulean:block/invert_coral",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "cerulean:block/invert_coral",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "cerulean:block/invert_coral"
+    },
+    "facing=west": {
+      "model": "cerulean:block/invert_coral",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

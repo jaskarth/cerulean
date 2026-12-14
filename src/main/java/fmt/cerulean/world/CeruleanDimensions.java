@@ -35,7 +35,7 @@ public class CeruleanDimensions {
 
 				IslandParameters params = IslandParameters.get(world.getSeed(), pos);
 
-				if (!params.plasticlogged()) {
+				if (!params.plasticlogged() && !params.concave()) {
 					Vec2i center = params.center();
 
 					BlockPos out = new BlockPos(center.x() + 4, 0, center.z() + 4);

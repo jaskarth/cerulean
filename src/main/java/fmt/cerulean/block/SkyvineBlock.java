@@ -1,11 +1,15 @@
 package fmt.cerulean.block;
 
+import fmt.cerulean.block.base.Plasticloggable;
+import fmt.cerulean.registry.CeruleanFluids;
 import fmt.cerulean.registry.CeruleanItems;
 import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.VineBlock;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.fluid.FluidState;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -19,14 +23,15 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
+import org.jetbrains.annotations.Nullable;
 
-public class SkyvineBlock extends VineBlock {
+public class SkyvineBlock extends VineBlock implements Plasticloggable {
     public static final BooleanProperty FRUIT = BooleanProperty.of("fruit");
 
     public SkyvineBlock(Settings settings) {
         super(settings);
 
-        this.setDefaultState(this.getDefaultState().with(FRUIT, false));
+        this.setDefaultState(this.getDefaultState().with(FRUIT, false).with(PLASTICLOGGED, false));
     }
 
     @Override
@@ -34,6 +39,7 @@ public class SkyvineBlock extends VineBlock {
         super.appendProperties(builder);
 
         builder.add(FRUIT);
+        builder.add(PLASTICLOGGED);
     }
 
     @Override
@@ -63,5 +69,22 @@ public class SkyvineBlock extends VineBlock {
         } else {
             return ActionResult.PASS;
         }
+    }
+
+    @Override
+    public @Nullable BlockState getPlacementState(ItemPlacementContext ctx) {
+        FluidState fluid = ctx.getWorld().getFluidState(ctx.getBlockPos());
+        BlockState state = super.getPlacementState(ctx);
+        if (state == null) {
+            return null;
+        }
+
+        return state.with(PLASTICLOGGED, fluid.isOf(CeruleanFluids.POLYETHYLENE));
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.get(PLASTICLOGGED) ? CeruleanFluids.POLYETHYLENE.getDefaultState() :
+                super.getFluidState(state);
     }
 }

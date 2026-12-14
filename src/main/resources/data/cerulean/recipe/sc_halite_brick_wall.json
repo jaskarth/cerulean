@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cerulean:halite_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "cerulean:halite_brick_wall"
+  }
+}

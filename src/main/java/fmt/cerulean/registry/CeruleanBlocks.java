@@ -83,11 +83,38 @@ public final class CeruleanBlocks {
 	public static final Block HALITE_BRICKS = register("halite_bricks",
 			new Block(AbstractBlock.Settings.copy(Blocks.STONE_BRICKS)));
 
+    public static final Block HALITE_BRICK_STAIRS = register("halite_brick_stairs",
+            new StairsBlock(HALITE_BRICKS.getDefaultState(), AbstractBlock.Settings.copyShallow(HALITE_BRICKS)));
+
+    public static final Block HALITE_BRICK_SLAB = register("halite_brick_slab",
+            new SlabBlock(AbstractBlock.Settings.copyShallow(HALITE_BRICKS)));
+
+    public static final Block HALITE_BRICK_WALL = register("halite_brick_wall",
+            new WallBlock(AbstractBlock.Settings.copyShallow(HALITE_BRICKS).solid()));
+
 	public static final Block PETRICHORATED_BRICKS = register("petrichorated_bricks",
 			new Block(AbstractBlock.Settings.copy(Blocks.STONE_BRICKS)));
 
+    public static final Block PETRICHORATED_BRICK_STAIRS = register("petrichorated_brick_stairs",
+            new StairsBlock(PETRICHORATED_BRICKS.getDefaultState(), AbstractBlock.Settings.copyShallow(PETRICHORATED_BRICKS)));
+
+    public static final Block PETRICHORATED_BRICK_SLAB = register("petrichorated_brick_slab",
+            new SlabBlock(AbstractBlock.Settings.copyShallow(PETRICHORATED_BRICKS)));
+
+    public static final Block PETRICHORATED_BRICK_WALL = register("petrichorated_brick_wall",
+            new WallBlock(AbstractBlock.Settings.copyShallow(PETRICHORATED_BRICKS).solid()));
+
 	public static final Block COBBLED_ROCK_CANDY = register("cobbled_rock_candy",
 			new Block(AbstractBlock.Settings.copy(Blocks.COBBLESTONE)));
+
+    public static final Block COBBLED_ROCK_CANDY_STAIRS = register("cobbled_rock_candy_stairs",
+            new StairsBlock(COBBLED_ROCK_CANDY.getDefaultState(), AbstractBlock.Settings.copyShallow(COBBLED_ROCK_CANDY)));
+
+    public static final Block COBBLED_ROCK_CANDY_SLAB = register("cobbled_rock_candy_slab",
+            new SlabBlock(AbstractBlock.Settings.copyShallow(COBBLED_ROCK_CANDY)));
+
+    public static final Block COBBLED_ROCK_CANDY_WALL = register("cobbled_rock_candy_wall",
+            new WallBlock(AbstractBlock.Settings.copyShallow(COBBLED_ROCK_CANDY).solid()));
 
 	// Environmental/storage
 
@@ -154,6 +181,16 @@ public final class CeruleanBlocks {
 					.breakInstantly()
 					.sounds(BlockSoundGroup.GRASS)
 					.pistonBehavior(PistonBehavior.DESTROY))));
+
+    public static final Block INVERT_CORAL = register("invert_coral",
+            new InvertCoralBlock(offsetter(
+                    AbstractBlock.Settings.create()
+                            .mapColor(MapColor.LIGHT_BLUE)
+                            .noCollision()
+                            .replaceable()
+                            .breakInstantly()
+                            .sounds(BlockSoundGroup.GRASS)
+                            .pistonBehavior(PistonBehavior.DESTROY))));
 
 	public static final Block LUNARIUM = register("lunarium",
 			new CeruleanPlantBlock(offsetter(
@@ -373,6 +410,12 @@ public final class CeruleanBlocks {
 
 	public static final Block ADDRESS_PLAQUE = register("address_plaque",
 			new AddressPlaqueBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque().noCollision()));
+
+    public static final Block DECORATIVE_PLAQUE = register("decorative_plaque",
+            new DecorativePlaqueBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque().noCollision()));
+
+    public static final Block LOST_AND_FOUND_PLAQUE = register("lost_and_found_plaque",
+			new LostAndFoundPlaqueBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque().noCollision()));
 
 	public static final Block FLAG = register("flag",
 			new FlagBlock(AbstractBlock.Settings.copy(Blocks.SPRUCE_SIGN).nonOpaque().noCollision()));

@@ -27,6 +27,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.text.Text;
@@ -43,6 +44,8 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 	public static final EmiRecipeCategory SWEEPING = new EmiRecipeCategory(Cerulean.id("sweeping"), of(FlowResources.star(Color.ROSE, Brightness.BRILLIANT)));
 	public static final EmiRecipeCategory PHOTOGRAPHIC_TRANSFORMATION = new EmiRecipeCategory(Cerulean.id("photographic_transformation"), EmiStack.of(CeruleanItems.PHOTOGRAPH));
 	public static final EmiRecipeCategory STRONGBOX_RIPENING = new EmiRecipeCategory(Cerulean.id("strongbox_ripening"), EmiStack.of(CeruleanBlocks.STRONGBOX));
+	public static final EmiRecipeCategory POETIC_TRANSFORMATION = new EmiRecipeCategory(Cerulean.id("poetic_transformation"), EmiStack.of(Items.OAK_SIGN));
+	public static final EmiRecipeCategory PLAQUE_WHISPERING = new EmiRecipeCategory(Cerulean.id("plaque_whispering"), EmiStack.of(CeruleanBlocks.DECORATIVE_PLAQUE));
 
 	@Override
 	public void register(EmiRegistry registry) {
@@ -52,11 +55,15 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 		registry.addCategory(SWEEPING);
 		registry.addCategory(PHOTOGRAPHIC_TRANSFORMATION);
 		registry.addCategory(STRONGBOX_RIPENING);
+		registry.addCategory(POETIC_TRANSFORMATION);
+		registry.addCategory(PLAQUE_WHISPERING);
 		registry.addWorkstation(BRUSHING, EmiStack.of(CeruleanBlocks.STAR_WELL));
 		registry.addWorkstation(ROTATING, EmiStack.of(CeruleanBlocks.STAR_WELL));
 		registry.addWorkstation(SWEEPING, EmiStack.of(CeruleanBlocks.STAR_WELL));
 		registry.addWorkstation(PHOTOGRAPHIC_TRANSFORMATION, EmiStack.of(CeruleanItems.CAMERA));
 		registry.addWorkstation(STRONGBOX_RIPENING, EmiStack.of(CeruleanBlocks.STRONGBOX));
+		registry.addWorkstation(POETIC_TRANSFORMATION, EmiIngredient.of(BlockTags.SIGNS));
+		registry.addWorkstation(PLAQUE_WHISPERING, EmiStack.of(CeruleanBlocks.DECORATIVE_PLAQUE));
 		for (BrushRecipe recipe : Stream.concat(BrushRecipes.SOLO_RECIPES.stream(), BrushRecipes.DUAL_RECIPES.stream()).toList()) {
 			Identifier id = BrushRecipes.GET_ID.get(recipe);
 			if (recipe instanceof InspirationBrushRecipe real) {
@@ -180,6 +187,15 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 					real.canvas.validBlocks.isEmpty() ? List.of() : List.of(real.canvas.validBlocks.iterator().next().getDefaultState()),
 					Text.translatable("info.cerulean.empathy_" + (real.strict ? "stress" : "relief"))
 				));
+			} else if (recipe instanceof SelfishnessBrushRecipe real) {
+				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
+					inputStars(real.canvas),
+					List.of(),
+					EmiStack.EMPTY,
+					List.of(),
+					real.canvas.validBlocks.isEmpty() ? List.of() : List.of(real.canvas.validBlocks.iterator().next().getDefaultState()),
+					Text.translatable("info.cerulean.selfishness")
+				));
 			} else if (recipe instanceof TriviaStainingRecipe real) {
 				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
 						inputStars(real.canvas),
@@ -201,9 +217,9 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 			} else if (recipe instanceof StrainingBrushRecipe real) {
 				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
 						inputStars(real.canvas),
-						List.of(EmiStack.of(CeruleanItems.CORAL_STRAINER)),
+						List.of(EmiStack.of(real.item)),
 						EmiStack.EMPTY,
-						List.of(EmiStack.of(CeruleanItems.CORAL_STRAINER)),
+						List.of(EmiStack.of(real.item)),
 						List.of(),
 						Text.translatable("info.cerulean.straining")
 				));
@@ -234,7 +250,16 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 						List.of(),
 						Text.translatable("info.cerulean.steadfast_resolve")
 				));
-			} else {
+			} else if (recipe instanceof TopiaryBrushRecipe real) {
+                registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,
+                        inputStars(real.canvas),
+                        List.of(),
+                        EmiStack.EMPTY,
+                        List.of(),
+                        List.of(real.canvas.validBlocks.iterator().next().getDefaultState()),
+                        Text.translatable("info.cerulean.topiary")
+                ));
+            } else {
 				throw new IllegalStateException("Unhandled recipe kind: " + recipe.getClass().getSimpleName());
 			}
 		}
@@ -263,6 +288,22 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 				.build()
 		);
 
+        registry.addRecipe(EmiWorldInteractionRecipe.builder()
+                .id(Cerulean.id("/item_inductor_filtering_invert"))
+                .leftInput(EmiStack.of(CeruleanBlocks.ITEM_INDUCTOR))
+                .rightInput(EmiIngredient.of(Ingredient.ofItems(CeruleanItems.INVERT_CORAL_STRAINER)), false)
+                .output(EmiStack.of(CeruleanBlocks.ITEM_INDUCTOR))
+                .build()
+        );
+
+        registry.addRecipe(EmiWorldInteractionRecipe.builder()
+                .id(Cerulean.id("/item_expeller_filtering_invert"))
+                .leftInput(EmiStack.of(CeruleanBlocks.ITEM_EXPELLER))
+                .rightInput(EmiIngredient.of(Ingredient.ofItems(CeruleanItems.INVERT_CORAL_STRAINER)), false)
+                .output(EmiStack.of(CeruleanBlocks.ITEM_EXPELLER))
+                .build()
+        );
+
 		registry.addRecipe(new PhotographicTransformationRecipe(Cerulean.id("/lustrous_photographic"),
 				EmiStack.of(CeruleanBlocks.LUSTROUS_BLOCK), null));
 
@@ -273,6 +314,11 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 				EmiStack.of(CeruleanBlocks.REDSTONE_PARALLAX), Text.translatable("info.cerulean.recipe.revelation.power")));
 
 		registry.addRecipe(new StrongboxRipeningRecipe(Cerulean.id("/reflective_lens"), EmiStack.of(CeruleanItems.GLASS_LENS), EmiStack.of(CeruleanItems.REFLECTIVE_LENS)));
+
+        registry.addRecipe(new PoeticTransformationRecipe(Cerulean.id("/aberrant_wax"),
+                EmiStack.of(Items.HONEYCOMB), EmiStack.of(CeruleanItems.ABERRANT_WAX), Text.translatable("info.cerulean.aberrance")));
+
+        registry.addRecipe(new PlaqueWhisperingRecipe(Cerulean.id("/plaque_whispering")));
  	}
 
 	public static List<EmiIngredient> compressy(List<EmiIngredient> stacks) {

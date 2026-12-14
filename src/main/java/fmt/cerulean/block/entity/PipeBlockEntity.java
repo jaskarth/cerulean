@@ -59,6 +59,10 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 
 	public PipeBlockEntity(BlockPos pos, BlockState state) {
 		super(CeruleanBlockEntities.PIPE, pos, state);
+		updateSip(state);
+	}
+
+	public void updateSip(BlockState state) {
 		this.sipRate = SIP_RATES.getOrDefault(state.getBlock(), 100);
 	}
 
@@ -87,9 +91,9 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 					BlockPos actPos = pos.offset(dir);
 					if (status.processing) {
 						if (world.getRandom().nextInt(2) == 0) {
-							float x = actPos.getX() + 0.5f + WellBlockEntity.skew(random, 1.1f);
-							float y = actPos.getY() + 0.5f + WellBlockEntity.skew(random, 1.1f);
-							float z = actPos.getZ() + 0.5f + WellBlockEntity.skew(random, 1.1f);
+							float x = actPos.getX() + 0.5f + WellBlockEntity.skew(random, 1.25f);
+							float y = actPos.getY() + 0.5f + WellBlockEntity.skew(random, 1.25f);
+							float z = actPos.getZ() + 0.5f + WellBlockEntity.skew(random, 1.25f);
 							float vx = WellBlockEntity.skew(random, 0.5f);
 							float vy = WellBlockEntity.skew(random, 0.5f);
 							float vz = WellBlockEntity.skew(random, 0.5f);

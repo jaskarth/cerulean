@@ -50,6 +50,7 @@ public class MailWorldState extends PersistentState {
 	}
 
 	public static MailWorldState get(ServerWorld world) {
+        // TODO: remove this! should be per world!
 		world = world.getServer().getOverworld();
 
 		return world.getPersistentStateManager().getOrCreate(

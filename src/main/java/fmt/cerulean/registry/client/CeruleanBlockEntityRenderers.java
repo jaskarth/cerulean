@@ -12,6 +12,8 @@ public class CeruleanBlockEntityRenderers {
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.SELF_COLLAPSING_CUBE, SelfCollapsingCubeRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.ADDRESS_PLAQUE, AddressableRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.FLAG, AddressableRenderer::new);
+		BlockEntityRendererFactories.register(CeruleanBlockEntities.DECORATIVE_PLAQUE, AddressableRenderer::new);
+		BlockEntityRendererFactories.register(CeruleanBlockEntities.LOST_AND_FOUND_PLAQUE, AddressableRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.MIRAGE, MirageRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.PROJECTOR, ProjectorRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.REDSTONE_PARALLAX, RedstoneParallaxRenderer::new);

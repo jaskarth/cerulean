@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "cerulean:block/petrichorated_bricks",
+    "side": "cerulean:block/petrichorated_bricks",
+    "top": "cerulean:block/petrichorated_bricks"
+  }
+}

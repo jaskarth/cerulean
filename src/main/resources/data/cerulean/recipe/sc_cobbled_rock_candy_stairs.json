@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cerulean:cobbled_rock_candy"
+  },
+  "result": {
+    "count": 1,
+    "id": "cerulean:cobbled_rock_candy_stairs"
+  }
+}

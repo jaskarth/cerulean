@@ -62,6 +62,8 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 		);
 	}
 
+
+
 	@Override
 	public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState,
 			WorldAccess world, BlockPos pos, BlockPos neighborPos) {
@@ -188,6 +190,10 @@ public class PipeBlock extends Block implements BlockEntityProvider, Waterloggab
 	@Override
 	public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
 		if (newState.getBlock() instanceof PipeBlock) {
+			if (world.getBlockEntity(pos) instanceof PipeBlockEntity pbe) {
+				pbe.updateSip(newState);
+				pbe.markDirty();
+			}
 			return;
 		}
 

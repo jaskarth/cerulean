@@ -1,0 +1,33 @@
+{
+  "parent": "cerulean:cerulean/root",
+  "criteria": {
+    "aberrant_wax": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cerulean:aberrant_wax"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.cerulean.the_amendment.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "cerulean:aberrant_wax"
+    },
+    "title": {
+      "translate": "advancements.cerulean.the_amendment"
+    }
+  },
+  "requirements": [
+    [
+      "aberrant_wax"
+    ]
+  ]
+}

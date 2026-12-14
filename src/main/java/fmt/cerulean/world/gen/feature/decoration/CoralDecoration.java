@@ -23,9 +23,13 @@ import java.util.Random;
 
 public class CoralDecoration extends CeruleanPlantDecoration {
     private static final RegistryKey<LootTable> CORAL_CAPTURED = RegistryKey.of(RegistryKeys.LOOT_TABLE, Cerulean.id("gameplay/coral_captured"));
+    private static final RegistryKey<LootTable> CORAL_CAPTURED_SPECIAL = RegistryKey.of(RegistryKeys.LOOT_TABLE, Cerulean.id("gameplay/coral_captured_special"));
     private static final RegistryKey<LootTable> CORAL_CAPTURED_POLYETHYLENE = RegistryKey.of(RegistryKeys.LOOT_TABLE, Cerulean.id("gameplay/coral_captured_plasticlogged"));
-    public CoralDecoration(int hSpread, int vSpread, int count, Block block) {
+
+    private final boolean special;
+    public CoralDecoration(int hSpread, int vSpread, int count, Block block, boolean special) {
         super(hSpread, vSpread, count, block);
+        this.special = special;
     }
 
     @Override
@@ -36,7 +40,10 @@ public class CoralDecoration extends CeruleanPlantDecoration {
                 return;
             }
 
-            LootTable table = world.getServer().getReloadableRegistries().getLootTable(oldState.isOf(CeruleanBlocks.POLYETHYLENE) ? CORAL_CAPTURED_POLYETHYLENE : CORAL_CAPTURED);
+            LootTable table =
+                    world.getServer().getReloadableRegistries().getLootTable(
+                            special ? CORAL_CAPTURED_SPECIAL :
+                                    (oldState.isOf(CeruleanBlocks.POLYETHYLENE) ? CORAL_CAPTURED_POLYETHYLENE : CORAL_CAPTURED));
             LootContextParameterSet.Builder builder = new LootContextParameterSet.Builder(world.getServerWorld())
                     .add(LootContextParameters.ORIGIN, Vec3d.ofCenter(pos));
 

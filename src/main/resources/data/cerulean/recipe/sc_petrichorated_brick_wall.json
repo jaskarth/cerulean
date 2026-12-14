@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cerulean:petrichorated_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "cerulean:petrichorated_brick_wall"
+  }
+}

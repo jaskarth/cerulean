@@ -1,9 +1,12 @@
 package fmt.cerulean.net;
 
+import fmt.cerulean.block.PlaqueBlock;
+import fmt.cerulean.block.base.Addressable;
 import fmt.cerulean.block.base.Obedient;
 import fmt.cerulean.block.entity.MimicBlockEntity;
 import fmt.cerulean.block.entity.MirageBlockEntity;
 import fmt.cerulean.block.entity.RedstoneParallaxBlockEntity;
+import fmt.cerulean.entity.ImpulseControlEntity;
 import fmt.cerulean.item.component.ColorTriplex;
 import fmt.cerulean.item.component.PhotoComponent;
 import fmt.cerulean.net.packet.*;
@@ -32,6 +35,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.*;
 import net.minecraft.world.TeleportTarget;
+import net.minecraft.world.World;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -177,9 +181,13 @@ public class CeruleanServerNetworking {
 									BlockPos local = BlockPos.ofFloored(cursor).add(x, y, z);
 									long l = local.asLong();
 									if (set.add(l)) {
-										if (player.getWorld().getBlockState(local).isOf(CeruleanBlocks.LUSTROUS_BLOCK)) {
+                                        BlockState state = player.getWorld().getBlockState(local);
+                                        if (state.isOf(CeruleanBlocks.LUSTROUS_BLOCK)) {
 											pos.add(local);
-										}
+										} else if (state.isOf(CeruleanBlocks.DECORATIVE_PLAQUE)) {
+                                            pos.add(local);
+                                        }
+
 										// TODO
 										BlockEntity be = player.getWorld().getBlockEntity(local);
 										if (be instanceof MirageBlockEntity mbe) {
@@ -277,8 +285,10 @@ public class CeruleanServerNetworking {
 //								", md = " + (1.0 - (size * length) + ", a =" + angular + ", b = " + (dot > (1.0 - (size * length)))));
 
 						for (BlockPos pos : meta.positions) {
-							if (player.getWorld().getBlockState(pos).isOf(CeruleanBlocks.LUSTROUS_BLOCK)) {
-								player.getWorld().setBlockState(pos, CeruleanBlocks.DUCTILE_BLOCK.getDefaultState());
+                            World world = player.getWorld();
+                            BlockState state = world.getBlockState(pos);
+                            if (state.isOf(CeruleanBlocks.LUSTROUS_BLOCK)) {
+								world.setBlockState(pos, CeruleanBlocks.DUCTILE_BLOCK.getDefaultState());
 							}
 						}
 						meta.fulfilled = true;

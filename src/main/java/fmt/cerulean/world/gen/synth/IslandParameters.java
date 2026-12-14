@@ -11,7 +11,8 @@ public record IslandParameters(
 		int startOff,
 		double distOffset,
 		boolean plasticlogged,
-		boolean cavity
+		boolean cavity,
+		boolean concave
 ) {
 	public static IslandParameters get(Vec2i center, long data) {
 		Random random = new Random(data);
@@ -22,12 +23,16 @@ public record IslandParameters(
 		boolean plasticlogged = random.nextInt(7) == 0;
 		boolean cavity = random.nextInt() > 0;
 
+        // 20% chance with cavity, 40% chance otherwise
+		boolean concave = cavity ? random.nextInt(5) == 0 : random.nextInt(5) <= 1;
+
 		return new IslandParameters(
 				center,
 				startOff,
 				distOffset,
 				plasticlogged,
-				cavity
+				cavity,
+                concave
 		);
 	}
 

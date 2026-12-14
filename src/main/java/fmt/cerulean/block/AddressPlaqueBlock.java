@@ -40,44 +40,11 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 
-public class AddressPlaqueBlock extends BlockWithEntity implements Plasticloggable {
-	protected static final List<VoxelShape> SHAPES = List.of(
-		Block.createCuboidShape(0.0, 5.0, 0.0, 16.0, 11.0, 1.0),
-		Block.createCuboidShape(15.0, 5.0, 0.0, 16.0, 11.0, 16.0),
-		Block.createCuboidShape(0.0, 5.0, 15.0, 16.0, 11.0, 16.0),
-		Block.createCuboidShape(0.0, 5.0, 0.0, 1.0, 11.0, 16.0),
-		Block.createCuboidShape(0.0, 0.0, 5.0, 16.0, 1.0, 11.0),
-		Block.createCuboidShape(0.0, 15.0, 5.0, 16.0, 16.0, 11.0)
-	);
+public class AddressPlaqueBlock extends PlaqueBlock {
 	public static final MapCodec<AddressPlaqueBlock> CODEC = createCodec(AddressPlaqueBlock::new);
-	public static final DirectionProperty FACING = Properties.FACING;
 
 	public AddressPlaqueBlock(Settings settings) {
 		super(settings);
-		this.setDefaultState(this.stateManager.getDefaultState()
-				.with(FACING, Direction.NORTH)
-				.with(PLASTICLOGGED, false));
-	}
-
-	protected BlockRenderType getRenderType(BlockState state) {
-		return BlockRenderType.MODEL;
-	}
-
-	@Override
-	public BlockState getPlacementState(ItemPlacementContext ctx) {
-		return this.getDefaultState().with(FACING, ctx.getSide().getOpposite());
-	}
-
-	@Override
-	public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-		return switch(state.get(FACING)) {
-			case NORTH -> SHAPES.get(0);
-			case EAST -> SHAPES.get(1);
-			case SOUTH -> SHAPES.get(2);
-			case WEST -> SHAPES.get(3);
-			case DOWN -> SHAPES.get(4);
-			case UP -> SHAPES.get(5);
-		};
 	}
 
 	@Override
@@ -94,7 +61,7 @@ public class AddressPlaqueBlock extends BlockWithEntity implements Plasticloggab
 			Text t = stack.get(DataComponentTypes.CUSTOM_NAME);
 			if (t != null && world.getBlockEntity(pos) instanceof Addressable addr) {
 				String address = t.getString();
-				if (address != null && address != "null" && !address.isEmpty()) {
+				if (address != null && !address.equals("null") && !address.isEmpty()) {
 					addr.setAddress(address);
 					return ItemActionResult.SUCCESS;
 				}
@@ -103,7 +70,7 @@ public class AddressPlaqueBlock extends BlockWithEntity implements Plasticloggab
 		if (stack.getItem() == CeruleanBlocks.ADDRESS_PLAQUE.asItem() || stack.getItem() == CeruleanBlocks.FLAG.asItem()) {
 			if (world.getBlockEntity(pos) instanceof Addressable addr) {
 				String address = addr.getAddress();
-				if (address != null && address != "null" && !address.isEmpty()) {
+				if (address != null && !address.equals("null") && !address.isEmpty()) {
 					if (stack.getCount() == 1) {
 						stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(address));
 					} else {
@@ -117,26 +84,6 @@ public class AddressPlaqueBlock extends BlockWithEntity implements Plasticloggab
 			}
 		}
 		return null;
-	}
-
-	@Override
-	public BlockState rotate(BlockState state, BlockRotation rotation) {
-		return state.with(FACING, rotation.rotate(state.get(FACING)));
-	}
-
-	@Override
-	public BlockState mirror(BlockState state, BlockMirror mirror) {
-		return state.rotate(mirror.getRotation(state.get(FACING)));
-	}
-
-	@Override
-	protected FluidState getFluidState(BlockState state) {
-		return state.get(PLASTICLOGGED) ? CeruleanFluids.POLYETHYLENE.getDefaultState() : super.getFluidState(state);
-	}
-
-	@Override
-	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-		builder.add(FACING, PLASTICLOGGED);
 	}
 
 	@Override

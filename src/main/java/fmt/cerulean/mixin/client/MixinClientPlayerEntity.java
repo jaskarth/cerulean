@@ -125,7 +125,7 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
 			ItemStack stack = getActiveItem();
 			PhotoComponent photo = stack.get(CeruleanItemComponents.PHOTO);
 
-			if (photo != null) {
+			if (photo != null && stack.isOf(CeruleanItems.PHOTOGRAPH)) {
 				ClientPlayNetworking.send(new StaringPacket(photo.id(), getYaw(), getPitch()));
 			}
 		}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cerulean:block/cobbled_rock_candy_slab"
+    },
+    "type=double": {
+      "model": "cerulean:block/cobbled_rock_candy"
+    },
+    "type=top": {
+      "model": "cerulean:block/cobbled_rock_candy_slab_top"
+    }
+  }
+}

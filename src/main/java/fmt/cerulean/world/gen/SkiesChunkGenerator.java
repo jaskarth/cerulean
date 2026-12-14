@@ -114,6 +114,7 @@ public class SkiesChunkGenerator extends ChunkGenerator {
 		IslandParameters p = IslandParameters.get(center, uniq);
 
 		boolean cavity = p.cavity();
+		boolean concave = p.concave();
 
 		double distScale = (14.0 + p.distOffset()) + (s1.sample(x / 2.21, 0, z / 2.21) * 4) + (s2.sample(x / 4.21, 0, z / 4.21) * 8);
 		double sq = Math.sqrt(dx * dx + dz * dz);
@@ -142,6 +143,16 @@ public class SkiesChunkGenerator extends ChunkGenerator {
 				v -= Math.abs(nY - centerAmt);
  				n -= v;
 			}
+
+            if (concave) {
+                double concaveScale = distScale - 13 + (s1.sample(x / 3.21, 0, z / 3.21) * 3);
+
+                if (sq < concaveScale) {
+                    double v = MathHelper.clampedMap(sq, 0, concaveScale, 5, 0);
+                    v = MathHelper.clampedMap(nY, centerAmt, amt + 1, 0, v * v);
+                    n -= v;
+                }
+            }
 
 			noiseData[index(nX, nZ, nY)] = n;
 		}

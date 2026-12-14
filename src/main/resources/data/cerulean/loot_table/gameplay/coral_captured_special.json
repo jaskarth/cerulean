@@ -1,0 +1,140 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:air",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot_seeds",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:citron",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wheat_seeds",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potato",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fire_charge",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tnt",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honeycomb",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:fuchsia_ingot",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:halite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:orb",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:glimmercrumb",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:glittercrumb",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:candy_apple",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:clementine",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:orb",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:stamp",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:oxidized_carrot",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:glass_lens",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:uninitiated_glitter",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

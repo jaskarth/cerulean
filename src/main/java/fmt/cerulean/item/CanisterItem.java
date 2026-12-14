@@ -201,6 +201,14 @@ public class CanisterItem extends Item {
         }
 
         BlockState offsetState = world.getBlockState(offsetPos);
+
+        if (!offsetState.isAir() && offsetState.getBlock() instanceof Plasticloggable plastic) {
+            if (plastic.tryFillWithPlastic(world, offsetPos, offsetState, CeruleanFluids.POLYETHYLENE.getDefaultState())) {
+                decrementAmount(fluidAmt, itemStack, 250);
+                return TypedActionResult.success(itemStack);
+            }
+        }
+
         if (offsetState.isAir() || (offsetState.isReplaceable() && !offsetState.isOf(CeruleanBlocks.POLYETHYLENE))) {
             boolean canBucketPlace = targetState.canBucketPlace(CeruleanFluids.POLYETHYLENE);
 

@@ -22,9 +22,10 @@ public abstract class ItemActuatorBlockEntity extends BlockEntity {
 	}
 
 	public boolean setFilter(World world, BlockPos pos, BlockState state, ItemStack stack) {
-		if (stack.isOf(CeruleanItems.CORAL_STRAINER)) {
+		if (stack.isOf(CeruleanItems.CORAL_STRAINER) || stack.isOf(CeruleanItems.INVERT_CORAL_STRAINER)) {
 			if (stack.contains(CeruleanItemComponents.ITEM_STACK)) {
-				world.setBlockState(pos, state.with(ItemActuatorBlock.FILTERED, true));
+				world.setBlockState(pos, state.with(ItemActuatorBlock.FILTERED,
+                        stack.isOf(CeruleanItems.CORAL_STRAINER) ? ItemActuatorBlock.FilterType.REGULAR : ItemActuatorBlock.FilterType.INVERT));
 				this.filter = stack.get(CeruleanItemComponents.ITEM_STACK);
 				markDirty();
 

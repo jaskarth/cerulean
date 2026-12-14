@@ -38,15 +38,17 @@ public class MirageRenderer implements BlockEntityRenderer<MirageBlockEntity> {
 		boolean isHolding = player.isHolding(CeruleanBlocks.MIRAGE.asItem());
 		boolean eyeOk = false;
 		double dist = -1;
+        double distOk = 10;
 		if (entity.aware) {
-			boolean isHoldingEye = player.isHolding(CeruleanItems.EYE_OF_VENDOR);
-			Vec3d center = Vec3d.ofCenter(entity.getPos());
-			Vec3d cpos = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
-			dist = center.squaredDistanceTo(cpos);
-			if (isHoldingEye && dist < 6 * 6) {
-				eyeOk = true;
-			}
+            distOk = 32;
 		}
+        boolean isHoldingEye = player.isHolding(CeruleanItems.EYE_OF_VENDOR);
+        Vec3d center = Vec3d.ofCenter(entity.getPos());
+        Vec3d cpos = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
+        dist = center.squaredDistanceTo(cpos);
+        if (isHoldingEye && dist < distOk * distOk) {
+            eyeOk = true;
+        }
 		if (!ClientState.forget && !isHolding && !eyeOk) {
 			return;
 		}
@@ -62,7 +64,7 @@ public class MirageRenderer implements BlockEntityRenderer<MirageBlockEntity> {
 		RenderLayer renderLayer = RenderLayer.getTranslucent();
 
 		if (eyeOk) {
-			double texAlpha = MathHelper.clampedMap(dist, 3 * 3, 6 * 6, 1, 0);
+			double texAlpha = MathHelper.clampedMap(dist, 3 * 3, distOk * distOk, 1, 0);
 
 			if (dist < 0) {
 				texAlpha = 1;

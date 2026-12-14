@@ -2,13 +2,18 @@ package fmt.cerulean.mixin;
 
 import fmt.cerulean.entity.CoralEnsnared;
 import fmt.cerulean.entity.PlasticSwimming;
+import fmt.cerulean.world.CeruleanDimensions;
+import fmt.cerulean.world.data.GlobalMailState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -16,6 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemEntity.class)
 public abstract class MixinItemEntity extends Entity implements CoralEnsnared {
+    @Shadow
+    public abstract ItemStack getStack();
+
     private int cerulean$coralEnsnared = 0;
 
 	public MixinItemEntity(EntityType<?> type, World world) {
@@ -65,5 +73,15 @@ public abstract class MixinItemEntity extends Entity implements CoralEnsnared {
     @Override
     public int cerulean$coralDelay() {
         return cerulean$coralEnsnared;
+    }
+
+    @Override
+    protected void tickInVoid() {
+        World world = this.getWorld();
+        if (world instanceof ServerWorld serverWorld && world.getDimensionEntry().getKey().get().getValue().equals(CeruleanDimensions.SKIES)) {
+            GlobalMailState.get(serverWorld).addToLostAndFound(this.getStack());
+        }
+
+        super.tickInVoid();
     }
 }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cerulean:block/halite_brick_slab"
+    },
+    "type=double": {
+      "model": "cerulean:block/halite_bricks"
+    },
+    "type=top": {
+      "model": "cerulean:block/halite_brick_slab_top"
+    }
+  }
+}

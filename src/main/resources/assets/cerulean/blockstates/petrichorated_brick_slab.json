@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cerulean:block/petrichorated_brick_slab"
+    },
+    "type=double": {
+      "model": "cerulean:block/petrichorated_bricks"
+    },
+    "type=top": {
+      "model": "cerulean:block/petrichorated_brick_slab_top"
+    }
+  }
+}

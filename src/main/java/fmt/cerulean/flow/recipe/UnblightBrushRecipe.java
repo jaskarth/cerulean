@@ -57,9 +57,9 @@ public class UnblightBrushRecipe implements BrushRecipe {
 			World world = inventory.world;
 			BlockPos origin = inventory.pos;
 			BlockPos.Mutable pos = new BlockPos.Mutable();
-			for (int x = origin.getX() - HORIZONTAL_SEARCH; x < origin.getX() + HORIZONTAL_SEARCH; x++) {
-				for (int z = origin.getZ() - HORIZONTAL_SEARCH; z < origin.getZ() + HORIZONTAL_SEARCH; z++) {
-					for (int y = origin.getY() - VERTICAL_SEARCH; y < origin.getY() + VERTICAL_SEARCH; y++) {
+			for (int x = origin.getX() - HORIZONTAL_SEARCH; x <= origin.getX() + HORIZONTAL_SEARCH; x++) {
+				for (int z = origin.getZ() - HORIZONTAL_SEARCH; z <= origin.getZ() + HORIZONTAL_SEARCH; z++) {
+					for (int y = origin.getY() - VERTICAL_SEARCH; y <= origin.getY() + VERTICAL_SEARCH; y++) {
 						pos.set(x, y, z);
 						BlockState state = world.getBlockState(pos);
 						if (state.isOf(block)) {
@@ -89,9 +89,9 @@ public class UnblightBrushRecipe implements BrushRecipe {
 		BlockPos origin = inventory.pos;
 		BlockPos.Mutable pos = new BlockPos.Mutable();
 		List<BlockPos> candidates = Lists.newArrayList();
-		for (int x = origin.getX() - HORIZONTAL_SEARCH; x < origin.getX() + HORIZONTAL_SEARCH; x++) {
-			for (int z = origin.getZ() - HORIZONTAL_SEARCH; z < origin.getZ() + HORIZONTAL_SEARCH; z++) {
-				for (int y = origin.getY() - VERTICAL_SEARCH; y < origin.getY() + VERTICAL_SEARCH; y++) {
+		for (int x = origin.getX() - HORIZONTAL_SEARCH; x <= origin.getX() + HORIZONTAL_SEARCH; x++) {
+			for (int z = origin.getZ() - HORIZONTAL_SEARCH; z <= origin.getZ() + HORIZONTAL_SEARCH; z++) {
+				for (int y = origin.getY() - VERTICAL_SEARCH; y <= origin.getY() + VERTICAL_SEARCH; y++) {
 					pos.set(x, y, z);
 					BlockState state = world.getBlockState(pos);
 					if (state.isOf(block)) {

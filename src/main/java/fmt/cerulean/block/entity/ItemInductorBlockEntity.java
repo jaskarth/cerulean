@@ -41,6 +41,7 @@ public class ItemInductorBlockEntity extends ItemActuatorBlockEntity {
 		}
 
 		Direction dir = state.get(ItemActuatorBlock.FACING).getOpposite();
+        boolean invert = state.get(ItemActuatorBlock.FILTERED) == ItemActuatorBlock.FilterType.INVERT;
 
 		Inventory inv = HopperBlockEntity.getInventoryAt(world, pos.offset(dir));
 		if (inv == null) {
@@ -52,7 +53,7 @@ public class ItemInductorBlockEntity extends ItemActuatorBlockEntity {
 		for (ItemEntity entity : list) {
 			ItemStack stack = entity.getStack();
 
-			if (!iibe.filter.isEmpty() && !stack.isOf(iibe.filter.getItem())) {
+			if (!ItemExpellerBlockEntity.matchesFilter(stack, iibe.filter, invert)) {
 				continue;
 			}
 

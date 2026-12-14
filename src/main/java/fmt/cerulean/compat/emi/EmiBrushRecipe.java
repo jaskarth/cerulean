@@ -34,6 +34,7 @@ import net.minecraft.client.render.block.BlockModelRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.util.math.Rect2i;
 import net.minecraft.fluid.Fluids;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -151,7 +152,12 @@ public class EmiBrushRecipe extends BasicEmiRecipe {
 			addParticles(particles, outputStar, starY, false, true, random);
 		}
 		if (!blocks.isEmpty()) {
-			widgets.add(new BlockSlotWidget(blocks.get(0), getDisplayWidth() / 2 - 9, starY + 1)).drawBack(false);
+            BlockState state = blocks.get(0);
+            if (state.isOf(Blocks.OAK_SIGN)) {
+                widgets.addSlot(EmiIngredient.of(ItemTags.SIGNS), getDisplayWidth() / 2 - 9, starY + 1);
+            } else {
+                widgets.add(new BlockSlotWidget(state, getDisplayWidth() / 2 - 9, starY + 1)).drawBack(false);
+            }
 		}
 		if (inputStars.size() > 1) {
 			widgets.addSlot(inputStars.get(1), 64, starY).drawBack(false);

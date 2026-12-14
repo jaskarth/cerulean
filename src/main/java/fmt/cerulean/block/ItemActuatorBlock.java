@@ -11,11 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.BlockMirror;
-import net.minecraft.util.BlockRotation;
-import net.minecraft.util.Hand;
-import net.minecraft.util.ItemActionResult;
+import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -32,14 +30,14 @@ public abstract class ItemActuatorBlock extends BlockWithEntity implements Plast
 	protected static final VoxelShape TOP_SHAPE = Block.createCuboidShape(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
 
 	public static final DirectionProperty FACING = Properties.FACING;
-	public static final BooleanProperty FILTERED = BooleanProperty.of("filtered");
+	public static final EnumProperty<FilterType> FILTERED = EnumProperty.of("filtered", FilterType.class);
 
 	protected ItemActuatorBlock(Settings settings) {
 		super(settings);
 
 		this.setDefaultState(this.stateManager.getDefaultState()
 				.with(FACING, Direction.NORTH)
-				.with(FILTERED, false)
+				.with(FILTERED, FilterType.NONE)
 				.with(PLASTICLOGGED, false));
 	}
 
@@ -112,4 +110,26 @@ public abstract class ItemActuatorBlock extends BlockWithEntity implements Plast
 	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
 		builder.add(FACING, FILTERED, PLASTICLOGGED);
 	}
+
+    public enum FilterType implements StringIdentifiable {
+        NONE,
+        REGULAR,
+        INVERT;
+
+
+
+        @Override
+        public String asString() {
+            return switch (this) {
+                case NONE -> "none";
+                case REGULAR -> "regular";
+                case INVERT -> "invert";
+            };
+        }
+
+        @Override
+        public String toString() {
+            return asString();
+        }
+    }
 }
