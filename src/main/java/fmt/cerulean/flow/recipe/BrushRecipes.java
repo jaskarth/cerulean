@@ -1102,14 +1102,6 @@ public class BrushRecipes {
 		), new ItemStack(Items.INK_SAC, 2)
 		));
 
-		addRecipe("bonemeal", new InspirationBrushRecipe.Uninspired(
-				CanvasRequirements.of(
-						Set.of(Color.ASH), ALL_BRIGHTNESSES
-				), 40, List.of(
-				Ingredient.ofItems(Items.BONE)
-		), new ItemStack(Items.BONE_MEAL, 4)
-		));
-
 		addRecipe("bonemeal_extra", new InspirationBrushRecipe(
 				CanvasRequirements.of(
 						Set.of(Color.ASH), BRILLIANT_AND_CANDESCENT,
@@ -1117,6 +1109,14 @@ public class BrushRecipes {
 				), 40, List.of(
 				Ingredient.ofItems(Items.BONE)
 		), new ItemStack(Items.BONE_MEAL, 6)
+		));
+
+		addRecipe("bonemeal", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), ALL_BRIGHTNESSES
+				), 40, List.of(
+				Ingredient.ofItems(Items.BONE)
+		), new ItemStack(Items.BONE_MEAL, 4)
 		));
 
         addRecipe("bone", new InspirationBrushRecipe.Uninspired(
@@ -1127,7 +1127,7 @@ public class BrushRecipes {
                 Ingredient.ofItems(Items.BONE_MEAL),
                 Ingredient.ofItems(Items.BONE_MEAL),
                 Ingredient.ofItems(CeruleanItems.PATINA)
-        ), new ItemStack(Items.BONE_MEAL, 1)
+        ), new ItemStack(Items.BONE, 1)
         ));
 
         addRecipe("turtle_scute", new InspirationBrushRecipe.Uninspired(
@@ -1316,6 +1316,14 @@ public class BrushRecipes {
 		), new ItemStack(CeruleanBlocks.ITEM_EXPELLER, 1)
 		));
 
+		addRecipe("honeycomb", new GluttonyStadiumBrushRecipe(
+			CanvasRequirements.of(
+					Set.of(Color.CERULEAN), ALL_BRIGHTNESSES_EXCEPT_DIM
+			), Blocks.HONEY_BLOCK, 3, List.of(
+				Ingredient.ofItems(Items.BOWL)
+			), new ItemStack(Items.HONEYCOMB, 1)
+		));
+
 		addRecipe("gossip", new GossipBrushRecipe(
 				CanvasRequirements.of(
 						Set.of(Color.LILAC), ALL_BRIGHTNESSES_EXCEPT_DIM
@@ -1330,13 +1338,13 @@ public class BrushRecipes {
 
 		// start simple color changing
 		addRecipe("lily_of_the_valley_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.LILY_OF_THE_VALLEY, Set.of(Color.ROSE), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.LILY_OF_THE_VALLEY, Blocks.POTTED_LILY_OF_THE_VALLEY), Set.of(Color.ROSE), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.LILY_OF_THE_VALLEY,
 			Color.LILAC,
 			0f
 		));
 		addRecipe("dandelion_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.DANDELION, Set.of(Color.ASH), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.DANDELION, Blocks.POTTED_DANDELION), Set.of(Color.ASH), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.DANDELION,
 			Color.CHARTREUSE,
 			0f
@@ -1348,25 +1356,25 @@ public class BrushRecipes {
 			0f
 		));
 		addRecipe("allium_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.ALLIUM, Set.of(Color.LILAC), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.ALLIUM, Blocks.POTTED_ALLIUM), Set.of(Color.LILAC), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.ALLIUM,
 			Color.VIRIDIAN,
 			0f
 		));
 		addRecipe("blue_orchid_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.BLUE_ORCHID, Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.BLUE_ORCHID, Blocks.POTTED_BLUE_ORCHID), Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.BLUE_ORCHID,
 			Color.TURQUOISE,
 			0f
 		));
 		addRecipe("cornflower_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.CORNFLOWER, Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.CORNFLOWER, Blocks.POTTED_CORNFLOWER), Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.CORNFLOWER,
 			Color.CERULEAN,
 			0f
 		));
 		addRecipe("azure_bluet_filtering", new AgoraphobicGardeningBrushRecipe(
-			CanvasRequirements.of(Blocks.AZURE_BLUET, Set.of(Color.TURQUOISE), ALL_BRIGHTNESSES_EXCEPT_DIM),
+			CanvasRequirements.of(Set.of(Blocks.AZURE_BLUET, Blocks.POTTED_AZURE_BLUET), Set.of(Color.TURQUOISE), ALL_BRIGHTNESSES_EXCEPT_DIM),
 			Blocks.AZURE_BLUET,
 			Color.ASH,
 			0f

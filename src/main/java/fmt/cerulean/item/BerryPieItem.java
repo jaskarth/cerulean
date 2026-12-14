@@ -5,10 +5,9 @@ import fmt.cerulean.flow.FlowState;
 import fmt.cerulean.registry.CeruleanItemComponents;
 import fmt.cerulean.registry.CeruleanItems;
 import fmt.cerulean.world.CeruleanDimensions;
-import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.AliasedBlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
@@ -20,10 +19,10 @@ public class BerryPieItem extends Item {
 		super(settings);
 	}
 
-	public static ItemStack fromFlow(FlowState flow, int connections, boolean efficient) {
+	public static ItemStack fromFlow(FlowState flow, int connections, BlockState state) {
 		ItemStack stack = new ItemStack(CeruleanItems.BERRY_PIE);
         int count = 0;
-        for (FlowState cur = flow; !cur.empty(); cur = PipeBlockEntity.depressure(cur, connections, efficient)) {
+        for (FlowState cur = flow; !cur.empty(); cur = PipeBlockEntity.depressure(cur, connections, state)) {
             count++;
         }
 		stack.set(CeruleanItemComponents.FLOW_AMOUNT, Math.max(0, count - 1));

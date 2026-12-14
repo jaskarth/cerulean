@@ -1,7 +1,6 @@
 package fmt.cerulean.block;
 
 import com.mojang.serialization.MapCodec;
-import fmt.cerulean.block.entity.ItemDetectorBlockEntity;
 import fmt.cerulean.block.entity.PipeDetectorBlockEntity;
 import fmt.cerulean.registry.CeruleanBlockEntities;
 import net.minecraft.block.Block;
@@ -15,6 +14,7 @@ import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -25,13 +25,14 @@ import org.jetbrains.annotations.Nullable;
 public class PipeDetectorBlock extends BlockWithEntity {
 	public static final DirectionProperty FACING = Properties.FACING;
 	public static final BooleanProperty POWERED = Properties.POWERED;
+	public static final IntProperty POWER = Properties.POWER;
 
 	public static final MapCodec<PipeDetectorBlock> CODEC = createCodec(PipeDetectorBlock::new);
 
 	public PipeDetectorBlock(Settings settings) {
 		super(settings);
 
-		this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.SOUTH).with(POWERED, false));
+		this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.SOUTH).with(POWERED, false).with(POWER, 0));
 	}
 
 	@Override
@@ -41,7 +42,7 @@ public class PipeDetectorBlock extends BlockWithEntity {
 
 	@Override
 	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-		builder.add(FACING, POWERED);
+		builder.add(FACING, POWERED, POWER);
 	}
 
 	@Override
@@ -75,6 +76,6 @@ public class PipeDetectorBlock extends BlockWithEntity {
 
 	@Override
 	protected int getWeakRedstonePower(BlockState state, BlockView world, BlockPos pos, Direction direction) {
-		return state.get(POWERED) && state.get(FACING) == direction ? 15 : 0;
+		return state.get(POWERED) && state.get(FACING) == direction ? state.get(POWER) : 0;
 	}
 }

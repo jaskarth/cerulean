@@ -72,14 +72,23 @@ public class CeruleanEmiPlugin implements EmiPlugin {
                 if (real instanceof DecayBrushRecipe.FadingBrushRecipe fading) {
                     info = Text.translatable("info.cerulean.fading");
                     blocks = List.of(CeruleanBlocks.BLUESHADE.getDefaultState());
-                }
+				}
 				registry.addRecipe(new EmiBrushRecipe(BRUSHING, id,
 					inputStars(real.canvas),
 					compressy(real.input.stream().map(EmiIngredient::of).toList()),
 					EmiStack.EMPTY,
 					List.of(EmiStack.of(real.output)),
-                        blocks,
+					blocks,
 					info
+				));
+			} else if (recipe instanceof GluttonyStadiumBrushRecipe real) {
+				registry.addRecipe(new EmiBrushRecipe(BRUSHING, id,
+					inputStars(real.canvas),
+					compressy(real.input.stream().map(EmiIngredient::of).toList()),
+					EmiStack.EMPTY,
+					List.of(EmiStack.of(real.output)),
+					List.of(real.block.getDefaultState()),
+					Text.translatable("info.cerulean.gluttony")
 				));
 			} else if (recipe instanceof BerryFlavoringBrushRecipe real) {
 				registry.addRecipe(new EmiBrushRecipe(SWEEPING, id,

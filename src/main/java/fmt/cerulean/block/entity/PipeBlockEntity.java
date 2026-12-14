@@ -9,11 +9,16 @@ import fmt.cerulean.block.entity.base.SyncedBlockEntity;
 import fmt.cerulean.client.particle.StarParticleType;
 import fmt.cerulean.flow.FlowOutreach;
 import fmt.cerulean.flow.FlowState;
+import fmt.cerulean.flow.FlowResource.Brightness;
 import fmt.cerulean.flow.recipe.BrushRecipe;
 import fmt.cerulean.flow.recipe.BrushRecipes;
 import fmt.cerulean.flow.recipe.PigmentInventory;
 import fmt.cerulean.registry.CeruleanBlockEntities;
+import fmt.cerulean.registry.CeruleanBlocks;
 import fmt.cerulean.util.Util;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ConnectingBlock;
 import net.minecraft.block.entity.BlockEntity;
@@ -27,14 +32,34 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
 public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
+	private static final Object2IntMap<Block> SIP_RATES = new Object2IntOpenHashMap<>();
+	static {
+		SIP_RATES.put(CeruleanBlocks.PIPE, 100);
+		SIP_RATES.put(CeruleanBlocks.WAXED_PIPE, 100);
+		SIP_RATES.put(CeruleanBlocks.EXPOSED_PIPE, 80);
+		SIP_RATES.put(CeruleanBlocks.WAXED_EXPOSED_PIPE, 80);
+		SIP_RATES.put(CeruleanBlocks.WEATHERED_PIPE, 60);
+		SIP_RATES.put(CeruleanBlocks.WAXED_WEATHERED_PIPE, 60);
+		SIP_RATES.put(CeruleanBlocks.OXIDIZED_PIPE, 40);
+		SIP_RATES.put(CeruleanBlocks.WAXED_OXIDIZED_PIPE, 40);
+
+		SIP_RATES.put(CeruleanBlocks.IRON_VALVE, 100);
+		SIP_RATES.put(CeruleanBlocks.FUCHSIA_PIPE, 400);
+		SIP_RATES.put(CeruleanBlocks.DUCTILE_BLOCK, 400);
+		SIP_RATES.put(CeruleanBlocks.LUSTROUS_PIPE, 400);
+		SIP_RATES.put(CeruleanBlocks.CHIMERIC_PIPE, 400);
+		SIP_RATES.put(CeruleanBlocks.CHIMERIC_VALVE, 400);
+	}
 	private FlowState current = FlowState.NONE, next = null;
 	private long lastUpdate = Long.MIN_VALUE;
 	private int threshold = 0;
 	private Direction inputDir;
 	private Map<Direction, SpewStatus> spews = Maps.newHashMap();
+	private int sipRate;
 
 	public PipeBlockEntity(BlockPos pos, BlockState state) {
 		super(CeruleanBlockEntities.PIPE, pos, state);
+		this.sipRate = SIP_RATES.getOrDefault(state.getBlock(), 100);
 	}
 
 	public void clientTick(World world, BlockPos pos, BlockState state) {
@@ -133,7 +158,7 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 			}
 		}
 		int connections = getConnectionCount(getCachedState());
-		bestFlow = depressure(bestFlow, connections, PipeBlock.isEfficient(getCachedState()));
+		bestFlow = depressure(bestFlow, connections, getCachedState());
 		if (inputDir != null) {
 			if (bestDir == inputDir && bestFlow.equals(current)) {
 				return;
@@ -157,6 +182,43 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		current = bestFlow;
 		inputDir = bestDir;
 		markDirty();
+	}
+
+	private float getSipSplit(Direction dir) {
+		BlockState state = getCachedState();
+		int myWeight = getConnectionSipWeight(dir);
+		if (myWeight == 0) {
+			return 0;
+		}
+		int totalWeight = 0;
+		for (Direction d : Util.DIRECTIONS) {
+			totalWeight += getConnectionSipWeight(d);
+		}
+		if (totalWeight == 0) {
+			return 0;
+		}
+
+		return myWeight / (float) totalWeight;
+	}
+
+	private int getConnectionSipWeight(Direction dir) {
+		if (dir == inputDir) {
+			return 0;
+		}
+		if (getCachedState().get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
+			BlockEntity be = world.getBlockEntity(pos.offset(dir));
+			if (be instanceof PipeBlockEntity target) {
+				return target.getSipWeight();
+			}
+			return 100;
+		} else if (isSpewing(dir)) {
+			return 100;
+		}
+		return 0;
+	}
+
+	private int getSipWeight() {
+		return this.sipRate;
 	}
 
 	private static boolean shouldConnect(BlockState state, BlockState other) {
@@ -300,19 +362,31 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		return nbt;
 	}
 
-	public static FlowState depressure(FlowState state, int connections, boolean efficient) {
-		int div = Math.max(1, connections - 1);
-		int p = state.pressure() / div - 10;
-		if (efficient) {
-			p = p * 29 / 30;
-		} else {
-			p = p * 19 / 20;
+	public static FlowState depressure(FlowState state, int connections, BlockState blockState) {
+		boolean efficient = PipeBlock.isEfficient(blockState);
+		if (state.empty()) {
+			return state;
 		}
-		if (p < 1000) {
-			p -= 50;
+		int pressure = state.pressure();
+		Brightness brightness = state.resource().getBrightness();
+		if (brightness == Brightness.DIM) {
+			if (efficient) {
+				pressure = pressure * 29 / 30;
+			} else {
+				pressure = pressure * 19 / 20;
+			}
 		}
-		p = Math.max(0, p);
-		return new FlowState(state.resource(), p);
+		int removal = switch (brightness) {
+			case BRILLIANT -> 1;
+			case CANDESCENT -> 4;
+			case INNOCUOUS -> 7;
+			case WANING -> 11;
+			case DIM -> 3;
+		};
+		if (!efficient) {
+			removal += 15;
+		}
+		return new FlowState(state.resource(), pressure - removal);
 	}
 
 	private void updateNext() {
@@ -332,7 +406,7 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 		}
 
 		if (getCachedState().get(ConnectingBlock.FACING_PROPERTIES.get(dir))) {
-			return next;
+			return next.scaled(getSipSplit(dir));
 		}
 
 		return FlowState.NONE;
@@ -356,6 +430,15 @@ public class PipeBlockEntity extends SyncedBlockEntity implements FlowOutreach {
 
 	public FlowState getFlow() {
 		return current;
+	}
+
+	public boolean isProcessingRecipe() {
+		for (SpewStatus spew : spews.values()) {
+			if (spew != null && spew.recipe != null) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public static class SpewStatus {

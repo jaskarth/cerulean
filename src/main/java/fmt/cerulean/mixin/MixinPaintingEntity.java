@@ -3,8 +3,6 @@ package fmt.cerulean.mixin;
 import java.util.Map;
 import java.util.function.Consumer;
 
-import net.minecraft.util.math.BlockBox;
-import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,11 +12,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fmt.cerulean.Cerulean;
 import fmt.cerulean.block.base.Obedient;
 import fmt.cerulean.util.PaintingDuck;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.WallBannerBlock;
+import net.minecraft.entity.decoration.AbstractDecorationEntity;
 import net.minecraft.entity.decoration.painting.PaintingEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.util.math.BlockBox;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 
 @Mixin(PaintingEntity.class)
-public class MixinPaintingEntity implements Obedient, PaintingDuck {
+public abstract class MixinPaintingEntity extends AbstractDecorationEntity implements Obedient, PaintingDuck {
 	@Unique
 	private static final String LETHARGIC_KEY = "cerulean:lethargic";
 	@Unique
@@ -27,6 +31,10 @@ public class MixinPaintingEntity implements Obedient, PaintingDuck {
 	private int captureNegX = -15, capturePosX = 15, captureNegY = -8, capturePosY = 8, captureNegZ = -15, capturePosZ = 15;
 
 	private int teleX = 0, teleY = 0, teleZ = 0;
+
+	private MixinPaintingEntity() {
+		super(null, null);
+	}
 
 	@Inject(at = @At("TAIL"), method = "writeCustomDataToNbt")
 	public void cerulean$writeCustomDataToNbt(NbtCompound nbt, CallbackInfo info) {
@@ -91,7 +99,18 @@ public class MixinPaintingEntity implements Obedient, PaintingDuck {
 	}
 
 	public boolean manifestsInDreams() {
-		return ((PaintingEntity) (Object) this).getVariant().matchesId(Cerulean.id("dreams"));
+		return ((PaintingEntity) (Object) this).getVariant().matchesId(Cerulean.id("dreams")) && !isCovered();
+	}
+
+	@Unique
+	private boolean isCovered() {
+		World world = this.getWorld();
+		BlockPos pos = this.getBlockPos();
+		BlockState state = world.getBlockState(pos);
+		if (state.getBlock() instanceof WallBannerBlock && state.get(WallBannerBlock.FACING) == this.facing) {
+			return true;
+		}
+		return false;
 	}
 
 	@Override

@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -22,15 +23,18 @@ public class ItemDetectorBlockEntity extends BlockEntity {
 	}
 
 	public static void serverTick(World world, BlockPos pos, BlockState state, ItemDetectorBlockEntity ibe) {
-		BlockPos checkPos = pos.offset(state.get(ItemDetectorBlock.FACING));
+		Direction facing = state.get(ItemDetectorBlock.FACING);
+		BlockPos checkPos = pos.offset(facing);
+		boolean powered = state.get(ItemDetectorBlock.POWERED);
+		boolean updated = false;
 		// TODO: optimize for solid blocks?
 		List<ItemEntity> list = world.getEntitiesByClass(ItemEntity.class, new Box(checkPos), e -> true);
-		if (list.isEmpty()) {
+		if (list.isEmpty() && powered) {
 			world.setBlockState(pos, state.with(ItemDetectorBlock.POWERED, false));
-			world.updateNeighbor(pos.offset(state.get(ItemDetectorBlock.FACING).getOpposite()), state.getBlock(), pos);
-		} else {
+			updated = true;
+		} else if (!list.isEmpty() && !powered) {
 			world.setBlockState(pos, state.with(ItemDetectorBlock.POWERED, true));
-			world.updateNeighbor(pos.offset(state.get(ItemDetectorBlock.FACING).getOpposite()), state.getBlock(), pos);
+			updated = true;
 		}
 
 		int detected = 0;
@@ -45,6 +49,12 @@ public class ItemDetectorBlockEntity extends BlockEntity {
 		if (detected != ibe.detected) {
 			ibe.detected = detected;
 			ibe.markDirty();
+		}
+		if (updated) {
+			Block block = ibe.getCachedState().getBlock();
+			BlockPos opposite = pos.offset(facing.getOpposite());
+			world.updateNeighbor(opposite, block, pos);
+			world.updateNeighborsExcept(opposite, block, facing);
 		}
 	}
 

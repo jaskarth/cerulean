@@ -32,6 +32,6 @@ public class BerryPieFlavoringBrushRecipe implements BrushRecipe {
 	public void craft(PigmentInventory inventory) {
 		inventory.removeItem(CeruleanItems.BERRY_PIE, 1);
         BlockState state = inventory.world.getBlockState(inventory.pos.offset(inventory.direction.getOpposite()));
-        inventory.spawnResult(BerryPieItem.fromFlow(inventory.flow, PipeBlockEntity.getConnectionCount(state), PipeBlock.isEfficient(state)));
+        inventory.spawnResult(BerryPieItem.fromFlow(inventory.flow, PipeBlockEntity.getConnectionCount(state), state));
 	}
 }

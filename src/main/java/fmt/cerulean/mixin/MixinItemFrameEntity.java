@@ -62,16 +62,14 @@ public abstract class MixinItemFrameEntity extends AbstractDecorationEntity impl
 				return;
 			}
 
+			// TODO this is kinda laggy?
             boolean powered = world.isReceivingRedstonePower(this.attachedBlockPos.offset(this.facing.getOpposite()));
-            if (!powered) {
-                return;
-            }
 
             for (BlockPos pos : meta.powered) {
                 BlockState state = world.getBlockState(pos);
-                if (state.isOf(CeruleanBlocks.REDSTONE_PARALLAX) && !state.get(RedstoneParallaxBlock.POWERED)) {
+                if (state.isOf(CeruleanBlocks.REDSTONE_PARALLAX) && state.get(RedstoneParallaxBlock.POWERED) != powered) {
                     if (world.getBlockEntity(pos) instanceof RedstoneParallaxBlockEntity rpbe && rpbe.getPhotoId() == photo.id()) {
-                        world.setBlockState(pos, state.with(RedstoneParallaxBlock.POWERED, true));
+                        world.setBlockState(pos, state.with(RedstoneParallaxBlock.POWERED, powered));
                     }
                 }
             }

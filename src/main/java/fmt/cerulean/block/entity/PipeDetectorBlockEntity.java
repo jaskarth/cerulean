@@ -1,14 +1,12 @@
 package fmt.cerulean.block.entity;
 
-import fmt.cerulean.block.ItemDetectorBlock;
-import fmt.cerulean.block.PipeBlock;
 import fmt.cerulean.block.PipeDetectorBlock;
 import fmt.cerulean.registry.CeruleanBlockEntities;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.ItemEntity;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 
 public class PipeDetectorBlockEntity extends BlockEntity {
@@ -17,19 +15,26 @@ public class PipeDetectorBlockEntity extends BlockEntity {
 	}
 
 	public static void serverTick(World world, BlockPos pos, BlockState state, PipeDetectorBlockEntity ibe) {
-		BlockPos checkPos = pos.offset(state.get(PipeDetectorBlock.FACING));
-		boolean set = false;
+		Direction facing = state.get(PipeDetectorBlock.FACING);
+		BlockPos checkPos = pos.offset(facing);
+		int currentPower = state.get(PipeDetectorBlock.POWER);
+		int newPower = 0;
 		if (world.getBlockEntity(checkPos) instanceof PipeBlockEntity pbe) {
 			if (!pbe.getFlow().empty()) {
-				world.setBlockState(pos, state.with(PipeDetectorBlock.POWERED, true));
-				world.updateNeighbor(pos.offset(state.get(ItemDetectorBlock.FACING).getOpposite()), state.getBlock(), pos);
-				set = true;
+				if (pbe.isProcessingRecipe()) {
+					newPower = 15;
+				} else {
+					newPower = 10;
+				}
 			}
 		}
 
-		if (!set) {
-			world.setBlockState(pos, state.with(PipeDetectorBlock.POWERED, false));
-			world.updateNeighbor(pos.offset(state.get(PipeDetectorBlock.FACING).getOpposite()), state.getBlock(), pos);
+		if (currentPower != newPower) {
+			world.setBlockState(pos, state.with(PipeDetectorBlock.POWERED, newPower != 0).with(PipeDetectorBlock.POWER, newPower));
+			Block block = ibe.getCachedState().getBlock();
+			BlockPos opposite = pos.offset(facing.getOpposite());
+			world.updateNeighbor(opposite, block, pos);
+			world.updateNeighborsExcept(opposite, block, facing);
 		}
 	}
 }
