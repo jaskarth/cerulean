@@ -15,8 +15,8 @@ public class CeruleanDimensions {
 
 	public static BlockPos findSkiesSpawn(ServerWorld world, BlockPos origin) {
 		// https://stackoverflow.com/questions/398299/looping-in-a-spiral
-		int X = 8;
-		int Z = 8;
+		int X = 32;
+		int Z = 32;
 
 		int x = 0;
 		int z = 0;

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "cerulean:fuchsia_ingot"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "R": {
+      "item": "cerulean:triode"
+    }
+  },
+  "pattern": [
+    "TRT",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cerulean:both_gate"
+  }
+}

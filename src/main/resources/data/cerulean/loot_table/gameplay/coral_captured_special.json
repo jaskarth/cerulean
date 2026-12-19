@@ -36,6 +36,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:oak_sapling",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:potato",
           "weight": 4
         },

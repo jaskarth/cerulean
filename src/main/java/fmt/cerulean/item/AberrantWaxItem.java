@@ -12,6 +12,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldEvents;
 
 public class AberrantWaxItem extends Item {
 
@@ -32,6 +33,7 @@ public class AberrantWaxItem extends Item {
 				stack.decrement(1);
 			}
 			aberrant.cerulean$setWaxed(true);
+			world.syncWorldEvent(context.getPlayer(), WorldEvents.BLOCK_SCRAPED, pos, 0);
 			if (world.isClient) {
 				context.getPlayer().playSound(SoundEvents.ITEM_HONEYCOMB_WAX_ON, 1f, 0.6f);
 			}
@@ -39,6 +41,7 @@ public class AberrantWaxItem extends Item {
 		} else if (block instanceof PipeBlock && !state.get(PipeBlock.ABERRANT_WAXED)) {
 			world.setBlockState(pos, state.with(PipeBlock.ABERRANT_WAXED, true));
 			stack.decrement(1);
+			world.syncWorldEvent(context.getPlayer(), WorldEvents.BLOCK_SCRAPED, pos, 0);
 			if (world.isClient) {
 				context.getPlayer().playSound(SoundEvents.ITEM_HONEYCOMB_WAX_ON, 1f, 0.6f);
 			}

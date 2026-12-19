@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "facing=east,powered=false": {
+      "model": "cerulean:block/invert_gate",
+      "y": 270
+    },
+    "facing=north,powered=false": {
+      "model": "cerulean:block/invert_gate",
+      "y": 180
+    },
+    "facing=south,powered=false": {
+      "model": "cerulean:block/invert_gate"
+    },
+    "facing=west,powered=false": {
+      "model": "cerulean:block/invert_gate",
+      "y": 90
+    },
+
+    "facing=east,powered=true": {
+      "model": "cerulean:block/invert_gate_on",
+      "y": 270
+    },
+    "facing=north,powered=true": {
+      "model": "cerulean:block/invert_gate_on",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "cerulean:block/invert_gate_on"
+    },
+    "facing=west,powered=true": {
+      "model": "cerulean:block/invert_gate_on",
+      "y": 90
+    }
+  }
+}

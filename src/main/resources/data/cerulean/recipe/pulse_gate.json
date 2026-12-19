@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "cerulean:fuchsia_ingot"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "cerulean:triode"
+    },
+    "I": {
+      "item": "cerulean:invert_triode"
+    }
+  },
+  "pattern": [
+    "O  ",
+    "IRT",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cerulean:pulse_gate"
+  }
+}

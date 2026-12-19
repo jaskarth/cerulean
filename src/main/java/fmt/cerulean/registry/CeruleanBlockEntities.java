@@ -35,6 +35,7 @@ public class CeruleanBlockEntities {
 	public static final BlockEntityType<IslandSeedBlockEntity> ISLAND_SEED = register("island_seed", IslandSeedBlockEntity::new, CeruleanBlocks.ISLAND_SEED);
 	public static final BlockEntityType<FacadeBlockEntity> FACADE = register("facade", FacadeBlockEntity::new, CeruleanBlocks.FACADE);
 	public static final BlockEntityType<CoralBlockEntity> CORAL = register("coral", CoralBlockEntity::new, CeruleanBlocks.CORAL);
+	public static final BlockEntityType<OneshelfBlockEntity> ONESHELF = register("oneshelf", OneshelfBlockEntity::new, CeruleanBlocks.ONESHELF);
 
 	public static void init() {
 	}

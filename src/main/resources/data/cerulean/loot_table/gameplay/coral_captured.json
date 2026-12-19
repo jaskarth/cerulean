@@ -32,7 +32,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:sugar",
-          "weight": 6
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cerulean:breadcrumbs",
+          "weight": 1
         }
       ]
     }

@@ -2,6 +2,7 @@ package fmt.cerulean.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import fmt.cerulean.Cerulean;
+import fmt.cerulean.block.gate.ReverseGateBlock;
 import fmt.cerulean.block.entity.WellBlockEntity;
 import fmt.cerulean.client.effects.DreamscapeEffects;
 import fmt.cerulean.client.effects.SkiesEffects;
@@ -12,6 +13,7 @@ import fmt.cerulean.client.render.entity.EmptyRenderer;
 import fmt.cerulean.client.render.entity.MemoryFrameRenderer;
 import fmt.cerulean.client.render.entity.OrigamiRenderer;
 import fmt.cerulean.client.render.item.EyeOfVenderer;
+import fmt.cerulean.client.screen.handled.OneshelfScreen;
 import fmt.cerulean.client.screen.handled.ProjectorScreen;
 import fmt.cerulean.client.screen.handled.RealityAnchorScreen;
 import fmt.cerulean.client.tex.CeruleanAtlasSource;
@@ -35,6 +37,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
+import net.minecraft.block.RedstoneWireBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
@@ -72,6 +75,9 @@ public class CeruleanClient implements ClientModInitializer {
 			return 0xFF000000 | WellBlockEntity.getRgb(((StarItem) stack.getItem()).resource);
 		}, CeruleanItems.STARS.values().stream().toArray(i -> new ItemConvertible[i]));
 
+		ColorProviderRegistry.BLOCK.register((state, world, pos, index) ->
+				RedstoneWireBlock.getWireColor(state.get(ReverseGateBlock.POWER)), CeruleanBlocks.REVERSE_GATE);
+
 
 		FluidRenderHandlerRegistry.INSTANCE.register(CeruleanFluids.POLYETHYLENE,
 				new SimpleFluidRenderHandler(Cerulean.id("block/polyethylene"),
@@ -104,6 +110,7 @@ public class CeruleanClient implements ClientModInitializer {
 
 		HandledScreens.register(CeruleanScreenHandlers.REALITY_ANCHOR, RealityAnchorScreen::new);
 		HandledScreens.register(CeruleanScreenHandlers.PROJECTOR, ProjectorScreen::new);
+		HandledScreens.register(CeruleanScreenHandlers.ONESHELF, OneshelfScreen::new);
 
 		WorldRenderEvents.AFTER_ENTITIES.register((ctx) -> {
 			ItemStack stack = MinecraftClient.getInstance().player.getMainHandStack();

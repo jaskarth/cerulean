@@ -19,5 +19,6 @@ public class CeruleanBlockEntityRenderers {
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.REDSTONE_PARALLAX, RedstoneParallaxRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.FACADE, FacadeRenderer::new);
 		BlockEntityRendererFactories.register(CeruleanBlockEntities.CORAL, CoralRenderer::new);
+		BlockEntityRendererFactories.register(CeruleanBlockEntities.ONESHELF, OneshelfRenderer::new);
 	}
 }

@@ -80,7 +80,10 @@ public class BrushRecipes {
 		addRecipe("glittercrumb", new ParadigmBrushRecipe(Color.ROSE, CeruleanBlocks.GLITTERING_SPARKBLOSSOM, CeruleanBlocks.SPARKLESSBLOSSOM, new ItemStack(CeruleanItems.GLITTERCRUMB)));
 		addRecipe("stick_glimmercrumb", new ParadigmBrushRecipe(Color.ROSE, CeruleanBlocks.STICKBLOSSOM, CeruleanBlocks.STICKBLOSSOMLESS, new ItemStack(CeruleanItems.GLIMMERCRUMB)));
 		addRecipe("stick_glittercrumb", new ParadigmBrushRecipe(Color.ROSE, CeruleanBlocks.GLITTERING_STICKBLOSSOM, CeruleanBlocks.STICKBLOSSOMLESS, new ItemStack(CeruleanItems.GLITTERCRUMB)));
+		addRecipe("glimmercrumb_brushon", new ParadigmBrushRecipe(Color.VIRIDIAN, CeruleanBlocks.SPARKLESSBLOSSOM, CeruleanBlocks.SPARKBLOSSOM, new ItemStack(CeruleanItems.GLIMMERCRUMB), ItemStack.EMPTY));
+		addRecipe("glittercrumb_brushon", new ParadigmBrushRecipe(Color.VIRIDIAN, CeruleanBlocks.SPARKLESSBLOSSOM, CeruleanBlocks.GLITTERING_SPARKBLOSSOM, new ItemStack(CeruleanItems.GLITTERCRUMB), ItemStack.EMPTY));
 		addRecipe("sorted_bookshelf", new ParadigmBrushRecipe(Color.TURQUOISE, Blocks.BOOKSHELF, CeruleanBlocks.SORTED_BOOKSHELF, ItemStack.EMPTY));
+		addRecipe("oneshelf", new ParadigmBrushRecipe(Color.ASH, Blocks.BOOKSHELF, CeruleanBlocks.ONESHELF, ItemStack.EMPTY));
 		addRecipe("glass_to_ice", new ParadigmBrushRecipe(Color.TURQUOISE, Blocks.GLASS, Blocks.ICE, ItemStack.EMPTY));
 		addRecipe("glass_to_snow", new ParadigmBrushRecipe(Color.CERULEAN, Blocks.GLASS, Blocks.SNOW_BLOCK, ItemStack.EMPTY));
 		addRecipe("packed_ice", new ParadigmBrushRecipe(Color.ASH, Blocks.ICE, Blocks.PACKED_ICE, ItemStack.EMPTY));
@@ -89,6 +92,7 @@ public class BrushRecipes {
 		addRecipe("decrying_obsidian", new ParadigmBrushRecipe(Color.ASH, Blocks.CRYING_OBSIDIAN, Blocks.OBSIDIAN, ItemStack.EMPTY));
 		addRecipe("gravel", new ParadigmBrushRecipe(Color.CERULEAN, Blocks.COBBLESTONE, Blocks.GRAVEL, ItemStack.EMPTY));
 		addRecipe("sand", new ParadigmBrushRecipe(Color.CHARTREUSE, Blocks.GRAVEL, Blocks.SAND, new ItemStack(Items.FLINT)));
+		addRecipe("soul_sand", new ParadigmBrushRecipe(Color.TURQUOISE, Blocks.SAND, Blocks.SOUL_SAND, ItemStack.EMPTY));
 		addRecipe("glass", new ParadigmBrushRecipe(Color.VIRIDIAN, Blocks.SAND, Blocks.GLASS, ItemStack.EMPTY));
 		addRecipe("deepslate", new ParadigmBrushRecipe(Color.ASH, Blocks.STONE, Blocks.DEEPSLATE, ItemStack.EMPTY));
 		addRecipe("blackstone", new ParadigmBrushRecipe(Color.TURQUOISE, Blocks.DEEPSLATE, Blocks.BLACKSTONE, ItemStack.EMPTY));
@@ -97,7 +101,7 @@ public class BrushRecipes {
         addRecipe("granite", new ParadigmBrushRecipe(Color.CERULEAN, Blocks.ANDESITE, Blocks.GRANITE, ItemStack.EMPTY));
         addRecipe("diorite", new ParadigmBrushRecipe(Color.ROSE, Blocks.GRANITE, Blocks.DIORITE, ItemStack.EMPTY));
         addRecipe("rock_candy_brushoff", new ParadigmBrushRecipe(Color.CERULEAN, CeruleanBlocks.ROCK_CANDY, CeruleanBlocks.PLANTED_STICK, new ItemStack(CeruleanItems.ROCK_CANDY, 2)));
-        addRecipe("rock_candy_brushon", new ParadigmBrushRecipe(Color.VIRIDIAN, CeruleanBlocks.PLANTED_STICK, CeruleanBlocks.ROCK_CANDY, new ItemStack(CeruleanItems.GRANULATED_ROCK_CANDY, 1), ItemStack.EMPTY));
+        addRecipe("rock_candy_brushon", new ParadigmBrushRecipe(Color.VIRIDIAN, CeruleanBlocks.PLANTED_STICK, CeruleanBlocks.ROCK_CANDY, new ItemStack(CeruleanItems.GRANULATED_ROCK_CANDY), ItemStack.EMPTY));
 		addRecipe("exposed_copper_ingot", new InspirationBrushRecipe.Uninspired(CanvasRequirements.of(Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES),
 			40, Ingredient.ofItems(Items.COPPER_INGOT), new ItemStack(CeruleanItems.EXPOSED_COPPER_INGOT)));
 		addRecipe("weathered_copper_ingot", new InspirationBrushRecipe.Uninspired(CanvasRequirements.of(Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES),
@@ -179,6 +183,35 @@ public class BrushRecipes {
                 Ingredient.ofItems(Items.REDSTONE)
         ), new ItemStack(CeruleanBlocks.REDSTONE_PARALLAX, 1)
         ));
+
+		addRecipe("coal", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), BRILLIANT_AND_CANDESCENT
+				), 40, List.of(
+				Ingredient.ofItems(Items.CHARCOAL),
+				Ingredient.ofItems(CeruleanItems.GLITTER)
+		), new ItemStack(Items.COAL)
+		));
+
+		addRecipe("spider_eye", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CERULEAN), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 40, List.of(
+				Ingredient.ofItems(Items.STRING),
+				Ingredient.ofItems(CeruleanItems.GLASS_LENS)
+		), new ItemStack(Items.SPIDER_EYE)
+		));
+
+		addRecipe("rotten_flesh", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 40, List.of(
+				Ingredient.ofItems(Items.STRING),
+				Ingredient.ofItems(Items.WHEAT),
+				Ingredient.ofItems(Items.WHEAT),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.ROTTEN_FLESH)
+		));
 
 		addRecipe("iron_ingot", new InspirationBrushRecipe(
 			CanvasRequirements.of(
@@ -384,7 +417,7 @@ public class BrushRecipes {
 				Ingredient.ofItems(Items.IRON_INGOT),
 				Ingredient.ofItems(Items.REDSTONE),
 				Ingredient.ofItems(CeruleanItems.GLIMMERCRUMB, CeruleanItems.GLITTERCRUMB)
-			), new ItemStack(CeruleanItems.FUCHSIA_INGOT)
+			), new ItemStack(CeruleanItems.FUCHSIA_INGOT, 2)
 		));
 
 		addRecipe("lustrous_ingot", new InspirationBrushRecipe.Uninspired(
@@ -399,7 +432,7 @@ public class BrushRecipes {
 
         addRecipe("ductile_ingot", new InspirationBrushRecipe.Uninspired(
                 CanvasRequirements.of(
-                        Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+                        Set.of(Color.CHARTREUSE), Set.of(Brightness.BRILLIANT)
                 ), 60, List.of(
                 Ingredient.ofItems(CeruleanBlocks.LUSTROUS_BLOCK),
                 Ingredient.ofItems(CeruleanItems.GLITTERCRUMB),
@@ -465,7 +498,7 @@ public class BrushRecipes {
                 CanvasRequirements.of(
                         Set.of(Color.ROSE), ALL_BRIGHTNESSES
                 ), 40, List.of(
-                Ingredient.ofItems(CeruleanItems.GRANULATED_ROCK_CANDY)
+                Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
         ), new ItemStack(Items.REDSTONE, 1)
         ));
 
@@ -549,9 +582,18 @@ public class BrushRecipes {
 
         petrichorRecipes();
         citronFlowerRecipes();
+		saplingRecipes();
 		toolRecipes();
         armorRecipes();
 		inkyBricks();
+
+		addRecipe("charcoal_2", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 40, List.of(
+				Ingredient.fromTag(ItemTags.LOGS)
+		), new ItemStack(Items.CHARCOAL, 2)
+		));
 
 		addRecipe("strongbox", new InspirationBrushRecipe.Uninspired(
 				CanvasRequirements.of(
@@ -918,6 +960,28 @@ public class BrushRecipes {
 		), new ItemStack(Items.PUMPKIN_PIE, 4)
 		));
 
+		addRecipe("key_lime_pie", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), ALL_BRIGHTNESSES
+				), 40, List.of(
+				Ingredient.ofItems(CeruleanItems.BREADCRUMBS),
+				Ingredient.ofItems(CeruleanItems.BREADCRUMBS),
+				Ingredient.ofItems(CeruleanItems.CITRON),
+				Ingredient.ofItems(Items.TRIAL_KEY)
+		), new ItemStack(CeruleanItems.KEY_LIME_PIE, 2)
+		));
+
+		addRecipe("key_lime_pie_2", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.ASH), ALL_BRIGHTNESSES
+				), 40, List.of(
+				Ingredient.ofItems(CeruleanItems.BREADCRUMBS),
+				Ingredient.ofItems(CeruleanItems.BREADCRUMBS),
+				Ingredient.ofItems(CeruleanItems.CITRON),
+				Ingredient.ofItems(Items.OMINOUS_TRIAL_KEY)
+		), new ItemStack(CeruleanItems.KEY_LIME_PIE, 8)
+		));
+
 		addRecipe("ductile_rod", new InspirationBrushRecipe.Uninspired(
 				CanvasRequirements.of(
 						Set.of(Color.CHARTREUSE), BRILLIANT_AND_CANDESCENT
@@ -1010,8 +1074,8 @@ public class BrushRecipes {
 						Set.of(Color.ASH), ALL_BRIGHTNESSES
 				), 40, List.of(
 				Ingredient.ofItems(Blocks.HEAVY_CORE),
-				Ingredient.ofItems(CeruleanItems.GLIMMERCRUMB, CeruleanItems.GLITTERCRUMB)
-		), new ItemStack(CeruleanBlocks.LIGHT_CORE, 4)
+				Ingredient.ofItems(CeruleanItems.GLIMMERCRUMB)
+		), new ItemStack(CeruleanBlocks.LIGHT_CORE, 16)
 		));
 
 		addRecipe("destiny_detector", new InspirationBrushRecipe.Uninspired(
@@ -1263,16 +1327,12 @@ public class BrushRecipes {
 		), new ItemStack(Items.PHANTOM_MEMBRANE)
 		));
 
-		addRecipe("name_tag", new InspirationBrushRecipe(
+		addRecipe("name_tag", new DecayBrushRecipe.FadingBrushRecipe(
 				CanvasRequirements.of(
-						Set.of(Color.CERULEAN), BRILLIANT_AND_CANDESCENT,
-						Set.of(Color.VIRIDIAN), BRILLIANT_AND_CANDESCENT
+						Set.of(Color.CERULEAN), BRILLIANT_AND_CANDESCENT
 				), 40, List.of(
 				Ingredient.ofItems(Items.STRING),
-				Ingredient.ofItems(CeruleanItems.OXIDATION_POTION),
-				Ingredient.ofItems(CeruleanItems.GLITTER),
-				Ingredient.ofItems(Items.BAMBOO),
-				Ingredient.ofItems(CeruleanItems.DUCTILE_INGOT)
+				Ingredient.ofItems(CeruleanItems.LUSTROUS_INGOT)
 		), new ItemStack(Items.NAME_TAG, 1)
 		));
 
@@ -1286,10 +1346,9 @@ public class BrushRecipes {
 		), new ItemStack(Items.CLAY_BALL, 2)
 		));
 
-		addRecipe("red_sand", new InspirationBrushRecipe(
+		addRecipe("red_sand", new InspirationBrushRecipe.Uninspired(
 				CanvasRequirements.of(
-						Set.of(Color.LILAC), BRILLIANT_AND_CANDESCENT,
-						Set.of(Color.ROSE), BRILLIANT_AND_CANDESCENT
+						Set.of(Color.CERULEAN), ALL_BRIGHTNESSES_EXCEPT_DIM
 				), 40, List.of(
 				Ingredient.ofItems(Blocks.SAND),
 				Ingredient.ofItems(Blocks.SAND),
@@ -1300,8 +1359,8 @@ public class BrushRecipes {
 
 		addRecipe("iron_nugget_filtering", new InspirationBrushRecipe(
 				CanvasRequirements.of(
-						Set.of(Color.ROSE), BRILLIANT_AND_CANDESCENT,
-						Set.of(Color.VIRIDIAN), BRILLIANT_AND_CANDESCENT
+						Set.of(Color.ROSE), ALL_BRIGHTNESSES_EXCEPT_DIM,
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
 				), 40, List.of(
 				Ingredient.ofItems(Blocks.SAND),
 				Ingredient.ofItems(Blocks.SAND),
@@ -1313,8 +1372,8 @@ public class BrushRecipes {
 		// There's no copper nugget so this'll have to suffice
 		addRecipe("copper_ingot_filtering", new InspirationBrushRecipe(
 				CanvasRequirements.of(
-						Set.of(Color.CERULEAN), BRILLIANT_AND_CANDESCENT,
-						Set.of(Color.ASH), BRILLIANT_AND_CANDESCENT
+						Set.of(Color.ROSE), ALL_BRIGHTNESSES_EXCEPT_DIM,
+						Set.of(Color.VIRIDIAN), ALL_BRIGHTNESSES_EXCEPT_DIM
 				), 40, List.of(
 				Ingredient.ofItems(CeruleanItems.PATINA),
 				Ingredient.ofItems(CeruleanItems.PATINA),
@@ -1325,8 +1384,8 @@ public class BrushRecipes {
 
 		addRecipe("gold_nugget_filtering", new InspirationBrushRecipe(
 				CanvasRequirements.of(
-						Set.of(Color.ROSE), Set.of(Brightness.BRILLIANT),
-						Set.of(Color.TURQUOISE), Set.of(Brightness.BRILLIANT)
+						Set.of(Color.ROSE), BRILLIANT_AND_CANDESCENT,
+						Set.of(Color.CHARTREUSE), BRILLIANT_AND_CANDESCENT
 				), 40, List.of(
 				Ingredient.ofItems(Blocks.RED_SAND),
 				Ingredient.ofItems(Blocks.RED_SAND),
@@ -1374,6 +1433,28 @@ public class BrushRecipes {
                 Ingredient.ofItems(CeruleanBlocks.INVERT_CORAL)
         ), new ItemStack(CeruleanItems.INVERT_CORAL_STRAINER, 1)
         ));
+
+		addRecipe("triode", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.TURQUOISE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 40, List.of(
+				Ingredient.ofItems(CeruleanItems.FUCHSIA_INGOT),
+				Ingredient.ofItems(CeruleanBlocks.CORAL),
+				Ingredient.ofItems(Items.GLASS_PANE),
+				Ingredient.ofItems(Items.GLASS_PANE)
+		), new ItemStack(CeruleanItems.TRIODE, 2)
+		));
+
+		addRecipe("invert_triode", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.TURQUOISE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 40, List.of(
+				Ingredient.ofItems(CeruleanItems.FUCHSIA_INGOT),
+				Ingredient.ofItems(CeruleanBlocks.INVERT_CORAL),
+				Ingredient.ofItems(Items.GLASS_PANE),
+				Ingredient.ofItems(Items.GLASS_PANE)
+		), new ItemStack(CeruleanItems.INVERT_TRIODE, 2)
+		));
 
         addRecipe("invert_coral", new InspirationBrushRecipe.Uninspired(
                 CanvasRequirements.of(
@@ -1921,6 +2002,77 @@ public class BrushRecipes {
         ), new ItemStack(Items.CARROT)
         ));
     }
+
+	private static void saplingRecipes() {
+		addRecipe("sapling_oak", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.OAK_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.OAK_SAPLING)
+		));
+
+		addRecipe("sapling_birch", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.BIRCH_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.BIRCH_SAPLING)
+		));
+
+		addRecipe("sapling_spruce", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.SPRUCE_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.SPRUCE_SAPLING)
+		));
+
+		addRecipe("sapling_jungle", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.JUNGLE_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.JUNGLE_SAPLING)
+		));
+
+		addRecipe("sapling_acacia", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.ACACIA_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.ACACIA_SAPLING)
+		));
+		addRecipe("sapling_dark_oak", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.DARK_OAK_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.DARK_OAK_SAPLING)
+		));
+		addRecipe("sapling_cherry", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.CHERRY_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.CHERRY_SAPLING)
+		));
+		addRecipe("sapling_mangrove", new InspirationBrushRecipe.Uninspired(
+				CanvasRequirements.of(
+						Set.of(Color.CHARTREUSE), ALL_BRIGHTNESSES_EXCEPT_DIM
+				), 30, List.of(
+				Ingredient.ofItems(Items.MANGROVE_PLANKS),
+				Ingredient.ofItems(CeruleanItems.CRUSHED_HALITE)
+		), new ItemStack(Items.MANGROVE_PROPAGULE)
+		));
+	}
 
 	public static void addRecipe(String path, BrushRecipe recipe) {
 		path = "/" + path;

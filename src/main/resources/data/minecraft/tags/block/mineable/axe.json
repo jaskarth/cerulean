@@ -4,7 +4,8 @@
     "cerulean:self_collapsing_cube",
     "cerulean:address_plaque",
     "cerulean:flag",
-    "cerulean:oak_gapdoor"
+    "cerulean:oak_gapdoor",
+    "cerulean:oneshelf"
   ],
   "replace": false
 }

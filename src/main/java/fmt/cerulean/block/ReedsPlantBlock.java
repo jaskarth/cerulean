@@ -56,6 +56,20 @@ public class ReedsPlantBlock extends AbstractPlantBlock {
 	}
 
 	@Override
+	protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+		super.randomTick(state, world, pos, random);
+
+		long l = HashCommon.mix(MathHelper.hashCode(pos.getX(), pos.getY(), pos.getZ()));
+		if ((l & 3) != 0) {
+			return;
+		}
+
+		if (random.nextInt(5) == 0) {
+			world.setBlockState(pos, state.with(BERRIES, true), Block.NOTIFY_LISTENERS);
+		}
+	}
+
+	@Override
 	protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
 		if (state.get(BERRIES)) {
 			Block.dropStack(world, pos, new ItemStack(CeruleanItems.BERRIES, 1));

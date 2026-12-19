@@ -95,6 +95,14 @@
   "block.cerulean.lost_and_found_plaque": "Lost & Found Plaque",
   "block.cerulean.decorative_plaque": "Decorative Plaque",
   "block.cerulean.invert_coral": "Invert Coral",
+  "block.cerulean.oneshelf": "Oneshelf",
+  "block.cerulean.fuchsia_repeater": "Fuchsia Repeater",
+  "block.cerulean.invert_gate": "Invert Switch",
+  "block.cerulean.reverse_gate": "Reverse Switch",
+  "block.cerulean.pulse_gate": "Pulse Switch",
+  "block.cerulean.both_gate": "Both Switch",
+  "block.cerulean.either_gate": "Either Switch",
+  "block.cerulean.selector_gate": "Selector Switch",
 
   "block.cerulean.halite_brick_stairs": "Halite Brick Stairs",
   "block.cerulean.halite_brick_slab": "Halite Brick Slab",
@@ -169,6 +177,10 @@
   "item.cerulean.berry_pie": "Berry Pie",
   "item.cerulean.aberrant_wax": "Aberrant Wax",
   "item.cerulean.invert_coral_strainer": "Invert Coral Strainer",
+  "item.cerulean.planted_rock_candy": "Planted Rock Candy",
+  "item.cerulean.key_lime_pie": "Key Lime Pie",
+  "item.cerulean.triode": "Triode",
+  "item.cerulean.invert_triode": "Invert Triode",
 
   "item.cerulean.brilliant_ash_star": "Brilliant Ash Star",
   "item.cerulean.brilliant_cerulean_star": "Brilliant Cerulean Star",
@@ -215,7 +227,11 @@
   "painting.cerulean.dreams.title": "§kDreams",
   "painting.cerulean.dreams.author": "Me...?",
 
+  "entity.cerulean.memory_frame": "§kMemories",
+
   "effect.cerulean.oxidized": "Oxidized",
+
+  "container.cerulean.oneshelf": "Oneshelf",
 
   "emi.category.cerulean.brushing": "Star Brushing",
   "emi.category.cerulean.rotating": "Star Rotating",

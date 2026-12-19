@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "cerulean:block/reverse_gate",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "cerulean:block/reverse_gate",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "cerulean:block/reverse_gate"
+    },
+    "facing=west": {
+      "model": "cerulean:block/reverse_gate",
+      "y": 90
+    }
+  }
+}

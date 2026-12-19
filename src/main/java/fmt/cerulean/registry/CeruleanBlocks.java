@@ -4,6 +4,7 @@ import fmt.cerulean.Cerulean;
 import fmt.cerulean.block.*;
 import fmt.cerulean.block.CoralBlock;
 import fmt.cerulean.block.PillarBlock;
+import fmt.cerulean.block.gate.*;
 import fmt.cerulean.mixin.BlockSettingsAccessor;
 import fmt.cerulean.util.SixSideOffsetter;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
@@ -119,7 +120,7 @@ public final class CeruleanBlocks {
 	// Environmental/storage
 
 	public static final Block STAR_WELL = register("star_well",
-		new WellBlock(AbstractBlock.Settings.copy(Blocks.DEEPSLATE)));
+		new WellBlock(AbstractBlock.Settings.copy(Blocks.DEEPSLATE).strength(25.0F, 600.0F)));
 
 	public static final Block SORTED_BOOKSHELF = register("sorted_bookshelf",
 			new Block(AbstractBlock.Settings.copy(Blocks.BOOKSHELF)));
@@ -187,7 +188,6 @@ public final class CeruleanBlocks {
                     AbstractBlock.Settings.create()
                             .mapColor(MapColor.LIGHT_BLUE)
                             .noCollision()
-                            .replaceable()
                             .breakInstantly()
                             .sounds(BlockSoundGroup.GRASS)
                             .pistonBehavior(PistonBehavior.DESTROY))));
@@ -405,6 +405,9 @@ public final class CeruleanBlocks {
 	public static final Block SELF_COLLAPSING_CUBE = register("self_collapsing_cube",
 			new SelfCollapsingCube(AbstractBlock.Settings.copy(Blocks.BARREL).solid()));
 
+	public static final Block ONESHELF = register("oneshelf",
+			new OneshelfBlock(AbstractBlock.Settings.copy(Blocks.BOOKSHELF)));
+
 	public static final Block STRONGBOX = register("strongbox",
 			new StrongboxBlock(AbstractBlock.Settings.copy(Blocks.STONE_BRICKS).strength(10.0F, 300.0F).nonOpaque()));
 
@@ -428,6 +431,34 @@ public final class CeruleanBlocks {
 
 	public static final Block FUCHSIA_GAPDOOR = register("fuchsia_gapdoor",
 			new FuchsiaGapDoorBlock(BlockSetType.IRON, AbstractBlock.Settings.copy(Blocks.IRON_TRAPDOOR)));
+
+	public static final Block FUCHSIA_REPEATER = register("fuchsia_repeater",
+			new FuchsiaRepeaterBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block INVERT_GATE = register("invert_gate",
+			new InvertGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block REVERSE_GATE = register("reverse_gate",
+			new ReverseGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block PULSE_GATE = register("pulse_gate",
+			new PulseGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block BOTH_GATE = register("both_gate",
+			new BothGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block EITHER_GATE = register("either_gate",
+			new EitherGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
+
+	public static final Block SELECTOR_GATE = register("selector_gate",
+			new SelectorGateBlock(AbstractBlock.Settings.copy(Blocks.REPEATER))
+	);
 
 	public static final Block REALITY_ANCHOR = register("reality_anchor",
 			new RealityAnchorBlock(AbstractBlock.Settings.copy(LUSTROUS_BLOCK)));
@@ -519,7 +550,7 @@ public final class CeruleanBlocks {
 
 	public static final Block REALIZED_POLYETHYLENE = registerBlockOnly(
 			"realized_polyethylene",
-			new FluidBlock(
+			new NonDrainableFluidBlock(
 					(FlowableFluid) CeruleanFluids.REALIZED_POLYETHYLENE,
 					AbstractBlock.Settings.create()
 							.mapColor(MapColor.GRAY)

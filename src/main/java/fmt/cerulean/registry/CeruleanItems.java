@@ -71,6 +71,13 @@ public class CeruleanItems {
     public static final Item BERRY_PIE = register("berry_pie", new BerryPieItem(new Item.Settings()
             .food(new FoodComponent.Builder().nutrition(8).saturationModifier(0.75f).alwaysEdible().build())
     ));
+	public static final Item KEY_LIME_PIE = register("key_lime_pie", new BerryPieItem(new Item.Settings()
+			.food(new FoodComponent.Builder().nutrition(20).saturationModifier(1.0f)
+					.statusEffect(new StatusEffectInstance(StatusEffects.SATURATION, 1800, 0), 1.0f)
+					.statusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 1200, 2), 1.0F)
+					.statusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 1800, 0), 1.0F)
+					.build())
+	));
 	public static final Item OXIDIZED_CARROT = register("oxidized_carrot", new Item(new Item.Settings()
 			.food(new FoodComponent.Builder()
 					.nutrition(3)
@@ -165,6 +172,8 @@ public class CeruleanItems {
 	public static final Item BLUEPRINT = register("blueprint", new BlueprintItem(new Item.Settings().maxDamage(256)));
 	public static final Item CORAL_STRAINER = register("coral_strainer", new CoralStrainerItem(new Item.Settings().maxCount(1), false));
 	public static final Item INVERT_CORAL_STRAINER = register("invert_coral_strainer", new CoralStrainerItem(new Item.Settings().maxCount(1), true));
+	public static final Item TRIODE = register("triode", new Item(new Item.Settings()));
+	public static final Item INVERT_TRIODE = register("invert_triode", new Item(new Item.Settings()));
 
 	// Just for EMI
 	public static final Map<FlowResource, Item> STARS = Maps.newHashMap();

@@ -1,6 +1,7 @@
 package fmt.cerulean.block;
 
 import fmt.cerulean.block.entity.ItemExpellerBlockEntity;
+import fmt.cerulean.entity.CoralEnsnared;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
@@ -27,9 +28,12 @@ public class InvertCoralBlock extends CeruleanPlantBlock {
             return;
         }
 
-        if (world instanceof ServerWorld && entity instanceof ItemEntity item) {
-
+        if (world instanceof ServerWorld && entity instanceof ItemEntity item && ((CoralEnsnared)item).cerulean$coralDelay() == 0) {
+			item.setToDefaultPickupDelay();
+			((CoralEnsnared)item).cerulean$setCoralDelay(8);
             boolean plastic = state.get(CoralBlock.PLASTICLOGGED);
+
+			item.setPosition(pos.toCenterPos());
 
             ItemExpellerBlockEntity.setItemEntityVelocity(world, 0.3, plastic ? 0.0172275 : 0.6891, state.get(CoralBlock.FACING), 0.1, plastic, item);
         }

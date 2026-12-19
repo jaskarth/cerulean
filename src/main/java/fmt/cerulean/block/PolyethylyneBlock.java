@@ -8,6 +8,7 @@ import net.minecraft.block.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.fluid.FluidState;
+import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.context.LootContextParameterSet;
 import net.minecraft.util.math.BlockPos;
@@ -17,6 +18,7 @@ import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
+import net.minecraft.world.WorldEvents;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -58,25 +60,33 @@ public class PolyethylyneBlock extends Block implements Plasticloggable {
     @Override
     protected void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
         if (!oldState.isOf(state.getBlock())) {
-            extendPolyethylene(world, pos);
+            if (extendPolyethylene(world, pos) || tryMergeLava(world, pos)) {
+				world.scheduleFluidTick(pos, state.getFluidState().getFluid(), this.fluid.getTickRate(world));
+			}
         }
     }
 
     @Override
     protected void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
-        extendPolyethylene(world, pos);
+        if (extendPolyethylene(world, pos) || tryMergeLava(world, pos)) {
+			world.scheduleFluidTick(pos, state.getFluidState().getFluid(), this.fluid.getTickRate(world));
+		}
     }
 
-    private static void extendPolyethylene(World world, BlockPos pos) {
+    private static boolean extendPolyethylene(World world, BlockPos pos) {
+		boolean changed = false;
+
         for (Direction dir : Util.DIRECTIONS) {
             BlockState sideState = world.getBlockState(pos.offset(dir));
             if (sideState.isAir() || (sideState.getBlock() instanceof Plasticloggable && !sideState.getFluidState().isOf(CeruleanFluids.POLYETHYLENE))) {
-                tryFillWithPolyethylene(world, pos.offset(dir), sideState);
+				changed |= tryFillWithPolyethylene(world, pos.offset(dir), sideState);
             }
         }
+
+		return changed;
     }
 
-    private static void tryFillWithPolyethylene(World world, BlockPos pos, BlockState state) {
+    private static boolean tryFillWithPolyethylene(World world, BlockPos pos, BlockState state) {
         int polyethylene = 0;
         int solid = 0;
         for (Direction dir : Util.DIRECTIONS) {
@@ -92,11 +102,29 @@ public class PolyethylyneBlock extends Block implements Plasticloggable {
         if ((polyethylene + solid) >= 5 && polyethylene > 1) {
             if (state.isAir()) {
                 world.setBlockState(pos, CeruleanBlocks.POLYETHYLENE.getDefaultState());
+				return true;
             } else if (state.getBlock() instanceof Plasticloggable plastic) {
                 plastic.tryFillWithPlastic(world, pos, state, CeruleanFluids.POLYETHYLENE.getDefaultState());
+				return true;
             }
         }
+
+		return false;
     }
+
+	private static boolean tryMergeLava(World world, BlockPos pos) {
+		for (Direction dir : Util.DIRECTIONS) {
+			BlockPos local = pos.offset(dir);
+			BlockState localState = world.getBlockState(local);
+
+			if (localState.getFluidState().isOf(Fluids.LAVA) || localState.getFluidState().isOf(Fluids.FLOWING_LAVA)) {
+				world.setBlockState(pos, CeruleanBlocks.SPACEROCK.getDefaultState());
+				world.syncWorldEvent(WorldEvents.LAVA_EXTINGUISHED, pos, 0);
+			}
+		}
+
+		return false;
+	}
 
     public boolean tryDrainPlastic(@Nullable PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
 		world.setBlockState(pos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL_AND_REDRAW);

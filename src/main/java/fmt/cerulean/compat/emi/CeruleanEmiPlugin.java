@@ -8,12 +8,14 @@ import java.util.stream.Stream;
 
 import com.google.common.collect.Lists;
 
+import dev.emi.emi.EmiUtil;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.recipe.EmiWorldInteractionRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.config.FluidUnit;
 import fmt.cerulean.Cerulean;
 import fmt.cerulean.flow.FlowResource;
 import fmt.cerulean.flow.FlowResource.Brightness;
@@ -21,9 +23,12 @@ import fmt.cerulean.flow.FlowResource.Color;
 import fmt.cerulean.flow.FlowResources;
 import fmt.cerulean.flow.recipe.*;
 import fmt.cerulean.registry.CeruleanBlocks;
+import fmt.cerulean.registry.CeruleanFluids;
 import fmt.cerulean.registry.CeruleanItems;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.fluid.Fluids;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.RegistryKeys;
@@ -271,6 +276,29 @@ public class CeruleanEmiPlugin implements EmiPlugin {
 				.output(EmiStack.of(CeruleanBlocks.SLASHED_HALITE_BLOCK))
 				.build()
 		);
+
+		registry.addRecipe(EmiWorldInteractionRecipe.builder()
+				.id(Cerulean.id("/spacerock_fluid"))
+				.leftInput(EmiStack.of(CeruleanFluids.POLYETHYLENE, FluidUnit.BUCKET))
+				.rightInput(EmiStack.of(Fluids.LAVA, FluidUnit.BUCKET), true)
+				.output(EmiStack.of(CeruleanBlocks.SPACEROCK))
+				.build()
+		);
+
+		List<Block> pipes = List.of(CeruleanBlocks.PIPE, CeruleanBlocks.EXPOSED_PIPE, CeruleanBlocks.WEATHERED_PIPE, CeruleanBlocks.OXIDIZED_PIPE,
+				CeruleanBlocks.WAXED_PIPE, CeruleanBlocks.WAXED_EXPOSED_PIPE, CeruleanBlocks.WAXED_WEATHERED_PIPE,
+				CeruleanBlocks.WAXED_OXIDIZED_PIPE, CeruleanBlocks.IRON_VALVE, CeruleanBlocks.FUCHSIA_PIPE,
+				CeruleanBlocks.LUSTROUS_PIPE, CeruleanBlocks.DUCTILE_BLOCK, CeruleanBlocks.CHIMERIC_PIPE, CeruleanBlocks.CHIMERIC_VALVE);
+
+		for (Block pipe : pipes) {
+			registry.addRecipe(EmiWorldInteractionRecipe.builder()
+					.id(Cerulean.id("/aberrant_waxing_" + EmiUtil.subId(pipe)))
+					.leftInput(EmiStack.of(pipe))
+					.rightInput(EmiStack.of(CeruleanItems.ABERRANT_WAX), false)
+					.output(EmiStack.of(pipe))
+					.build()
+			);
+		}
 
 		registry.addRecipe(EmiWorldInteractionRecipe.builder()
 				.id(Cerulean.id("/item_inductor_filtering"))

@@ -47,7 +47,7 @@ public class CoralBlock extends CeruleanPlantBlock implements BlockEntityProvide
         if (world.getBlockEntity(pos) instanceof CoralBlockEntity cbe && !cbe.stack.isEmpty()) {
             ItemEntity itemEntity = Util.buildDroppedStack(world, pos, cbe.stack.copy());
             if (itemEntity != null) {
-                ((CoralEnsnared) itemEntity).cerulean$ejectFromOutOfCoral();
+                ((CoralEnsnared) itemEntity).cerulean$setCoralDelay(40);
                 itemEntity.setToDefaultPickupDelay();
 
                 world.spawnEntity(itemEntity);
@@ -71,7 +71,7 @@ public class CoralBlock extends CeruleanPlantBlock implements BlockEntityProvide
                 offset.add(SixSideOffsetter.INSTANCE.evaluate(state, world, pos));
 
                 ItemEntity item = ItemExpellerBlockEntity.expelItem(world, cbe.stack, 0.1, state.get(CoralBlock.FACING), offset, 0.1, state.get(CoralBlock.PLASTICLOGGED));
-                ((CoralEnsnared)item).cerulean$ejectFromOutOfCoral();
+                ((CoralEnsnared)item).cerulean$setCoralDelay(40);
                 world.spawnEntity(item);
                 cbe.stack = ItemStack.EMPTY;
                 cbe.markDirty();

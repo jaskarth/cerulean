@@ -66,8 +66,8 @@ public abstract class MixinItemEntity extends Entity implements CoralEnsnared {
     }
 
     @Override
-    public void cerulean$ejectFromOutOfCoral() {
-        cerulean$coralEnsnared = 40;
+    public void cerulean$setCoralDelay(int delay) {
+        cerulean$coralEnsnared = delay;
     }
 
     @Override

@@ -242,7 +242,7 @@ public class CanisterItem extends Item {
             }
 
             // the nether
-            if (world.getDimension().ultrawarm() && fluid.isIn(FluidTags.WATER)) {
+            if (world.getDimension().ultrawarm() && fluid.isIn(FluidTags.WATER) && !fluid.isOf(CeruleanFluids.REALIZED_POLYETHYLENE)) {
                 int i = offsetPos.getX();
                 int j = offsetPos.getY();
                 int k = offsetPos.getZ();

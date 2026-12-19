@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "facing=east,powered=none": {
+      "model": "cerulean:block/selector_gate_none",
+      "y": 90
+    },
+    "facing=north,powered=none": {
+      "model": "cerulean:block/selector_gate_none"
+    },
+    "facing=south,powered=none": {
+      "model": "cerulean:block/selector_gate_none",
+      "y": 180
+    },
+    "facing=west,powered=none": {
+      "model": "cerulean:block/selector_gate_none",
+      "y": 270
+    },
+
+    "facing=east,powered=cw": {
+      "model": "cerulean:block/selector_gate_cw",
+      "y": 90
+    },
+    "facing=north,powered=cw": {
+      "model": "cerulean:block/selector_gate_cw"
+    },
+    "facing=south,powered=cw": {
+      "model": "cerulean:block/selector_gate_cw",
+      "y": 180
+    },
+    "facing=west,powered=cw": {
+      "model": "cerulean:block/selector_gate_cw",
+      "y": 270
+    },
+
+    "facing=east,powered=ccw": {
+      "model": "cerulean:block/selector_gate_ccw",
+      "y": 90
+    },
+    "facing=north,powered=ccw": {
+      "model": "cerulean:block/selector_gate_ccw"
+    },
+    "facing=south,powered=ccw": {
+      "model": "cerulean:block/selector_gate_ccw",
+      "y": 180
+    },
+    "facing=west,powered=ccw": {
+      "model": "cerulean:block/selector_gate_ccw",
+      "y": 270
+    },
+
+    "facing=east,powered=both": {
+      "model": "cerulean:block/selector_gate_both",
+      "y": 90
+    },
+    "facing=north,powered=both": {
+      "model": "cerulean:block/selector_gate_both"
+    },
+    "facing=south,powered=both": {
+      "model": "cerulean:block/selector_gate_both",
+      "y": 180
+    },
+    "facing=west,powered=both": {
+      "model": "cerulean:block/selector_gate_both",
+      "y": 270
+    }
+  }
+}

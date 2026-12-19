@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "cerulean:fuchsia_ingot"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "TRT",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cerulean:fuchsia_repeater"
+  }
+}

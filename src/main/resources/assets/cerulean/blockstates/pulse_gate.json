@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "facing=east,powered=false,output=false": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 270
+    },
+    "facing=north,powered=false,output=false": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 180
+    },
+    "facing=south,powered=false,output=false": {
+      "model": "cerulean:block/pulse_gate"
+    },
+    "facing=west,powered=false,output=false": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 90
+    },
+
+    "facing=east,powered=true,output=false": {
+      "model": "cerulean:block/pulse_gate_on_out",
+      "y": 270
+    },
+    "facing=north,powered=true,output=false": {
+      "model": "cerulean:block/pulse_gate_on_out",
+      "y": 180
+    },
+    "facing=south,powered=true,output=false": {
+      "model": "cerulean:block/pulse_gate_on_out"
+    },
+    "facing=west,powered=true,output=false": {
+      "model": "cerulean:block/pulse_gate_on_out",
+      "y": 90
+    },
+
+    "facing=east,powered=false,output=true": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 270
+    },
+    "facing=north,powered=false,output=true": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 180
+    },
+    "facing=south,powered=false,output=true": {
+      "model": "cerulean:block/pulse_gate"
+    },
+    "facing=west,powered=false,output=true": {
+      "model": "cerulean:block/pulse_gate",
+      "y": 90
+    },
+
+    "facing=east,powered=true,output=true": {
+      "model": "cerulean:block/pulse_gate_on",
+      "y": 270
+    },
+    "facing=north,powered=true,output=true": {
+      "model": "cerulean:block/pulse_gate_on",
+      "y": 180
+    },
+    "facing=south,powered=true,output=true": {
+      "model": "cerulean:block/pulse_gate_on"
+    },
+    "facing=west,powered=true,output=true": {
+      "model": "cerulean:block/pulse_gate_on",
+      "y": 90
+    }
+  }
+}

@@ -22,6 +22,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.stat.Stats;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
@@ -82,6 +83,7 @@ public abstract class MixinServerPlayerEntity extends PlayerEntity implements Co
 		World world = getWorld();
 		ServerPlayerEntity player = (ServerPlayerEntity) (Object) this;
 		if (st.melancholy > 230) {
+			this.resetStat(Stats.CUSTOM.getOrCreateStat(Stats.TIME_SINCE_REST));
 			this.detach();
 			this.notInAnyWorld = true;
 			this.getServerWorld().removePlayer(player, Entity.RemovalReason.CHANGED_DIMENSION);
@@ -172,7 +174,7 @@ public abstract class MixinServerPlayerEntity extends PlayerEntity implements Co
 		}
 	}
 
-	@Inject(method = "dropSelectedItem", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "dropSelectedItem(Z)Z", at = @At("HEAD"), cancellable = true)
 	private void cerulean$noDrops(CallbackInfoReturnable<Boolean> cir) {
 		if (this.getWorld().getDimensionEntry().getKey().get().getValue().equals(CeruleanDimensions.DREAMSCAPE)) {
 			cir.setReturnValue(false);

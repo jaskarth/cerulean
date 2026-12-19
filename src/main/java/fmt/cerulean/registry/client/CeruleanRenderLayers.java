@@ -58,7 +58,14 @@ public class CeruleanRenderLayers {
 				CeruleanBlocks.ROCK_CANDY,
 				CeruleanBlocks.ROCK_CANDY_SPIRE,
 				CeruleanBlocks.DUCTILE_MESH,
-				CeruleanBlocks.SKYVINE
+				CeruleanBlocks.SKYVINE,
+				CeruleanBlocks.FUCHSIA_REPEATER,
+				CeruleanBlocks.INVERT_GATE,
+				CeruleanBlocks.REVERSE_GATE,
+				CeruleanBlocks.PULSE_GATE,
+				CeruleanBlocks.BOTH_GATE,
+				CeruleanBlocks.EITHER_GATE,
+				CeruleanBlocks.SELECTOR_GATE
 		);
 
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(),
